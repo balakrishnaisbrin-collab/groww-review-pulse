@@ -11,173 +11,291 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# --- GLASSMORPHISM + AMBIENT GLOW CSS ---
+# --- LIQUID OBSIDIAN & HIGH-GLOSS GLASSMORPHISM CSS ---
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* Rich Ambient Glow Background for Glassmorphism */
+@keyframes auroraFloat {
+    0%   { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 100%, 50% 50%; }
+    50%  { background-position: 100% 40%, 10% 80%, 80% 10%, 90% 60%, 50% 50%; }
+    100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 100%, 50% 50%; }
+}
+
+/* Deep Glossy Mirror-Black Background with Vivid Refractable Orbs */
 .stApp {
-    background:
-        radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.22), transparent 34%),
-        radial-gradient(circle at 86% 18%, rgba(139, 92, 246, 0.24), transparent 36%),
-        radial-gradient(circle at 50% 88%, rgba(56, 189, 248, 0.16), transparent 42%),
-        radial-gradient(circle at 82% 75%, rgba(236, 72, 153, 0.12), transparent 35%),
-        #060A14;
+    background-color: #02040A;
+    background-image:
+        /* Diagonal specular gloss sweep across the entire viewport */
+        linear-gradient(125deg,
+            rgba(255, 255, 255, 0.09) 0%,
+            rgba(255, 255, 255, 0.02) 22%,
+            transparent 42%,
+            rgba(255, 255, 255, 0.04) 60%,
+            transparent 78%
+        ),
+        /* High-contrast luminous orbs for strong glass refraction */
+        radial-gradient(circle 520px at 12% 14%, rgba(16, 185, 129, 0.45), transparent 65%),
+        radial-gradient(circle 580px at 88% 16%, rgba(124, 58, 237, 0.50), transparent 65%),
+        radial-gradient(circle 500px at 78% 88%, rgba(6, 182, 212, 0.40), transparent 65%),
+        radial-gradient(circle 460px at 18% 85%, rgba(236, 72, 153, 0.28), transparent 65%),
+        linear-gradient(145deg, #02040A 0%, #060B1A 50%, #09061B 100%);
     background-attachment: fixed;
+    background-size: 100% 100%, 150% 150%, 150% 150%, 150% 150%, 150% 150%, 100% 100%;
+    animation: auroraFloat 22s ease-in-out infinite;
     color: #F8FAFC;
     font-family: 'Inter', sans-serif;
 }
 
+/* Fix top padding so header is never clipped */
+.block-container {
+    padding-top: 2rem !important;
+    padding-bottom: 2.5rem !important;
+    max-width: 1440px;
+}
+
 #MainMenu, footer, header {visibility: hidden;}
 
-/* Glass Header */
-.hero-header {
-    background: rgba(15, 23, 42, 0.42);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 20px;
-    padding: 20px 26px;
-    margin-bottom: 18px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+/* --- SHARED GLOSSY SHEEN MIXIN STYLE --- */
+.hero-header,
+.kpi-card,
+.glass-surface,
+.fb-row,
+.sim-hero-result,
+[data-testid="stPlotlyChart"] {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.07) 32%,
+        rgba(15, 23, 42, 0.42) 33%,
+        rgba(8, 13, 28, 0.62) 100%
+    ) !important;
+    backdrop-filter: blur(26px) saturate(190%) brightness(1.06);
+    -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.06);
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.44) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.42),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.06) !important;
 }
-.hero-badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    color: #10B981;
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(16, 185, 129, 0.3);
-    padding: 3px 10px;
-    border-radius: 999px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
+
+/* Glossy Top-Left Specular Reflection Streak */
+.hero-header::before,
+.kpi-card::before,
+.glass-surface::before,
+.sim-hero-result::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -20%;
+    width: 140%;
+    height: 75%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.02) 70%,
+        transparent 100%
+    );
+    transform: rotate(-4deg);
+    pointer-events: none;
+}
+
+/* Glossy Chart Containers */
+[data-testid="stPlotlyChart"] {
+    border-radius: 22px !important;
+    padding: 10px 12px !important;
+}
+
+/* Hero Header */
+.hero-header {
+    border-radius: 24px;
+    padding: 20px 28px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.hero-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.55), rgba(124, 58, 237, 0.65));
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 26px rgba(124, 58, 237, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.6);
 }
 .hero-title {
     font-size: 1.8rem;
     font-weight: 800;
-    background: linear-gradient(90deg, #F8FAFC 0%, #34D399 55%, #A78BFA 100%);
+    background: linear-gradient(90deg, #FFFFFF 0%, #6EE7B7 48%, #DDD6FE 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin: 0;
     letter-spacing: -0.02em;
 }
 .hero-sub {
+    color: #CBD5E1;
+    font-size: 0.87rem;
+    margin-top: 3px;
+}
+
+/* 4 Glossy KPI Cards */
+.kpi-card {
+    border-radius: 22px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    margin-bottom: 18px;
+}
+.kpi-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56, 189, 248, 0.65) !important;
+    box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.65),
+        0 0 32px rgba(56, 189, 248, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55) !important;
+}
+.kpi-icon-box {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+.kpi-label {
+    font-size: 0.70rem;
+    font-weight: 700;
+    color: #CBD5E1;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 4px;
+}
+.kpi-value {
+    font-size: 1.82rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.1;
+    text-shadow: 0 2px 14px rgba(255, 255, 255, 0.18);
+}
+.kpi-delta {
+    font-size: 0.74rem;
     color: #94A3B8;
-    font-size: 0.88rem;
     margin-top: 4px;
 }
 
-/* Connected Glass 4-Metric KPI Strip */
-.kpi-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: rgba(15, 23, 42, 0.44);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 18px;
-    overflow: hidden;
-    margin-bottom: 14px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-.kpi-cell {
-    padding: 18px 22px;
-    border-right: 1px solid rgba(255, 255, 255, 0.07);
-}
-.kpi-cell:last-child {
-    border-right: none;
-}
-.kpi-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: #94A3B8;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 6px;
-}
-.kpi-value {
-    font-size: 1.85rem;
-    font-weight: 800;
-    color: #F8FAFC;
-    line-height: 1.15;
-}
-.kpi-delta {
-    font-size: 0.76rem;
-    margin-top: 5px;
-    color: #94A3B8;
-}
-
-/* Glass Insight Strip */
-.insight-strip {
-    background: rgba(16, 185, 129, 0.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(16, 185, 129, 0.22);
-    border-left: 3px solid #10B981;
-    border-radius: 12px;
-    padding: 11px 18px;
-    margin-bottom: 20px;
+/* Glossy Insight Banner */
+.insight-banner {
+    background: linear-gradient(
+        100deg,
+        rgba(16, 185, 129, 0.24) 0%,
+        rgba(255, 255, 255, 0.08) 45%,
+        rgba(124, 58, 237, 0.24) 100%
+    );
+    backdrop-filter: blur(26px) saturate(185%);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top: 1px solid rgba(255, 255, 255, 0.38);
+    border-left: 4px solid #10B981;
+    border-radius: 16px;
+    padding: 13px 22px;
+    margin-bottom: 24px;
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
-    font-size: 0.83rem;
-    color: #E2E8F0;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 0.84rem;
+    color: #F8FAFC;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.3);
 }
-.insight-item b {
-    color: #FFFFFF;
-}
+.insight-banner b { color: #FFFFFF; }
 
-/* Clean Underline Navigation Tabs */
+/* Glossy Pill/Underline Navigation Tabs */
 .stTabs [data-baseweb="tab-list"] {
-    background: transparent;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    gap: 28px;
-    padding: 0;
-    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    gap: 8px;
+    padding: 5px;
+    margin-bottom: 26px;
+    width: fit-content;
+    backdrop-filter: blur(18px);
 }
 .stTabs [data-baseweb="tab"] {
     background: transparent !important;
     border: none !important;
-    border-bottom: 2px solid transparent !important;
-    border-radius: 0 !important;
-    color: #94A3B8 !important;
-    padding: 10px 4px 12px 4px !important;
+    border-radius: 10px !important;
+    color: #CBD5E1 !important;
+    padding: 8px 18px !important;
     font-weight: 500;
-    font-size: 0.94rem;
+    font-size: 0.92rem;
+    transition: all 0.22s ease;
+}
+.stTabs [data-baseweb="tab"]:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.08) !important;
 }
 .stTabs [aria-selected="true"] {
-    background: transparent !important;
-    color: #F8FAFC !important;
+    background: linear-gradient(165deg, rgba(16, 185, 129, 0.38), rgba(6, 182, 212, 0.22)) !important;
+    color: #FFFFFF !important;
     font-weight: 700 !important;
-    border-bottom: 2px solid #10B981 !important;
+    border: 1px solid rgba(52, 211, 153, 0.55) !important;
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+}
+.stTabs [data-baseweb="tab-highlight"] {
+    display: none !important;
 }
 
-/* Section Headings */
+/* Style Native Streamlit Selectbox, Number Input & Slider to Match Glossy Glass */
+div[data-baseweb="select"] > div,
+div[data-testid="stNumberInput"] > div > div {
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(15, 23, 42, 0.65) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.38) !important;
+    border-radius: 12px !important;
+    color: #FFFFFF !important;
+    backdrop-filter: blur(20px) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+div[data-baseweb="select"] span,
+div[data-testid="stNumberInput"] input {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+.stSlider label, .stSelectbox label, .stNumberInput label {
+    color: #E2E8F0 !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+}
+
+/* Glass Panels */
+.glass-surface {
+    border-radius: 22px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+}
 .section-title {
-    font-size: 1.02rem;
+    font-size: 1.06rem;
     font-weight: 700;
-    color: #F8FAFC;
-    margin: 0 0 2px 0;
+    color: #FFFFFF;
+    margin: 0 0 3px 0;
 }
 .section-sub {
     font-size: 0.8rem;
-    color: #94A3B8;
-    margin-bottom: 12px;
-}
-
-/* Frosted Glass Surface */
-.glass-surface {
-    background: rgba(15, 23, 42, 0.42);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 18px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    color: #CBD5E1;
+    margin-bottom: 14px;
 }
 
 /* Friction List */
@@ -185,64 +303,58 @@ st.markdown("""
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
-.friction-item:last-child {
-    border-bottom: none;
-}
+.friction-item:last-child { border-bottom: none; }
 .badge-critical {
-    background: rgba(244, 63, 94, 0.16);
-    color: #FB7185;
-    border: 1px solid rgba(244, 63, 94, 0.3);
+    background: linear-gradient(180deg, rgba(244, 63, 94, 0.35), rgba(244, 63, 94, 0.18));
+    color: #FFE4E6;
+    border: 1px solid rgba(244, 63, 94, 0.6);
+    box-shadow: 0 0 14px rgba(244, 63, 94, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     font-size: 0.72rem;
-    font-weight: 600;
-    padding: 3px 10px;
+    font-weight: 700;
+    padding: 4px 13px;
     border-radius: 99px;
 }
 .badge-warn {
-    background: rgba(245, 158, 11, 0.16);
-    color: #FBBF24;
-    border: 1px solid rgba(245, 158, 11, 0.3);
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.35), rgba(245, 158, 11, 0.18));
+    color: #FEF3C7;
+    border: 1px solid rgba(245, 158, 11, 0.6);
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     font-size: 0.72rem;
-    font-weight: 600;
-    padding: 3px 10px;
+    font-weight: 700;
+    padding: 4px 13px;
     border-radius: 99px;
 }
 
-/* Glass Feedback Rows */
+/* Feedback Rows */
 .fb-col-headers {
     display: grid;
     grid-template-columns: 1fr 100px 70px;
     gap: 12px;
-    padding: 8px 14px;
+    padding: 8px 16px;
     font-size: 0.74rem;
-    font-weight: 600;
-    color: #94A3B8;
+    font-weight: 700;
+    color: #CBD5E1;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    margin-bottom: 10px;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    margin-bottom: 12px;
 }
 .fb-row {
     display: grid;
     grid-template-columns: 1fr 100px 70px;
     gap: 12px;
     align-items: center;
-    background: rgba(15, 23, 42, 0.44);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 10px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
-    transition: all 0.2s ease;
+    border-radius: 18px;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+    transition: transform 0.22s ease, border-color 0.22s ease;
 }
 .fb-row:hover {
-    background: rgba(30, 41, 59, 0.55);
-    border-color: rgba(56, 189, 248, 0.35);
-    transform: translateY(-1px);
+    border-color: rgba(56, 189, 248, 0.6) !important;
+    transform: translateY(-2px);
 }
 .fb-user-block {
     display: flex;
@@ -250,123 +362,117 @@ st.markdown("""
     gap: 12px;
 }
 .fb-avatar {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #10B981, #8B5CF6);
+    background: linear-gradient(145deg, #10B981, #7C3AED);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
     font-size: 0.78rem;
     color: #FFFFFF;
-    box-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 16px rgba(124, 58, 237, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.6);
 }
 .fb-name {
-    font-size: 0.88rem;
+    font-size: 0.89rem;
     font-weight: 700;
-    color: #F8FAFC;
+    color: #FFFFFF;
     margin-bottom: 2px;
 }
 .fb-msg {
     font-size: 0.82rem;
-    color: #CBD5E1;
-    line-height: 1.4;
+    color: #E2E8F0;
+    line-height: 1.45;
     margin-bottom: 6px;
 }
-.fb-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
+.fb-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .fb-tag {
     font-size: 0.68rem;
     font-weight: 600;
-    color: #93C5FD;
-    background: rgba(59, 130, 246, 0.14);
-    border: 1px solid rgba(59, 130, 246, 0.25);
-    padding: 2px 7px;
-    border-radius: 6px;
+    color: #A5F3FC;
+    background: rgba(6, 182, 212, 0.24);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    padding: 2px 8px;
+    border-radius: 7px;
 }
 .sentiment-pill {
     height: 7px;
-    width: 62px;
+    width: 64px;
     border-radius: 99px;
     margin: 0 auto;
 }
-.pill-green { background: #10B981; box-shadow: 0 0 12px rgba(16, 185, 129, 0.8); }
-.pill-yellow { background: #F59E0B; box-shadow: 0 0 12px rgba(245, 158, 11, 0.8); }
-.pill-red { background: #F43F5E; box-shadow: 0 0 12px rgba(244, 63, 94, 0.8); }
+.pill-green  { background: #10B981; box-shadow: 0 0 14px rgba(16, 185, 129, 1); }
+.pill-yellow { background: #F59E0B; box-shadow: 0 0 14px rgba(245, 158, 11, 1); }
+.pill-red    { background: #F43F5E; box-shadow: 0 0 14px rgba(244, 63, 94, 1); }
 .fb-score {
     text-align: right;
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     font-weight: 700;
-    color: #F8FAFC;
+    color: #FFFFFF;
 }
 
 /* Progress Bars */
-.issue-row { margin-bottom: 12px; }
+.issue-row { margin-bottom: 13px; }
 .issue-label {
     display: flex;
     justify-content: space-between;
     font-size: 0.78rem;
-    color: #E2E8F0;
+    color: #F1F5F9;
     margin-bottom: 5px;
 }
 .issue-bar-bg {
-    height: 6px;
-    background: rgba(255, 255, 255, 0.08);
+    height: 7px;
+    background: rgba(255, 255, 255, 0.14);
     border-radius: 99px;
     overflow: hidden;
 }
 .issue-bar-fill {
     height: 100%;
     border-radius: 99px;
-    background: linear-gradient(90deg, #10B981, #8B5CF6);
+    background: linear-gradient(90deg, #10B981, #38BDF8, #8B5CF6);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
 }
 
-/* Exit Load Simulator Glass Hero Result */
+/* Exit Load Simulator Glossy Hero Result */
 .sim-hero-result {
-    background: rgba(15, 23, 42, 0.48);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 18px;
-    padding: 22px 24px;
-    margin-bottom: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    padding: 24px 26px;
+    margin-bottom: 22px;
 }
 .sim-primary-label {
     font-size: 0.74rem;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #94A3B8;
+    letter-spacing: 0.07em;
+    color: #CBD5E1;
 }
 .sim-primary-val {
-    font-size: 2.5rem;
+    font-size: 2.6rem;
     font-weight: 800;
     line-height: 1.1;
-    margin: 6px 0 14px 0;
+    margin: 6px 0 16px 0;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
 }
 .sim-sub-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
 }
 .sim-sub-label {
     font-size: 0.72rem;
-    color: #94A3B8;
+    color: #CBD5E1;
     text-transform: uppercase;
 }
 .sim-sub-val {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     font-weight: 700;
-    color: #F8FAFC;
-    margin-top: 2px;
+    color: #FFFFFF;
+    margin-top: 3px;
 }
 .scenario-table {
     width: 100%;
@@ -378,28 +484,35 @@ st.markdown("""
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #94A3B8;
+    color: #CBD5E1;
     padding: 8px 6px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 .scenario-table td {
-    padding: 10px 6px;
+    padding: 11px 6px;
     font-size: 0.85rem;
-    color: #E2E8F0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #F1F5F9;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 .scenario-table tr.active-row td {
-    color: #10B981;
+    color: #34D399;
     font-weight: 700;
 }
 .sim-disclaimer {
     font-size: 0.74rem;
-    color: #94A3B8;
-    margin-top: 12px;
+    color: #CBD5E1;
+    margin-top: 14px;
     line-height: 1.45;
 }
 </style>
 """, unsafe_allow_html=True)
+
+# --- SHARED PLOTLY TOOLTIP STYLE ---
+TOOLTIP_STYLE = dict(
+    bgcolor="rgba(6, 11, 26, 0.94)",
+    bordercolor="rgba(255, 255, 255, 0.30)",
+    font=dict(family="Inter", size=12, color="#F8FAFC")
+)
 
 # --- DATA LOADING ---
 @st.cache_data
@@ -461,60 +574,81 @@ withdrawal_mentions = int(low_reviews.str.contains("withdraw|redeem|bank|money|d
 support_mentions = int(low_reviews.str.contains("support|customer|reply|help|call", na=False).sum())
 app_bug_mentions = int(low_reviews.str.contains("bug|crash|slow|login|error|glitch", na=False).sum())
 
-# --- GLASS HEADER ---
+# --- GLOSSY GLASS HEADER ---
 st.markdown(f"""
 <div class="hero-header">
-    <div class="hero-badge">⚡ Product Intelligence Dashboard</div>
-    <div class="hero-title">Groww Review Pulse & Fee Inspector</div>
-    <div class="hero-sub">
-        Analyzing {total_reviews:,} Play Store reviews &bull; Mutual Fund continuity &amp; exit load transparency
+    <div class="hero-icon">📊</div>
+    <div>
+        <div class="hero-title">Groww Review Pulse &amp; Fee Inspector</div>
+        <div class="hero-sub">Analyzing {total_reviews:,} Play Store reviews &bull; Mutual Fund continuity &amp; exit load transparency</div>
     </div>
 </div>
 """, unsafe_allow_html=True)
 
-# --- CONNECTED GLASS 4-METRIC KPI STRIP ---
+# --- 4 GLOSSY KPI CARDS ---
+k1, k2, k3, k4 = st.columns(4, gap="medium")
+with k1:
+    st.markdown(f"""
+    <div class="kpi-card">
+        <div class="kpi-icon-box" style="background:linear-gradient(145deg, rgba(6,182,212,0.42), rgba(6,182,212,0.16)); border:1px solid rgba(34,211,238,0.6); color:#67E8F9;">💬</div>
+        <div>
+            <div class="kpi-label">Total Reviews</div>
+            <div class="kpi-value">{total_reviews:,}</div>
+            <div class="kpi-delta">Verified Play Store data</div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+with k2:
+    st.markdown(f"""
+    <div class="kpi-card">
+        <div class="kpi-icon-box" style="background:linear-gradient(145deg, rgba(139,92,246,0.42), rgba(139,92,246,0.16)); border:1px solid rgba(167,139,250,0.6); color:#DDD6FE;">⭐</div>
+        <div>
+            <div class="kpi-label">Average Rating</div>
+            <div class="kpi-value">{avg_rating:.2f} ★</div>
+            <div class="kpi-delta">Out of 5.00 stars</div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+with k3:
+    st.markdown(f"""
+    <div class="kpi-card">
+        <div class="kpi-icon-box" style="background:linear-gradient(145deg, rgba(16,185,129,0.42), rgba(16,185,129,0.16)); border:1px solid rgba(52,211,153,0.6); color:#6EE7B7;">👍</div>
+        <div>
+            <div class="kpi-label">Positive Sentiment</div>
+            <div class="kpi-value" style="color:#34D399;">{pos_pct:.1f}%</div>
+            <div class="kpi-delta">{pos_count:,} reviews (4–5 ★)</div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+with k4:
+    st.markdown(f"""
+    <div class="kpi-card">
+        <div class="kpi-icon-box" style="background:linear-gradient(145deg, rgba(244,63,94,0.42), rgba(244,63,94,0.16)); border:1px solid rgba(251,113,133,0.6); color:#FDA4AF;">👎</div>
+        <div>
+            <div class="kpi-label">Negative Sentiment</div>
+            <div class="kpi-value" style="color:#FB7185;">{neg_pct:.1f}%</div>
+            <div class="kpi-delta">{neg_count:,} reviews (1–2 ★)</div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+# --- HORIZONTAL DYNAMIC INSIGHT BANNER ---
 st.markdown(f"""
-<div class="kpi-strip">
-    <div class="kpi-cell">
-        <div class="kpi-label">Total Reviews</div>
-        <div class="kpi-value">{total_reviews:,}</div>
-        <div class="kpi-delta">Verified Play Store data</div>
-    </div>
-    <div class="kpi-cell">
-        <div class="kpi-label">Average Rating</div>
-        <div class="kpi-value">{avg_rating:.2f} ★</div>
-        <div class="kpi-delta">Out of 5.00 stars</div>
-    </div>
-    <div class="kpi-cell">
-        <div class="kpi-label">Positive Sentiment</div>
-        <div class="kpi-value" style="color:#10B981;">{pos_pct:.1f}%</div>
-        <div class="kpi-delta">{pos_count:,} reviews (4–5 ★)</div>
-    </div>
-    <div class="kpi-cell">
-        <div class="kpi-label">Negative Sentiment</div>
-        <div class="kpi-value" style="color:#F43F5E;">{neg_pct:.1f}%</div>
-        <div class="kpi-delta">{neg_count:,} reviews (1–2 ★)</div>
-    </div>
+<div class="insight-banner">
+    <div>🟢 Overall user satisfaction is <b>{pos_pct:.1f}%</b> ({avg_rating:.2f}★ avg)</div>
+    <div>🔍 Exit load &amp; fee transparency appeared in <b>{exit_load_mentions}</b> low-rated reviews</div>
+    <div>⚡ Withdrawal &amp; redemption friction flagged in <b>{withdrawal_mentions}</b> reviews</div>
 </div>
 """, unsafe_allow_html=True)
 
-# --- DYNAMIC FINANCIAL INSIGHT SUMMARY ---
-st.markdown(f"""
-<div class="insight-strip">
-    <div class="insight-item">&bull; Overall user satisfaction is <b>{pos_pct:.1f}%</b> ({avg_rating:.2f}★ avg).</div>
-    <div class="insight-item">&bull; Exit load &amp; fee transparency appeared in <b>{exit_load_mentions}</b> low-rated reviews.</div>
-    <div class="insight-item">&bull; Withdrawal &amp; redemption friction flagged in <b>{withdrawal_mentions}</b> reviews.</div>
-</div>
-""", unsafe_allow_html=True)
-
-# --- UNDERLINE NAVIGATION TABS ---
+# --- GLOSSY NAVIGATION TABS ---
 tab1, tab2, tab3 = st.tabs(["Analytics Overview", "User Feedback", "Exit Load Intelligence"])
 
 # ==========================================
 # TAB 1: ANALYTICS OVERVIEW
 # ==========================================
 with tab1:
-    col_left, col_right = st.columns([1.45, 1])
+    col_left, col_right = st.columns([1.45, 1], gap="large")
 
     with col_left:
         st.markdown('<div class="section-title">Rating Distribution Curve</div>', unsafe_allow_html=True)
@@ -531,69 +665,73 @@ with tab1:
             y=y_vals,
             mode="lines+markers",
             name="Actual Volume",
-            line=dict(color="#10B981", width=2.8, shape="spline"),
-            marker=dict(size=7, color="#34D399"),
+            line=dict(color="#10B981", width=3.2, shape="spline"),
+            marker=dict(size=9, color="#6EE7B7", line=dict(color="#02040A", width=2)),
             fill="tozeroy",
-            fillcolor="rgba(16, 185, 129, 0.16)",
-            hovertemplate="<b>%{x}</b><br>Reviews: %{y}<extra></extra>"
+            fillcolor="rgba(16, 185, 129, 0.24)",
+            hovertemplate="<b>%{x}</b><br>Reviews: %{y:,}<extra></extra>"
         ))
         fig_wave.add_trace(go.Scatter(
             x=x_labels,
             y=y_baseline,
             mode="lines",
             name="Engagement Index",
-            line=dict(color="#8B5CF6", width=2.2, shape="spline", dash="dot"),
+            line=dict(color="#C4B5FD", width=2.4, shape="spline", dash="dot"),
             hovertemplate="<b>%{x}</b><br>Index: %{y}<extra></extra>"
         ))
         fig_wave.update_layout(
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#CBD5E1", family="Inter"),
-            margin=dict(l=10, r=10, t=10, b=10),
-            height=290,
-            legend=dict(orientation="h", yanchor="top", y=1.12, xanchor="right", x=1),
-            xaxis=dict(showgrid=False, zeroline=False),
-            yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.06)", zeroline=False),
+            font=dict(color="#E2E8F0", family="Inter", size=12),
+            hoverlabel=TOOLTIP_STYLE,
+            margin=dict(l=16, r=16, t=28, b=16),
+            height=300,
+            legend=dict(orientation="h", yanchor="top", y=1.12, xanchor="right", x=1, font=dict(size=11)),
+            xaxis=dict(showgrid=False, zeroline=False, tickfont=dict(color="#CBD5E1")),
+            yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.09)", zeroline=False, tickfont=dict(color="#CBD5E1")),
         )
         st.plotly_chart(fig_wave, use_container_width=True)
 
     with col_right:
         st.markdown('<div class="section-title">Sentiment Breakdown</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Positive vs Neutral vs Negative share</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-sub">Positive, Negative, and Neutral share</div>', unsafe_allow_html=True)
 
         fig_donut = go.Figure(data=[go.Pie(
-            labels=["Positive (4-5★)", "Neutral (3★)", "Negative (1-2★)"],
-            values=[pos_count, neu_count, neg_count],
-            hole=0.72,
+            labels=["Positive (4-5★)", "Negative (1-2★)", "Neutral (3★)"],
+            values=[pos_count, neg_count, neu_count],
+            hole=0.70,
+            sort=False,
             marker=dict(
-                colors=["#10B981", "#F59E0B", "#F43F5E"],
-                line=dict(color="#060A14", width=2)
+                colors=["#10B981", "#F43F5E", "#F59E0B"],
+                line=dict(color="rgba(2, 4, 10, 0.85)", width=2.5)
             ),
             textinfo="percent",
-            hovertemplate="<b>%{label}</b><br>Count: %{value} (%{percent})<extra></extra>"
+            textfont=dict(size=12, color="#FFFFFF"),
+            hovertemplate="<b>%{label}</b><br>Count: %{value:,} (%{percent})<extra></extra>"
         )])
         fig_donut.update_layout(
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             font=dict(color="#F8FAFC", family="Inter"),
-            margin=dict(l=10, r=10, t=10, b=10),
-            height=290,
+            hoverlabel=TOOLTIP_STYLE,
+            margin=dict(l=12, r=12, t=20, b=16),
+            height=300,
             showlegend=True,
-            legend=dict(orientation="h", yanchor="bottom", y=-0.12, xanchor="center", x=0.5),
+            legend=dict(orientation="h", yanchor="bottom", y=-0.14, xanchor="center", x=0.5, font=dict(size=11, color="#E2E8F0")),
             annotations=[dict(
-                text=f"<b>{total_reviews}</b><br><span style='font-size:11px;color:#94A3B8'>Total</span>",
-                x=0.5, y=0.5, font_size=20, showarrow=False, font_color="#F8FAFC"
+                text=f"<b>{total_reviews:,}</b><br><span style='font-size:11px;color:#CBD5E1'>Total</span>",
+                x=0.5, y=0.5, font_size=22, showarrow=False, font_color="#FFFFFF"
             )]
         )
         st.plotly_chart(fig_donut, use_container_width=True)
 
-    st.markdown("<hr style='border-color:rgba(255,255,255,0.07); margin:16px 0;'>", unsafe_allow_html=True)
+    st.markdown("<div style='height:24px;'></div>", unsafe_allow_html=True)
 
-    col_fric, col_gauge = st.columns([1.45, 1])
+    col_fric, col_gauge = st.columns([1.45, 1], gap="large")
 
     with col_fric:
-        st.markdown('<div class="section-title">Top User Friction & Critical Issues</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Pain points detected from negative & neutral reviews</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-title">Top User Friction &amp; Critical Issues</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-sub">Key pain points detected from negative &amp; neutral reviews</div>', unsafe_allow_html=True)
 
         friction_rows = [
             ("Exit Load & Hidden Charges", exit_load_mentions, "Critical", "badge-critical"),
@@ -603,31 +741,32 @@ with tab1:
         ]
 
         items_html = "".join([
-            f'<div class="friction-item"><div><div style="font-size:0.9rem;font-weight:600;color:#F8FAFC;">{label}</div><div style="font-size:0.78rem;color:#94A3B8;">Mentioned in {count} low-rating reviews</div></div><span class="{badge_cls}">{severity}</span></div>'
+            f'<div class="friction-item"><div><div style="font-size:0.92rem;font-weight:600;color:#FFFFFF;">{label}</div><div style="font-size:0.78rem;color:#CBD5E1;">Mentioned in {count} low-rating reviews</div></div><span class="{badge_cls}">{severity}</span></div>'
             for label, count, severity, badge_cls in friction_rows
         ])
         st.markdown(f'<div class="glass-surface">{items_html}</div>', unsafe_allow_html=True)
 
     with col_gauge:
         st.markdown('<div class="section-title">Overall Pulse Health</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Customer satisfaction score (4★ & 5★ rate)</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-sub">Customer satisfaction score (4★ &amp; 5★ rate)</div>', unsafe_allow_html=True)
 
         fig_gauge = go.Figure(go.Indicator(
             mode="gauge+number",
             value=round(pos_pct, 1),
-            number={"suffix": "%", "font": {"size": 34, "color": "#F8FAFC"}},
+            number={"suffix": "%", "font": {"size": 36, "color": "#FFFFFF", "family": "Inter"}},
             gauge={
-                "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#475569"},
+                "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#64748B"},
                 "bar": {"color": "#10B981"},
                 "bgcolor": "rgba(0,0,0,0)",
                 "borderwidth": 0,
-                "steps": [{"range": [0, 100], "color": "rgba(16, 185, 129, 0.12)"}],
+                "steps": [{"range": [0, 100], "color": "rgba(16, 185, 129, 0.16)"}],
             }
         ))
         fig_gauge.update_layout(
             paper_bgcolor="rgba(0,0,0,0)",
-            height=240,
-            margin=dict(l=20, r=20, t=20, b=10)
+            hoverlabel=TOOLTIP_STYLE,
+            height=265,
+            margin=dict(l=20, r=20, t=24, b=14)
         )
         st.plotly_chart(fig_gauge, use_container_width=True)
 
@@ -650,7 +789,7 @@ with tab2:
             tags = ["#experience"]
         return tags[:2]
 
-    fb_main, fb_side = st.columns([2.2, 1])
+    fb_main, fb_side = st.columns([2.2, 1], gap="large")
 
     with fb_main:
         filter_col1, filter_col2 = st.columns([2, 1])
@@ -706,24 +845,25 @@ with tab2:
             values=[t_usability, t_exit, t_perf, t_support],
             hole=0.68,
             marker=dict(
-                colors=["#10B981", "#8B5CF6", "#38BDF8", "#F43F5E"],
-                line=dict(color="#060A14", width=2)
+                colors=["#10B981", "#8B5CF6", "#22D3EE", "#F43F5E"],
+                line=dict(color="rgba(2, 4, 10, 0.85)", width=2)
             ),
             textinfo="percent",
-            textfont=dict(size=11, color="#F8FAFC"),
+            textfont=dict(size=11, color="#FFFFFF"),
             hovertemplate="<b>%{label}</b>: %{value} mentions (%{percent})<extra></extra>"
         )])
         fig_topic.update_layout(
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            height=190,
-            margin=dict(l=5, r=5, t=5, b=5),
+            hoverlabel=TOOLTIP_STYLE,
+            height=195,
+            margin=dict(l=8, r=8, t=10, b=10),
             showlegend=True,
-            legend=dict(font=dict(size=10, color="#CBD5E1"), orientation="v", y=0.5)
+            legend=dict(font=dict(size=10, color="#E2E8F0"), orientation="v", y=0.5)
         )
         st.plotly_chart(fig_topic, use_container_width=True)
 
-        st.markdown('<div class="section-title" style="margin-top:8px;">Sentiment Trend</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-title" style="margin-top:16px;">Sentiment Trend</div>', unsafe_allow_html=True)
         st.markdown('<div class="section-sub">Positive % across review batches</div>', unsafe_allow_html=True)
 
         chunks = 5
@@ -739,22 +879,25 @@ with tab2:
         fig_trend = go.Figure()
         fig_trend.add_trace(go.Scatter(
             x=batch_labels, y=batch_pos, mode="lines+markers",
-            line=dict(color="#10B981", width=2.2, shape="spline"),
-            marker=dict(size=5), name="Positive %"
+            line=dict(color="#10B981", width=2.6, shape="spline"),
+            marker=dict(size=6), name="Positive %",
+            hovertemplate="<b>%{x}</b><br>Positive: %{y}%<extra></extra>"
         ))
         fig_trend.add_trace(go.Scatter(
             x=batch_labels, y=batch_neg, mode="lines+markers",
-            line=dict(color="#8B5CF6", width=2.2, shape="spline"),
-            marker=dict(size=5), name="Negative %"
+            line=dict(color="#A78BFA", width=2.6, shape="spline"),
+            marker=dict(size=6), name="Negative %",
+            hovertemplate="<b>%{x}</b><br>Negative: %{y}%<extra></extra>"
         ))
         fig_trend.update_layout(
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            height=150,
-            margin=dict(l=5, r=5, t=5, b=20),
+            hoverlabel=TOOLTIP_STYLE,
+            height=165,
+            margin=dict(l=8, r=8, t=10, b=20),
             showlegend=False,
-            xaxis=dict(showgrid=False, tickfont=dict(size=10, color="#94A3B8")),
-            yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.06)", showticklabels=False)
+            xaxis=dict(showgrid=False, tickfont=dict(size=10, color="#CBD5E1")),
+            yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)", showticklabels=False)
         )
         st.plotly_chart(fig_trend, use_container_width=True)
 
@@ -764,7 +907,7 @@ with tab2:
         p_bugs = min(100, int(round((app_bug_mentions / low_total) * 100)))
 
         st.markdown(
-            f'<div class="glass-surface" style="margin-top:8px;"><div class="section-title" style="margin-bottom:10px;">Top Issues (% of low ratings)</div><div class="issue-row"><div class="issue-label"><span>Exit Load &amp; Fees</span><span>{p_exit}%</span></div><div class="issue-bar-bg"><div class="issue-bar-fill" style="width:{p_exit}%;"></div></div></div><div class="issue-row"><div class="issue-label"><span>Withdrawal Delays</span><span>{p_with}%</span></div><div class="issue-bar-bg"><div class="issue-bar-fill" style="width:{p_with}%;"></div></div></div><div class="issue-row" style="margin-bottom:0;"><div class="issue-label"><span>App Lag &amp; Glitches</span><span>{p_bugs}%</span></div><div class="issue-bar-bg"><div class="issue-bar-fill" style="width:{p_bugs}%;"></div></div></div></div>',
+            f'<div class="glass-surface" style="margin-top:16px;"><div class="section-title" style="margin-bottom:12px;">Top Issues (% of low ratings)</div><div class="issue-row"><div class="issue-label"><span>Exit Load &amp; Fees</span><span>{p_exit}%</span></div><div class="issue-bar-bg"><div class="issue-bar-fill" style="width:{p_exit}%;"></div></div></div><div class="issue-row"><div class="issue-label"><span>Withdrawal Delays</span><span>{p_with}%</span></div><div class="issue-bar-bg"><div class="issue-bar-fill" style="width:{p_with}%;"></div></div></div><div class="issue-row" style="margin-bottom:0;"><div class="issue-label"><span>App Lag &amp; Glitches</span><span>{p_bugs}%</span></div><div class="issue-bar-bg"><div class="issue-bar-fill" style="width:{p_bugs}%;"></div></div></div></div>',
             unsafe_allow_html=True
         )
 
@@ -775,7 +918,7 @@ with tab3:
     st.markdown('<div class="section-title">Exit Load Intelligence</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-sub">Estimate redemption costs before making investment decisions</div>', unsafe_allow_html=True)
 
-    sim_left, sim_mid, sim_right = st.columns([1.05, 1.55, 1.1])
+    sim_left, sim_mid, sim_right = st.columns([1.05, 1.55, 1.1], gap="large")
 
     with sim_left:
         fund_type = st.selectbox(
@@ -802,9 +945,9 @@ with tab3:
     days_left = max(0, cutoff_days - days)
 
     with sim_mid:
-        fee_color = "#F43F5E" if fee > 0 else "#10B981"
+        fee_color = "#FB7185" if fee > 0 else "#34D399"
         st.markdown(
-            f'<div class="sim-hero-result"><div class="sim-primary-label">Estimated Exit Load</div><div class="sim-primary-val" style="color:{fee_color};">₹{fee:,.2f}</div><div class="sim-sub-row"><div><div class="sim-sub-label">Net Payout</div><div class="sim-sub-val" style="color:#10B981;">₹{net:,.0f}</div></div><div><div class="sim-sub-label">Redemption</div><div class="sim-sub-val">₹{inv:,.0f}</div></div><div><div class="sim-sub-label">Holding Period</div><div class="sim-sub-val">{days} days</div></div></div></div>',
+            f'<div class="sim-hero-result"><div class="sim-primary-label">Estimated Exit Load</div><div class="sim-primary-val" style="color:{fee_color};">₹{fee:,.2f}</div><div class="sim-sub-row"><div><div class="sim-sub-label">Net Payout</div><div class="sim-sub-val" style="color:#34D399;">₹{net:,.0f}</div></div><div><div class="sim-sub-label">Redemption</div><div class="sim-sub-val">₹{inv:,.0f}</div></div><div><div class="sim-sub-label">Holding Period</div><div class="sim-sub-val">{days} days</div></div></div></div>',
             unsafe_allow_html=True
         )
 
@@ -820,9 +963,9 @@ with tab3:
             y=y_fees,
             mode="lines",
             name="Exit Load (₹)",
-            line=dict(color="#8B5CF6", width=2.8, shape="hv"),
+            line=dict(color="#A78BFA", width=3, shape="hv"),
             fill="tozeroy",
-            fillcolor="rgba(139, 92, 246, 0.16)",
+            fillcolor="rgba(139, 92, 246, 0.24)",
             hovertemplate="Day %{x}<br>Fee: ₹%{y:,.0f}<extra></extra>"
         ))
         fig_cliff.add_trace(go.Scatter(
@@ -830,21 +973,22 @@ with tab3:
             y=[fee],
             mode="markers+text",
             name="Your Selection",
-            marker=dict(size=12, color="#10B981", line=dict(color="#F8FAFC", width=2)),
+            marker=dict(size=12, color="#10B981", line=dict(color="#FFFFFF", width=2)),
             text=[f"Day {days}: ₹{fee:,.0f}"],
             textposition="top center",
-            textfont=dict(color="#F8FAFC", size=11),
+            textfont=dict(color="#FFFFFF", size=11),
             hovertemplate="<b>Selected: Day %{x}</b><br>Fee: ₹%{y:,.0f}<extra></extra>"
         ))
         fig_cliff.update_layout(
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#CBD5E1", family="Inter"),
-            height=220,
-            margin=dict(l=10, r=10, t=22, b=10),
+            font=dict(color="#E2E8F0", family="Inter", size=12),
+            hoverlabel=TOOLTIP_STYLE,
+            height=240,
+            margin=dict(l=16, r=16, t=28, b=16),
             showlegend=False,
-            xaxis=dict(title="Holding Period (Days)", showgrid=False, zeroline=False),
-            yaxis=dict(title="Exit Load (₹)", showgrid=True, gridcolor="rgba(255,255,255,0.06)", zeroline=False)
+            xaxis=dict(title="Holding Period (Days)", showgrid=False, zeroline=False, tickfont=dict(color="#CBD5E1")),
+            yaxis=dict(title="Exit Load (₹)", showgrid=True, gridcolor="rgba(255,255,255,0.09)", zeroline=False, tickfont=dict(color="#CBD5E1"))
         )
         st.plotly_chart(fig_cliff, use_container_width=True)
 
@@ -856,12 +1000,12 @@ with tab3:
         ])
 
         status_msg = (
-            f"Wait <b>{days_left} more days</b> to save <b style='color:#10B981;'>₹{fee:,.0f}</b> in exit load."
+            f"Wait <b>{days_left} more days</b> to save <b style='color:#34D399;'>₹{fee:,.0f}</b> in exit load."
             if days_left > 0
-            else "<b style='color:#10B981;'>Fee-free redemption!</b> You have passed the exit load window."
+            else "<b style='color:#34D399;'>Fee-free redemption!</b> You have passed the exit load window."
         )
 
         st.markdown(
-            f'<div class="glass-surface"><div class="section-title" style="margin-bottom:8px;">Compare Scenarios</div><table class="scenario-table"><thead><tr><th>Holding Period</th><th style="text-align:right;">Assumed Fee</th></tr></thead><tbody>{rows_html}</tbody></table><div class="sim-disclaimer">Illustrative calculation using a {exit_rate:.2g}% exit load before {cutoff_days} days, not an official Groww or mutual fund scheme rule.</div></div><div class="glass-surface"><div class="section-title" style="margin-bottom:6px;">Smart Redemption Insight</div><div style="font-size:0.84rem;color:#E2E8F0;line-height:1.5;">{status_msg}</div></div>',
+            f'<div class="glass-surface"><div class="section-title" style="margin-bottom:8px;">Compare Scenarios</div><table class="scenario-table"><thead><tr><th>Holding Period</th><th style="text-align:right;">Assumed Fee</th></tr></thead><tbody>{rows_html}</tbody></table><div class="sim-disclaimer">Illustrative calculation using a {exit_rate:.2g}% exit load before {cutoff_days} days, not an official Groww or mutual fund scheme rule.</div></div><div class="glass-surface"><div class="section-title" style="margin-bottom:6px;">Smart Redemption Insight</div><div style="font-size:0.84rem;color:#F1F5F9;line-height:1.55;">{status_msg}</div></div>',
             unsafe_allow_html=True
         )
