@@ -508,7 +508,7 @@ XL_CSS = """
 .xl-ins-pills { display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px; }
 .xl-prov { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); font-size: 0.74rem; color: #94A3B8; line-height: 1.55; }
 </style>
-""")
+"""
 
 PRESETS = {
     "Equity Mutual Fund (1% < 365d)": (1.0, 365),
