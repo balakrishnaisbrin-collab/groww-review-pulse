@@ -22,34 +22,35 @@ try:
         with open(_cfg_path, "w", encoding="utf-8") as _f:
             _f.write(
                 '[theme]\nbase = "dark"\nprimaryColor = "#34D399"\n'
-                'backgroundColor = "#050510"\nsecondaryBackgroundColor = "#101C30"\n'
+                'backgroundColor = "#04040C"\nsecondaryBackgroundColor = "#101C30"\n'
                 'textColor = "#F8FAFC"\n'
             )
 except OSError:
     pass
 
 # --- MINIMALIST SVG ICONS ---
-ICON_PULSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D09C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>'
+ICON_PULSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>'
 ICON_MSG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>'
 ICON_STAR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>'
-ICON_UP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D09C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>'
+ICON_UP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>'
 ICON_DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>'
 
 PLOTLY_CONFIG = {"displayModeBar": False}
 
-# --- GLOBAL CSS: MULTI-COLOR RADIAL GLOW + GLASSY SURFACES ---
+# --- GLOBAL CSS: HIGH-INTENSITY MULTI-COLOR RADIAL GLOW + GLASSY SURFACES ---
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 .stApp {
-    background-color: #050510;
+    background-color: #04040C;
     background-image:
-        radial-gradient(circle at 18% 15%, rgba(16, 185, 129, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.32) 0%, transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.30) 0%, transparent 55%),
-        radial-gradient(circle at 15% 80%, rgba(236, 72, 153, 0.28) 0%, transparent 50%),
-        linear-gradient(135deg, rgba(8, 15, 30, 0.92) 0%, rgba(12, 21, 38, 0.88) 100%);
+        radial-gradient(circle at 14% 12%, rgba(16, 185, 129, 0.45) 0%, transparent 44%),
+        radial-gradient(circle at 86% 16%, rgba(99, 102, 241, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 52% 52%, rgba(56, 189, 248, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 82% 86%, rgba(6, 182, 212, 0.40) 0%, transparent 50%),
+        radial-gradient(circle at 16% 84%, rgba(236, 72, 153, 0.36) 0%, transparent 48%),
+        linear-gradient(135deg, rgba(6, 10, 24, 0.88) 0%, rgba(10, 16, 34, 0.84) 100%);
     background-attachment: fixed;
     color: #F8FAFC;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -59,8 +60,8 @@ st.markdown("""
     content: "";
     position: fixed; inset: 0; pointer-events: none; z-index: 0;
     background:
-        linear-gradient(120deg, transparent 26%, rgba(255, 255, 255, 0.03) 44%, rgba(255, 255, 255, 0.01) 52%, transparent 64%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 15%);
+        linear-gradient(120deg, transparent 24%, rgba(255, 255, 255, 0.04) 43%, rgba(255, 255, 255, 0.012) 52%, transparent 64%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 16%);
 }
 [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: transparent !important; }
 
@@ -78,12 +79,12 @@ st.markdown("""
 .fb-row,
 .sim-hero-result,
 [data-testid="stPlotlyChart"] {
-    background: linear-gradient(145deg, rgba(16, 28, 48, 0.52) 0%, rgba(8, 15, 28, 0.42) 100%) !important;
-    backdrop-filter: blur(28px) saturate(190%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.24) !important;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    background: linear-gradient(145deg, rgba(16, 28, 52, 0.44) 0%, rgba(8, 14, 28, 0.34) 100%) !important;
+    backdrop-filter: blur(28px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
 }
 
 [data-testid="stPlotlyChart"] {
@@ -106,8 +107,8 @@ st.markdown("""
     width: 40px;
     height: 40px;
     border-radius: 11px;
-    background: rgba(0, 208, 156, 0.14);
-    border: 1px solid rgba(52, 211, 153, 0.34);
+    background: rgba(52, 211, 153, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.38);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -124,8 +125,8 @@ st.markdown("""
     font-size: 0.72rem;
     font-weight: 600;
     color: #6EE7B7;
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(52, 211, 153, 0.30);
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.34);
     padding: 5px 12px;
     border-radius: 99px;
 }
@@ -138,23 +139,23 @@ st.markdown("""
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 .kpi-card:hover {
-    border-color: rgba(52, 211, 153, 0.42) !important;
+    border-color: rgba(103, 232, 249, 0.45) !important;
     box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.72),
-        0 0 24px rgba(16, 185, 129, 0.14) !important;
+        0 20px 46px rgba(0, 0, 0, 0.72),
+        0 0 28px rgba(56, 189, 248, 0.18) !important;
     transform: translateY(-2px);
 }
 .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .kpi-label { font-size: 0.71rem; font-weight: 600; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.06em; }
 .kpi-value { font-size: 1.82rem; font-weight: 700; color: #FFFFFF; letter-spacing: -0.03em; line-height: 1.1; }
-.kpi-delta { font-size: 0.74rem; color: #64748B; margin-top: 6px; }
+.kpi-delta { font-size: 0.74rem; color: #94A3B8; margin-top: 6px; }
 
 /* Insight Strip */
 .insight-banner {
-    background: linear-gradient(95deg, rgba(16, 185, 129, 0.16) 0%, rgba(16, 28, 48, 0.58) 52%, rgba(99, 102, 241, 0.16) 100%);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(95deg, rgba(16, 185, 129, 0.20) 0%, rgba(16, 28, 52, 0.48) 50%, rgba(99, 102, 241, 0.20) 100%);
+    backdrop-filter: blur(26px) saturate(190%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-left: 3px solid #34D399;
     border-radius: 12px;
     padding: 11px 18px;
@@ -164,17 +165,17 @@ st.markdown("""
     justify-content: space-between;
     gap: 16px;
     font-size: 0.81rem;
-    color: #94A3B8;
+    color: #CBD5E1;
 }
-.insight-banner b { color: #F8FAFC; font-weight: 600; }
-.dot-green { display:inline-block; width:7px; height:7px; border-radius:50%; background:#00D09C; margin-right:8px; }
-.dot-amber { display:inline-block; width:7px; height:7px; border-radius:50%; background:#F59E0B; margin-right:8px; }
-.dot-rose  { display:inline-block; width:7px; height:7px; border-radius:50%; background:#F43F5E; margin-right:8px; }
+.insight-banner b { color: #FFFFFF; font-weight: 600; }
+.dot-green { display:inline-block; width:7px; height:7px; border-radius:50%; background:#34D399; margin-right:8px; }
+.dot-amber { display:inline-block; width:7px; height:7px; border-radius:50%; background:#FBBF24; margin-right:8px; }
+.dot-rose  { display:inline-block; width:7px; height:7px; border-radius:50%; background:#FB7185; margin-right:8px; }
 
 /* Tabs */
 .stTabs [data-baseweb="tab-list"] {
     background: transparent;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     gap: 28px;
     padding: 0;
     margin-bottom: 22px;
@@ -184,12 +185,12 @@ st.markdown("""
     border: none !important;
     border-bottom: 2px solid transparent !important;
     border-radius: 0 !important;
-    color: #64748B !important;
+    color: #94A3B8 !important;
     padding: 8px 2px 12px 2px !important;
     font-weight: 500;
     font-size: 0.9rem;
 }
-.stTabs [data-baseweb="tab"]:hover { color: #E2E8F0 !important; }
+.stTabs [data-baseweb="tab"]:hover { color: #FFFFFF !important; }
 .stTabs [aria-selected="true"] {
     background: transparent !important;
     color: #FFFFFF !important;
@@ -201,8 +202,8 @@ st.markdown("""
 /* Native Inputs */
 div[data-baseweb="select"] > div,
 div[data-testid="stNumberInput"] > div > div {
-    background: rgba(8, 15, 28, 0.65) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: rgba(8, 14, 28, 0.58) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
     border-radius: 10px !important;
     color: #FFFFFF !important;
 }
@@ -212,7 +213,7 @@ div[data-testid="stNumberInput"] input {
     font-weight: 500 !important;
 }
 .stSlider label, .stSelectbox label, .stNumberInput label {
-    color: #94A3B8 !important;
+    color: #CBD5E1 !important;
     font-weight: 500 !important;
     font-size: 0.82rem !important;
 }
@@ -220,24 +221,24 @@ div[data-testid="stNumberInput"] input {
 /* Section Headers & Panels */
 .glass-surface { border-radius: 16px; padding: 20px 22px; margin-bottom: 16px; }
 .section-title { font-size: 0.98rem; font-weight: 600; color: #F8FAFC; letter-spacing: -0.01em; margin: 0 0 2px 0; }
-.section-sub { font-size: 0.78rem; color: #64748B; margin-bottom: 12px; }
+.section-sub { font-size: 0.78rem; color: #94A3B8; margin-bottom: 12px; }
 
 /* Friction List */
-.friction-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.friction-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
 .friction-item:last-child { border-bottom: none; }
 .badge-critical {
-    background: rgba(244, 63, 94, 0.14);
-    color: #FB7185;
-    border: 1px solid rgba(244, 63, 94, 0.30);
+    background: rgba(244, 63, 94, 0.16);
+    color: #FDA4AF;
+    border: 1px solid rgba(244, 63, 94, 0.34);
     font-size: 0.70rem;
     font-weight: 600;
     padding: 3px 10px;
     border-radius: 6px;
 }
 .badge-warn {
-    background: rgba(245, 158, 11, 0.14);
-    color: #FBBF24;
-    border: 1px solid rgba(245, 158, 11, 0.30);
+    background: rgba(245, 158, 11, 0.16);
+    color: #FCD34D;
+    border: 1px solid rgba(245, 158, 11, 0.34);
     font-size: 0.70rem;
     font-weight: 600;
     padding: 3px 10px;
@@ -252,10 +253,10 @@ div[data-testid="stNumberInput"] input {
     padding: 8px 16px;
     font-size: 0.70rem;
     font-weight: 600;
-    color: #64748B;
+    color: #94A3B8;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     margin-bottom: 10px;
 }
 .fb-row {
@@ -268,51 +269,51 @@ div[data-testid="stNumberInput"] input {
     margin-bottom: 10px;
     transition: border-color 0.18s ease;
 }
-.fb-row:hover { border-color: rgba(52, 211, 153, 0.38) !important; }
+.fb-row:hover { border-color: rgba(103, 232, 249, 0.42) !important; }
 .fb-user-block { display: flex; align-items: flex-start; gap: 12px; }
 .fb-avatar {
     width: 32px;
     height: 32px;
     min-width: 32px;
     border-radius: 8px;
-    background: rgba(52, 211, 153, 0.14);
-    border: 1px solid rgba(52, 211, 153, 0.28);
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(103, 232, 249, 0.32);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 600;
     font-size: 0.74rem;
-    color: #A7F3D0;
+    color: #BAE6FD;
 }
 .fb-name { font-size: 0.85rem; font-weight: 600; color: #F8FAFC; margin-bottom: 2px; }
-.fb-msg { font-size: 0.80rem; color: #94A3B8; line-height: 1.45; margin-bottom: 6px; }
+.fb-msg { font-size: 0.80rem; color: #CBD5E1; line-height: 1.45; margin-bottom: 6px; }
 .fb-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .fb-tag {
     font-size: 0.67rem;
     font-weight: 500;
-    color: #94A3B8;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: #CBD5E1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     padding: 2px 7px;
     border-radius: 5px;
 }
 .sentiment-pill { height: 5px; width: 48px; border-radius: 99px; margin: 0 auto; }
-.pill-green  { background: #00D09C; }
-.pill-yellow { background: #F59E0B; }
-.pill-red    { background: #F43F5E; }
-.fb-score { text-align: right; font-size: 0.82rem; font-weight: 600; color: #E2E8F0; }
+.pill-green  { background: #34D399; }
+.pill-yellow { background: #FBBF24; }
+.pill-red    { background: #FB7185; }
+.fb-score { text-align: right; font-size: 0.82rem; font-weight: 600; color: #F8FAFC; }
 
 /* Progress Bars */
 .issue-row { margin-bottom: 12px; }
-.issue-label { display: flex; justify-content: space-between; font-size: 0.77rem; color: #CBD5E1; margin-bottom: 5px; }
-.issue-bar-bg { height: 5px; background: rgba(255, 255, 255, 0.07); border-radius: 99px; overflow: hidden; }
-.issue-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #00D09C, #67E8F9); }
+.issue-label { display: flex; justify-content: space-between; font-size: 0.77rem; color: #E2E8F0; margin-bottom: 5px; }
+.issue-bar-bg { height: 5px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
+.issue-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #34D399, #38BDF8, #818CF8); }
 </style>
 """, unsafe_allow_html=True)
 
 TOOLTIP_STYLE = dict(
-    bgcolor="rgba(5, 5, 16, 0.95)",
-    bordercolor="rgba(52, 211, 153, 0.34)",
+    bgcolor="rgba(4, 4, 12, 0.95)",
+    bordercolor="rgba(103, 232, 249, 0.38)",
     font=dict(family="Inter", size=12, color="#F8FAFC")
 )
 
@@ -322,12 +323,12 @@ TOOLTIP_STYLE = dict(
 XL_CSS = """
 <style>
 .xl-card, .st-key-xl_inputs {
-    background: linear-gradient(145deg, rgba(16, 28, 48, 0.52) 0%, rgba(8, 15, 28, 0.42) 100%) !important;
-    backdrop-filter: blur(28px) saturate(190%); -webkit-backdrop-filter: blur(28px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background: linear-gradient(145deg, rgba(16, 28, 52, 0.44) 0%, rgba(8, 14, 28, 0.34) 100%) !important;
+    backdrop-filter: blur(28px) saturate(200%); -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
     border-radius: 16px !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.24) !important;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 .xl-card { padding: 22px 24px; margin-bottom: 18px; }
 .st-key-xl_inputs { padding: 22px 24px 10px 24px !important; margin-bottom: 18px; }
@@ -336,9 +337,9 @@ XL_CSS = """
 .xl-head { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
     padding: 20px 24px; margin-bottom: 18px; }
 .xl-title { font-size: 1.35rem; font-weight: 700; color: #F8FAFC; letter-spacing: -0.02em; }
-.xl-subtitle { font-size: 0.83rem; color: #94A3B8; margin-top: 3px; max-width: 680px; line-height: 1.5; }
-.xl-live { display:inline-flex; align-items:center; gap:8px; font-size:0.73rem; font-weight:500; color:#94A3B8;
-    background: rgba(52, 211, 153, 0.09); border: 1px solid rgba(52, 211, 153, 0.25);
+.xl-subtitle { font-size: 0.83rem; color: #CBD5E1; margin-top: 3px; max-width: 680px; line-height: 1.5; }
+.xl-live { display:inline-flex; align-items:center; gap:8px; font-size:0.73rem; font-weight:500; color:#E2E8F0;
+    background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.30);
     padding: 6px 12px; border-radius: 99px; white-space: nowrap; }
 .xl-dot { width:7px; height:7px; border-radius:50%; background:#34D399; animation: xlpulse 2.4s ease-in-out infinite; }
 @keyframes xlpulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
@@ -348,12 +349,12 @@ XL_CSS = """
 .fe-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
 @media (max-width: 960px) { .fe-grid { grid-template-columns: 1fr; } }
 .fe-box {
-    background: linear-gradient(145deg, rgba(16, 28, 48, 0.52) 0%, rgba(8, 15, 28, 0.42) 100%);
-    backdrop-filter: blur(28px) saturate(190%);
-    -webkit-backdrop-filter: blur(28px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-top: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    background: linear-gradient(145deg, rgba(16, 28, 52, 0.44) 0%, rgba(8, 14, 28, 0.34) 100%);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     border-radius: 14px;
     padding: 16px 18px;
 }
@@ -361,23 +362,23 @@ XL_CSS = """
 .fe-kicker.amber { color: #FBBF75; }
 .fe-kicker.cyan { color: #67E8F9; }
 .fe-heading { font-size: 0.94rem; font-weight: 600; color: #F8FAFC; margin-bottom: 6px; }
-.fe-copy { font-size: 0.79rem; color: #94A3B8; line-height: 1.55; }
-.fe-list { margin: 8px 0 0 0; padding-left: 16px; font-size: 0.78rem; color: #CBD5E1; line-height: 1.55; }
+.fe-copy { font-size: 0.79rem; color: #CBD5E1; line-height: 1.55; }
+.fe-list { margin: 8px 0 0 0; padding-left: 16px; font-size: 0.78rem; color: #E2E8F0; line-height: 1.55; }
 .fe-list li { margin-bottom: 4px; }
 
 /* Text */
 .xl-card-title { font-size: 0.98rem; font-weight: 600; color: #F8FAFC; letter-spacing: -0.01em; }
 .xl-sub { font-size: 0.78rem; color: #94A3B8; margin: 2px 0 14px 0; line-height: 1.45; }
 .xl-label { font-size: 0.78rem; font-weight: 500; color: #94A3B8; }
-.xl-foot { font-size: 0.72rem; color: #7C8BA3; line-height: 1.5; margin-top: 4px; }
+.xl-foot { font-size: 0.72rem; color: #94A3B8; line-height: 1.5; margin-top: 4px; }
 
 /* Inputs */
-.st-key-xl_inputs label p { color: #94A3B8 !important; font-size: 0.8rem !important; font-weight: 500 !important; }
+.st-key-xl_inputs label p { color: #CBD5E1 !important; font-size: 0.8rem !important; font-weight: 500 !important; }
 .st-key-xl_inputs div[data-baseweb="select"] > div,
 .st-key-xl_inputs div[data-baseweb="input"],
 .st-key-xl_inputs div[data-baseweb="base-input"] {
-    background: rgba(5, 5, 16, 0.65) !important;
-    border-color: rgba(255, 255, 255, 0.14) !important;
+    background: rgba(4, 4, 12, 0.58) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
     border-radius: 10px !important; min-height: 44px; color: #F8FAFC !important;
 }
 .st-key-xl_inputs div[data-baseweb="input"]:focus-within,
@@ -389,71 +390,71 @@ XL_CSS = """
     background: #34D399 !important; border: 3px solid #091826 !important; box-shadow: none !important; }
 .st-key-xl_inputs [data-testid="stSliderThumbValue"] { color: #6EE7B7 !important; font-weight: 600; }
 .st-key-xl_inputs [data-testid="stSliderTickBarMin"],
-.st-key-xl_inputs [data-testid="stSliderTickBarMax"] { color: #64748B !important; }
+.st-key-xl_inputs [data-testid="stSliderTickBarMax"] { color: #94A3B8 !important; }
 .st-key-xl_inputs [data-baseweb="slider"] div[style*="linear-gradient"] { filter: hue-rotate(158deg) saturate(.62) brightness(.95); }
 
 /* Results */
 .xl-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.xl-eyebrow { font-size: 0.78rem; font-weight: 500; color: #94A3B8; }
+.xl-eyebrow { font-size: 0.78rem; font-weight: 500; color: #CBD5E1; }
 .xl-hero-val { font-size: 2.8rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; margin: 8px 0 6px 0; }
-.xl-hero-note { font-size: 0.82rem; color: #94A3B8; line-height: 1.5; }
+.xl-hero-note { font-size: 0.82rem; color: #CBD5E1; line-height: 1.5; }
 .xl-amber { color: #FBBF75; } .xl-emerald { color: #34D399; } .xl-lav { color: #67E8F9; }
 .xl-badge { font-size: 0.7rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; border: 1px solid; white-space: nowrap; }
-.xl-badge.amber { color:#FBBF75; background: rgba(251,191,117,.10); border-color: rgba(251,191,117,.28); }
-.xl-badge.emerald { color:#34D399; background: rgba(52,211,153,.10); border-color: rgba(52,211,153,.28); }
-.xl-badge.lav { color:#67E8F9; background: rgba(103,232,249,.10); border-color: rgba(103,232,249,.28); }
+.xl-badge.amber { color:#FBBF75; background: rgba(251,191,117,.12); border-color: rgba(251,191,117,.32); }
+.xl-badge.emerald { color:#34D399; background: rgba(52,211,153,.12); border-color: rgba(52,211,153,.32); }
+.xl-badge.lav { color:#67E8F9; background: rgba(103,232,249,.12); border-color: rgba(103,232,249,.32); }
 .xl-metrics { display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; padding-top: 16px;
-    border-top: 1px solid rgba(255,255,255,.10); }
+    border-top: 1px solid rgba(255,255,255,.12); }
 .xl-m-label { font-size: 0.72rem; color: #94A3B8; }
 .xl-m-val { font-size: 1.08rem; font-weight: 600; color: #F8FAFC; margin-top: 3px; }
 
 /* Breakdown */
 .xl-step { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding: 11px 0;
-    border-bottom: 1px solid rgba(255,255,255,.08); }
+    border-bottom: 1px solid rgba(255,255,255,.09); }
 .xl-step:last-child { border-bottom: none; padding-bottom: 0; }
 .xl-step-l { font-size: 0.84rem; color: #F8FAFC; font-weight: 500; }
-.xl-step-d { font-size: 0.74rem; color: #7C8BA3; margin-top: 2px; }
+.xl-step-d { font-size: 0.74rem; color: #94A3B8; margin-top: 2px; }
 .xl-step-v { font-size: 0.88rem; font-weight: 600; color: #F8FAFC; text-align: right; white-space: nowrap; }
 
 /* Timeline */
-.xl-legend { display:flex; gap:18px; flex-wrap:wrap; font-size:0.74rem; color:#94A3B8; margin-bottom: 6px; }
+.xl-legend { display:flex; gap:18px; flex-wrap:wrap; font-size:0.74rem; color:#CBD5E1; margin-bottom: 6px; }
 .xl-legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:7px; vertical-align:-1px; }
 .xl-tl { position: relative; height: 122px; margin: 6px 12px 0 12px; }
 .xl-tl-track { position:absolute; top:52px; left:0; right:0; height:10px; border-radius:99px; overflow:hidden; display:flex;
-    background: rgba(255,255,255,.10); }
-.xl-seg-apply { background: rgba(251,191,117,.58); }
-.xl-seg-free { background: rgba(52,211,153,.48); }
+    background: rgba(255,255,255,.12); }
+.xl-seg-apply { background: rgba(251,191,117,.62); }
+.xl-seg-free { background: rgba(52,211,153,.52); }
 .xl-pin { position:absolute; top:47px; width:20px; height:20px; margin-left:-10px; border-radius:50%; box-sizing:border-box; border:3px solid #091826; }
 .xl-pin.start { background:#94A3B8; } .xl-pin.thr { background:#34D399; } .xl-pin.cur { background:#67E8F9; }
-.xl-stem { position:absolute; top:30px; height:18px; width:1px; background: rgba(103,232,249,.55); }
+.xl-stem { position:absolute; top:30px; height:18px; width:1px; background: rgba(103,232,249,.6); }
 .xl-flag { position:absolute; top:4px; transform:translateX(-50%); font-size:0.72rem; font-weight:600; color:#67E8F9;
-    background: rgba(103,232,249,.10); border:1px solid rgba(103,232,249,.28); padding:3px 10px; border-radius:99px; white-space:nowrap; }
-.xl-tl-lab { position:absolute; top:76px; font-size:0.72rem; color:#94A3B8; line-height:1.4; white-space:nowrap; }
+    background: rgba(103,232,249,.12); border:1px solid rgba(103,232,249,.32); padding:3px 10px; border-radius:99px; white-space:nowrap; }
+.xl-tl-lab { position:absolute; top:76px; font-size:0.72rem; color:#CBD5E1; line-height:1.4; white-space:nowrap; }
 .xl-tl-lab b { display:block; color:#F8FAFC; font-weight:600; font-size:0.76rem; }
 .xl-stats { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-top: 10px; }
-.xl-stat { background: rgba(5,5,16,.48); border:1px solid rgba(255,255,255,.10); border-radius:12px; padding: 12px 14px; }
+.xl-stat { background: rgba(4,4,12,.45); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding: 12px 14px; }
 .xl-stat-l { font-size:0.72rem; color:#94A3B8; } .xl-stat-v { font-size:0.95rem; font-weight:600; color:#F8FAFC; margin-top:3px; }
 
 /* Comparison */
 .xl-cmp-h, .xl-cmp-r { display:grid; grid-template-columns: 1.5fr 1fr 1fr; gap:12px; align-items:center; }
-.xl-cmp-h { font-size:0.72rem; color:#7C8BA3; padding: 0 14px 8px 14px; }
+.xl-cmp-h { font-size:0.72rem; color:#94A3B8; padding: 0 14px 8px 14px; }
 .xl-cmp-r { padding: 11px 14px; border-radius: 11px; border: 1px solid transparent; font-size:0.85rem; color:#F8FAFC; margin-bottom: 4px; }
-.xl-cmp-r.thr { background: rgba(52,211,153,.08); border-color: rgba(52,211,153,.30); }
-.xl-cmp-r.cur { border-color: rgba(103,232,249,.32); background: rgba(103,232,249,.06); }
-.xl-cmp-r.thr.cur { border-color: rgba(52,211,153,.30); }
+.xl-cmp-r.thr { background: rgba(52,211,153,.10); border-color: rgba(52,211,153,.32); }
+.xl-cmp-r.cur { border-color: rgba(103,232,249,.34); background: rgba(103,232,249,.08); }
+.xl-cmp-r.thr.cur { border-color: rgba(52,211,153,.32); }
 .xl-tag { display:inline-block; font-size:0.66rem; font-weight:600; padding:2px 8px; border-radius:6px; margin: 4px 6px 0 0; }
-.xl-tag.thr { color:#34D399; background: rgba(52,211,153,.14); }
-.xl-tag.cur { color:#67E8F9; background: rgba(103,232,249,.14); }
-.xl-note { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 0.78rem; line-height: 1.55; color: #AEB9CC;
-    background: rgba(5,5,16,.48); border: 1px solid rgba(255,255,255,.10); border-left: 3px solid #67E8F9; }
+.xl-tag.thr { color:#34D399; background: rgba(52,211,153,.16); }
+.xl-tag.cur { color:#67E8F9; background: rgba(103,232,249,.16); }
+.xl-note { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 0.78rem; line-height: 1.55; color: #CBD5E1;
+    background: rgba(4,4,12,.45); border: 1px solid rgba(255,255,255,.12); border-left: 3px solid #67E8F9; }
 
 /* Insight */
 .xl-ins { border-left: 3px solid #34D399 !important; }
 .xl-ins.warn { border-left-color: #FBBF75 !important; }
 .xl-ins-title { font-size: 1.02rem; font-weight: 600; color:#F8FAFC; margin: 6px 0 8px 0; letter-spacing:-0.01em; }
-.xl-ins-body { font-size: 0.84rem; color:#B6C0D2; line-height: 1.6; }
+.xl-ins-body { font-size: 0.84rem; color:#CBD5E1; line-height: 1.6; }
 .xl-ins-pills { display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px; }
-.xl-prov { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.10); font-size: 0.74rem; color: #7C8BA3; line-height: 1.55; }
+.xl-prov { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); font-size: 0.74rem; color: #94A3B8; line-height: 1.55; }
 </style>
 """
 
@@ -832,7 +833,7 @@ with k2:
     st.markdown(f"""
     <div class="kpi-card">
         <div class="kpi-top"><span class="kpi-label">Average Rating</span>{ICON_STAR}</div>
-        <div class="kpi-value">{avg_rating:.2f} <span style="font-size:1rem;color:#64748B;font-weight:500;">/ 5.0</span></div>
+        <div class="kpi-value">{avg_rating:.2f} <span style="font-size:1rem;color:#94A3B8;font-weight:500;">/ 5.0</span></div>
         <div class="kpi-delta">Weighted mean score</div>
     </div>
     """, unsafe_allow_html=True)
@@ -840,7 +841,7 @@ with k3:
     st.markdown(f"""
     <div class="kpi-card">
         <div class="kpi-top"><span class="kpi-label">Positive Sentiment</span>{ICON_UP}</div>
-        <div class="kpi-value" style="color:#00D09C;">{pos_pct:.1f}%</div>
+        <div class="kpi-value" style="color:#34D399;">{pos_pct:.1f}%</div>
         <div class="kpi-delta">{pos_count:,} reviews (4–5 stars)</div>
     </div>
     """, unsafe_allow_html=True)
@@ -883,30 +884,32 @@ with tab1:
         fig_wave = go.Figure()
         fig_wave.add_trace(go.Scatter(
             x=x_labels, y=y_vals, mode="lines+markers", name="Actual Volume",
-            line=dict(color="#00D09C", width=2.6, shape="spline", smoothing=1.1),
-            marker=dict(size=6, color="#00D09C", line=dict(color="#050510", width=1.5)),
-            fill="tozeroy", fillcolor="rgba(0, 208, 156, 0.12)",
+            line=dict(color="#34D399", width=2.8, shape="spline", smoothing=1.1),
+            marker=dict(size=7, color="#34D399", line=dict(color="#04040C", width=1.5)),
+            fill="tozeroy", fillcolor="rgba(52, 211, 153, 0.16)",
             hovertemplate="<b>%{x}</b><br>Reviews: %{y:,}<extra></extra>"
         ))
         fig_wave.add_trace(go.Scatter(
-            x=x_labels, y=y_baseline, mode="lines", name="Engagement Index",
-            line=dict(color="#818CF8", width=2.0, shape="spline", smoothing=1.1),
+            x=x_labels, y=y_baseline, mode="lines+markers", name="Engagement Index",
+            line=dict(color="#818CF8", width=2.3, shape="spline", smoothing=1.1),
+            marker=dict(size=5, color="#818CF8"),
+            fill="tozeroy", fillcolor="rgba(129, 140, 248, 0.08)",
             hovertemplate="<b>%{x}</b><br>Index: %{y}<extra></extra>"
         ))
         fig_wave.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#94A3B8", family="Inter", size=11),
+            font=dict(color="#CBD5E1", family="Inter", size=11),
             hoverlabel=TOOLTIP_STYLE,
             margin=dict(l=12, r=12, t=28, b=12), height=285,
-            legend=dict(orientation="h", yanchor="top", y=1.14, xanchor="right", x=1, font=dict(size=11, color="#94A3B8")),
-            xaxis=dict(showgrid=False, zeroline=False, tickfont=dict(color="#94A3B8")),
-            yaxis=dict(showgrid=True, gridcolor="rgba(255, 255, 255, 0.08)", zeroline=False, tickfont=dict(color="#64748B")),
+            legend=dict(orientation="h", yanchor="top", y=1.14, xanchor="right", x=1, font=dict(size=11, color="#CBD5E1")),
+            xaxis=dict(showgrid=False, zeroline=False, tickfont=dict(color="#CBD5E1")),
+            yaxis=dict(showgrid=True, gridcolor="rgba(255, 255, 255, 0.09)", zeroline=False, tickfont=dict(color="#94A3B8")),
         )
         st.plotly_chart(fig_wave, use_container_width=True, config=PLOTLY_CONFIG)
 
     with col_right:
         st.markdown('<div class="section-title">Sentiment Breakdown</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Muted sentiment split across all reviews</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-sub">Multi-tone sentiment split across all reviews</div>', unsafe_allow_html=True)
 
         neu_pct = (neu_count / total_reviews) * 100 if total_reviews > 0 else 0
         r = 72
@@ -925,42 +928,42 @@ with tab1:
         <div class="glass-surface" style="height:305px; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:18px 22px;">
             <div style="flex:0 0 190px; display:flex; justify-content:center; align-items:center;">
                 <svg width="190" height="190" viewBox="0 0 210 210">
-                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="rgba(148, 163, 184, 0.08)" stroke-width="26"/>
-                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="#10B981" stroke-width="26"
+                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="26"/>
+                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="#34D399" stroke-width="26"
                         stroke-dasharray="{pos_len:.1f} {circ:.1f}" stroke-dashoffset="{pos_off:.1f}"
                         transform="rotate(-90 105 105)"/>
-                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="#E11D48" stroke-width="26"
+                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="#F43F5E" stroke-width="26"
                         stroke-dasharray="{neg_len:.1f} {circ:.1f}" stroke-dashoffset="{neg_off:.1f}"
                         transform="rotate(-90 105 105)"/>
-                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="#D97706" stroke-width="26"
+                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="#818CF8" stroke-width="26"
                         stroke-dasharray="{neu_len:.1f} {circ:.1f}" stroke-dashoffset="{neu_off:.1f}"
                         transform="rotate(-90 105 105)"/>
-                    <circle cx="105" cy="105" r="55" fill="#071220" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+                    <circle cx="105" cy="105" r="55" fill="rgba(6, 10, 24, 0.85)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
                     <text x="105" y="102" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="700" font-family="Inter">{total_reviews:,}</text>
                     <text x="105" y="120" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="500" font-family="Inter">Total</text>
                 </svg>
             </div>
             <div style="flex:1; display:flex; flex-direction:column; gap:12px;">
-                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.10);">
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(52,211,153,0.22);">
                     <div style="display:flex; align-items:center; gap:9px;">
-                        <span style="width:9px; height:9px; border-radius:3px; background:#10B981;"></span>
-                        <span style="font-size:0.82rem; color:#E2E8F0; font-weight:500;">Positive (4–5★)</span>
+                        <span style="width:9px; height:9px; border-radius:3px; background:#34D399;"></span>
+                        <span style="font-size:0.82rem; color:#F8FAFC; font-weight:500;">Positive (4–5★)</span>
                     </div>
                     <span style="font-size:0.82rem; font-weight:700; color:#34D399;">{pos_count:,} <span style="color:#94A3B8; font-weight:500;">({pos_pct:.1f}%)</span></span>
                 </div>
-                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.10);">
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(244,63,94,0.22);">
                     <div style="display:flex; align-items:center; gap:9px;">
-                        <span style="width:9px; height:9px; border-radius:3px; background:#E11D48;"></span>
-                        <span style="font-size:0.82rem; color:#E2E8F0; font-weight:500;">Negative (1–2★)</span>
+                        <span style="width:9px; height:9px; border-radius:3px; background:#F43F5E;"></span>
+                        <span style="font-size:0.82rem; color:#F8FAFC; font-weight:500;">Negative (1–2★)</span>
                     </div>
                     <span style="font-size:0.82rem; font-weight:700; color:#FDA4AF;">{neg_count:,} <span style="color:#94A3B8; font-weight:500;">({neg_pct:.1f}%)</span></span>
                 </div>
-                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.10);">
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(129,140,248,0.22);">
                     <div style="display:flex; align-items:center; gap:9px;">
-                        <span style="width:9px; height:9px; border-radius:3px; background:#D97706;"></span>
-                        <span style="font-size:0.82rem; color:#E2E8F0; font-weight:500;">Neutral (3★)</span>
+                        <span style="width:9px; height:9px; border-radius:3px; background:#818CF8;"></span>
+                        <span style="font-size:0.82rem; color:#F8FAFC; font-weight:500;">Neutral (3★)</span>
                     </div>
-                    <span style="font-size:0.82rem; font-weight:700; color:#FCD34D;">{neu_count:,} <span style="color:#94A3B8; font-weight:500;">({neu_pct:.1f}%)</span></span>
+                    <span style="font-size:0.82rem; font-weight:700; color:#A5B4FC;">{neu_count:,} <span style="color:#94A3B8; font-weight:500;">({neu_pct:.1f}%)</span></span>
                 </div>
             </div>
         </div>
@@ -981,7 +984,7 @@ with tab1:
             ("App Lag, Login & Glitches", app_bug_mentions, "Warning", "badge-warn"),
         ]
         items_html = "".join([
-            f'<div class="friction-item"><div><div style="font-size:0.88rem;font-weight:600;color:#F8FAFC;">{label}</div><div style="font-size:0.76rem;color:#64748B;">Mentioned in {count} low-rating reviews</div></div><span class="{badge_cls}">{severity}</span></div>'
+            f'<div class="friction-item"><div><div style="font-size:0.88rem;font-weight:600;color:#F8FAFC;">{label}</div><div style="font-size:0.76rem;color:#94A3B8;">Mentioned in {count} low-rating reviews</div></div><span class="{badge_cls}">{severity}</span></div>'
             for label, count, severity, badge_cls in friction_rows
         ])
         st.markdown(f'<div class="glass-surface">{items_html}</div>', unsafe_allow_html=True)
@@ -1011,14 +1014,21 @@ with tab1:
         val_path = f"M {sx:.1f} {sy:.1f} A {gr} {gr} 0 {large_arc_val} 1 {ex:.1f} {ey:.1f}"
 
         health_text = "Very Healthy" if pos_pct >= 80 else ("Moderate" if pos_pct >= 60 else "Needs Attention")
-        arc_color = "#00D09C" if pos_pct >= 80 else ("#F59E0B" if pos_pct >= 60 else "#F43F5E")
+        arc_color = "#34D399" if pos_pct >= 80 else ("#FBBF24" if pos_pct >= 60 else "#FB7185")
 
         st.markdown(f"""
         <div class="glass-surface" style="height:260px; display:flex; align-items:center; justify-content:center;">
             <svg width="280" height="205" viewBox="0 0 280 205">
-                <path d="{bg_path}" fill="none" stroke="rgba(148, 163, 184, 0.12)" stroke-width="9" stroke-linecap="round"/>
-                <path d="{val_path}" fill="none" stroke="{arc_color}" stroke-width="9" stroke-linecap="round"/>
-                <circle cx="{ex:.1f}" cy="{ey:.1f}" r="6.5" fill="{arc_color}" stroke="#FFFFFF" stroke-width="2"/>
+                <defs>
+                    <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#34D399"/>
+                        <stop offset="50%" stop-color="#38BDF8"/>
+                        <stop offset="100%" stop-color="#818CF8"/>
+                    </linearGradient>
+                </defs>
+                <path d="{bg_path}" fill="none" stroke="rgba(255, 255, 255, 0.12)" stroke-width="9" stroke-linecap="round"/>
+                <path d="{val_path}" fill="none" stroke="url(#pulseGrad)" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="{ex:.1f}" cy="{ey:.1f}" r="6.5" fill="#818CF8" stroke="#FFFFFF" stroke-width="2"/>
                 <text x="{cx}" y="{cy - 4}" text-anchor="middle" fill="#FFFFFF" font-size="38" font-weight="700" font-family="Inter" letter-spacing="-1">{pos_pct:.1f}%</text>
                 <text x="{cx}" y="{cy + 24}" text-anchor="middle" fill="{arc_color}" font-size="13" font-weight="600" font-family="Inter">{health_text}</text>
             </svg>
@@ -1088,19 +1098,22 @@ with tab2:
             labels=["Usability", "Exit Load", "Performance", "Support"],
             values=[t_usability, t_exit, t_perf, t_support],
             hole=0.72,
-            marker=dict(colors=["#10B981", "#818CF8", "#38BDF8", "#E11D48"], line=dict(color="#071220", width=2)),
+            marker=dict(
+                colors=["#34D399", "#38BDF8", "#818CF8", "#F472B6"],
+                line=dict(color="rgba(6, 10, 24, 0.9)", width=2.5)
+            ),
             textinfo="none",
             hovertemplate="<b>%{label}</b>: %{value} mentions (%{percent})<extra></extra>"
         )])
         fig_topic.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
             hoverlabel=TOOLTIP_STYLE, height=190, margin=dict(l=8, r=8, t=10, b=10),
-            showlegend=True, legend=dict(font=dict(size=10, color="#94A3B8"), orientation="v", y=0.5)
+            showlegend=True, legend=dict(font=dict(size=10, color="#CBD5E1"), orientation="v", y=0.5)
         )
         st.plotly_chart(fig_topic, use_container_width=True, config=PLOTLY_CONFIG)
 
         st.markdown('<div class="section-title" style="margin-top:16px;">Sentiment Trend</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Positive % across review batches</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-sub">Positive vs. negative % across review batches</div>', unsafe_allow_html=True)
 
         chunks = 5
         chunk_size = max(1, len(df) // chunks)
@@ -1115,22 +1128,25 @@ with tab2:
         fig_trend = go.Figure()
         fig_trend.add_trace(go.Scatter(
             x=batch_labels, y=batch_pos, mode="lines+markers",
-            line=dict(color="#00D09C", width=2.3, shape="spline", smoothing=1.1),
-            marker=dict(size=5), name="Positive %",
+            line=dict(color="#34D399", width=2.5, shape="spline", smoothing=1.1),
+            marker=dict(size=6, color="#34D399"),
+            fill="tozeroy", fillcolor="rgba(52, 211, 153, 0.12)",
+            name="Positive %",
             hovertemplate="<b>%{x}</b><br>Positive: %{y}%<extra></extra>"
         ))
         fig_trend.add_trace(go.Scatter(
             x=batch_labels, y=batch_neg, mode="lines+markers",
-            line=dict(color="#818CF8", width=2.0, shape="spline", smoothing=1.1),
-            marker=dict(size=5), name="Negative %",
+            line=dict(color="#818CF8", width=2.2, shape="spline", smoothing=1.1),
+            marker=dict(size=6, color="#818CF8"),
+            name="Negative %",
             hovertemplate="<b>%{x}</b><br>Negative: %{y}%<extra></extra>"
         ))
         fig_trend.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
             hoverlabel=TOOLTIP_STYLE, height=160, margin=dict(l=8, r=8, t=10, b=18),
             showlegend=False,
-            xaxis=dict(showgrid=False, tickfont=dict(size=10, color="#64748B")),
-            yaxis=dict(showgrid=True, gridcolor="rgba(255, 255, 255, 0.08)", showticklabels=False)
+            xaxis=dict(showgrid=False, tickfont=dict(size=10, color="#94A3B8")),
+            yaxis=dict(showgrid=True, gridcolor="rgba(255, 255, 255, 0.09)", showticklabels=False)
         )
         st.plotly_chart(fig_trend, use_container_width=True, config=PLOTLY_CONFIG)
 
