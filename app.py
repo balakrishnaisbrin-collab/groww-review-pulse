@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
 import os
+import math
 
 # --- PAGE CONFIGURATION ---
 st.set_page_config(
@@ -478,29 +479,74 @@ with tab1:
 
     with col_right:
         st.markdown('<div class="section-title">Sentiment Breakdown</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Positive, Negative, and Neutral share</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-sub">Distribution of reviews by sentiment</div>', unsafe_allow_html=True)
 
-        fig_donut = go.Figure(data=[go.Pie(
-            labels=["Positive (4–5)", "Negative (1–2)", "Neutral (3)"],
-            values=[pos_count, neg_count, neu_count],
-            hole=0.74, sort=False,
-            marker=dict(colors=["#00D09C", "#F43F5E", "#F59E0B"], line=dict(color="#050812", width=2)),
-            textinfo="none",
-            hovertemplate="<b>%{label}</b><br>Count: %{value:,} (%{percent})<extra></extra>"
-        )])
-        fig_donut.update_layout(
-            paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#F8FAFC", family="Inter"),
-            hoverlabel=TOOLTIP_STYLE,
-            margin=dict(l=10, r=10, t=20, b=16), height=290,
-            showlegend=True,
-            legend=dict(orientation="h", yanchor="bottom", y=-0.12, xanchor="center", x=0.5, font=dict(size=11, color="#CBD5E1")),
-            annotations=[dict(
-                text=f"<b>{total_reviews:,}</b><br><span style='font-size:11px;color:#94A3B8'>Reviews</span>",
-                x=0.5, y=0.5, font_size=22, showarrow=False, font_color="#FFFFFF"
-            )]
-        )
-        st.plotly_chart(fig_donut, use_container_width=True, config=PLOTLY_CONFIG)
+        neu_pct = (neu_count / total_reviews) * 100 if total_reviews > 0 else 0
+        r = 74
+        circ = 2 * math.pi * r
+        gap = 4
+
+        pos_len = max(0, (pos_pct / 100) * circ - gap)
+        neg_len = max(0, (neg_pct / 100) * circ - gap)
+        neu_len = max(0, (neu_pct / 100) * circ - gap)
+
+        pos_off = 0
+        neg_off = -(pos_len + gap)
+        neu_off = -(pos_len + neg_len + 2 * gap)
+
+        st.markdown(f"""
+        <div class="glass-surface" style="height:310px; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:18px 22px;">
+            <div style="flex:0 0 195px; display:flex; justify-content:center; align-items:center;">
+                <svg width="195" height="195" viewBox="0 0 210 210">
+                    <defs>
+                        <filter id="donutGlow" x="-25%" y="-25%" width="150%" height="150%">
+                            <feGaussianBlur stdDeviation="4" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="28"/>
+                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="#00E599" stroke-width="28"
+                        stroke-dasharray="{pos_len:.1f} {circ:.1f}" stroke-dashoffset="{pos_off:.1f}"
+                        transform="rotate(-90 105 105)" filter="url(#donutGlow)"/>
+                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="#F43F5E" stroke-width="28"
+                        stroke-dasharray="{neg_len:.1f} {circ:.1f}" stroke-dashoffset="{neg_off:.1f}"
+                        transform="rotate(-90 105 105)" filter="url(#donutGlow)"/>
+                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="#F59E0B" stroke-width="28"
+                        stroke-dasharray="{neu_len:.1f} {circ:.1f}" stroke-dashoffset="{neu_off:.1f}"
+                        transform="rotate(-90 105 105)"/>
+                    <circle cx="105" cy="105" r="56" fill="#070B14" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                    <text x="105" y="102" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700" font-family="Inter">{total_reviews:,}</text>
+                    <text x="105" y="121" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="500" font-family="Inter">Total</text>
+                </svg>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; gap:14px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);">
+                    <div style="display:flex; align-items:center; gap:9px;">
+                        <span style="width:10px; height:10px; border-radius:3px; background:#00E599; box-shadow:0 0 10px #00E599;"></span>
+                        <span style="font-size:0.82rem; color:#E2E8F0; font-weight:500;">Positive (4–5★)</span>
+                    </div>
+                    <span style="font-size:0.82rem; font-weight:700; color:#00E599;">{pos_count:,} <span style="color:#94A3B8; font-weight:500;">({pos_pct:.1f}%)</span></span>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);">
+                    <div style="display:flex; align-items:center; gap:9px;">
+                        <span style="width:10px; height:10px; border-radius:3px; background:#F43F5E; box-shadow:0 0 10px #F43F5E;"></span>
+                        <span style="font-size:0.82rem; color:#E2E8F0; font-weight:500;">Negative (1–2★)</span>
+                    </div>
+                    <span style="font-size:0.82rem; font-weight:700; color:#FB7185;">{neg_count:,} <span style="color:#94A3B8; font-weight:500;">({neg_pct:.1f}%)</span></span>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);">
+                    <div style="display:flex; align-items:center; gap:9px;">
+                        <span style="width:10px; height:10px; border-radius:3px; background:#F59E0B; box-shadow:0 0 10px #F59E0B;"></span>
+                        <span style="font-size:0.82rem; color:#E2E8F0; font-weight:500;">Neutral (3★)</span>
+                    </div>
+                    <span style="font-size:0.82rem; font-weight:700; color:#FBBF24;">{neu_count:,} <span style="color:#94A3B8; font-weight:500;">({neu_pct:.1f}%)</span></span>
+                </div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
     st.markdown("<div style='height:20px;'></div>", unsafe_allow_html=True)
 
@@ -526,23 +572,50 @@ with tab1:
         st.markdown('<div class="section-title">Overall Pulse Health</div>', unsafe_allow_html=True)
         st.markdown('<div class="section-sub">Customer satisfaction score (4–5 star rate)</div>', unsafe_allow_html=True)
 
-        fig_gauge = go.Figure(go.Indicator(
-            mode="gauge+number",
-            value=round(pos_pct, 1),
-            number={"suffix": "%", "font": {"size": 34, "color": "#FFFFFF", "family": "Inter"}},
-            gauge={
-                "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#475569"},
-                "bar": {"color": "#00D09C", "thickness": 0.72},
-                "bgcolor": "rgba(0,0,0,0)",
-                "borderwidth": 0,
-                "steps": [{"range": [0, 100], "color": "rgba(255, 255, 255, 0.06)"}],
-            }
-        ))
-        fig_gauge.update_layout(
-            paper_bgcolor="rgba(0,0,0,0)", hoverlabel=TOOLTIP_STYLE,
-            height=255, margin=dict(l=20, r=20, t=22, b=12)
-        )
-        st.plotly_chart(fig_gauge, use_container_width=True, config=PLOTLY_CONFIG)
+        cx, cy, gr = 140, 128, 92
+        start_deg = 160
+        sweep_deg = 220
+        val_ratio = max(0.0, min(1.0, pos_pct / 100.0))
+        end_deg = start_deg + sweep_deg * val_ratio
+
+        def polar(deg):
+            rad = math.radians(deg)
+            return cx + gr * math.cos(rad), cy + gr * math.sin(rad)
+
+        sx, sy = polar(start_deg)
+        tx, ty = polar(start_deg + sweep_deg)
+        ex, ey = polar(end_deg)
+
+        large_arc_bg = 1 if sweep_deg > 180 else 0
+        large_arc_val = 1 if (sweep_deg * val_ratio) > 180 else 0
+
+        bg_path = f"M {sx:.1f} {sy:.1f} A {gr} {gr} 0 {large_arc_bg} 1 {tx:.1f} {ty:.1f}"
+        val_path = f"M {sx:.1f} {sy:.1f} A {gr} {gr} 0 {large_arc_val} 1 {ex:.1f} {ey:.1f}"
+
+        health_text = "Very Healthy" if pos_pct >= 80 else ("Moderate" if pos_pct >= 60 else "Needs Attention")
+        arc_color = "#00E599" if pos_pct >= 80 else ("#F59E0B" if pos_pct >= 60 else "#F43F5E")
+
+        st.markdown(f"""
+        <div class="glass-surface" style="height:265px; display:flex; align-items:center; justify-content:center; position:relative;">
+            <div style="position:absolute; width:170px; height:170px; border-radius:50%; background:radial-gradient(circle, rgba(0,229,153,0.16) 0%, transparent 70%); pointer-events:none;"></div>
+            <svg width="280" height="210" viewBox="0 0 280 210" style="overflow:visible;">
+                <defs>
+                    <filter id="arcGlow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="5" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <path d="{bg_path}" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="10" stroke-linecap="round"/>
+                <path d="{val_path}" fill="none" stroke="{arc_color}" stroke-width="10" stroke-linecap="round" filter="url(#arcGlow)"/>
+                <circle cx="{ex:.1f}" cy="{ey:.1f}" r="8" fill="{arc_color}" stroke="#FFFFFF" stroke-width="3" filter="url(#arcGlow)"/>
+                <text x="{cx}" y="{cy - 4}" text-anchor="middle" fill="#FFFFFF" font-size="40" font-weight="700" font-family="Inter" letter-spacing="-1">{pos_pct:.1f}%</text>
+                <text x="{cx}" y="{cy + 26}" text-anchor="middle" fill="{arc_color}" font-size="14" font-weight="600" font-family="Inter">{health_text}</text>
+            </svg>
+        </div>
+        """, unsafe_allow_html=True)
 
 # ==========================================
 # TAB 2: USER FEEDBACK
