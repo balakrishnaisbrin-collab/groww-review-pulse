@@ -632,4 +632,3 @@ with tab3:
       <b>Important:</b> This calculator is an educational estimator. Preset and custom rules are illustrative inputs, not verified rules for any specific Groww product or mutual fund scheme. Actual exit loads can vary by scheme, units, investment date, redemption type and applicable scheme documents. Check the fund's official SID/KIM or AMC information before redeeming. This estimate excludes taxes and other charges.
     </div>
     """, unsafe_allow_html=True)
-
