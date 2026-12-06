@@ -1,8 +1,10 @@
+import os
+import math
+from datetime import date, timedelta
+
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
-import os
-import math
 
 # --- PAGE CONFIGURATION ---
 st.set_page_config(
@@ -11,6 +13,20 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
+
+# --- EMERALD SLIDER THEME (written once; takes effect after the next app restart) ---
+try:
+    _cfg_path = os.path.join(".streamlit", "config.toml")
+    if not os.path.exists(_cfg_path):
+        os.makedirs(".streamlit", exist_ok=True)
+        with open(_cfg_path, "w", encoding="utf-8") as _f:
+            _f.write(
+                '[theme]\nbase = "dark"\nprimaryColor = "#34D399"\n'
+                'backgroundColor = "#080F1E"\nsecondaryBackgroundColor = "#142238"\n'
+                'textColor = "#E6EBF5"\n'
+            )
+except OSError:
+    pass
 
 # --- MINIMALIST SVG ICONS ---
 ICON_PULSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D09C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>'
@@ -21,25 +37,34 @@ ICON_DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 
 PLOTLY_CONFIG = {"displayModeBar": False}
 
-# --- MODERN DEEP-NAVY & BLUE GLASS CSS ---
+# --- GLOBAL CSS: DEEP NAVY + PREMIUM GLASSY LIGHTING ---
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* Deep Navy & Blue Glass Backdrop with Subtle Emerald & Indigo Ambient Lighting */
+/* Page: deep navy (#080F1E) lit by soft lavender, steel-blue and emerald ambient light */
 .stApp {
-    background-color: #050814;
+    background-color: #080F1E;
     background-image:
-        radial-gradient(ellipse 65% 50% at 12% 8%, rgba(59, 130, 246, 0.24), transparent 65%),
-        radial-gradient(ellipse 55% 45% at 88% 12%, rgba(99, 102, 241, 0.22), transparent 65%),
-        radial-gradient(ellipse 50% 45% at 24% 88%, rgba(0, 208, 156, 0.14), transparent 65%),
-        radial-gradient(ellipse 60% 50% at 82% 85%, rgba(30, 64, 175, 0.24), transparent 68%),
-        linear-gradient(155deg, #050814 0%, #091024 52%, #060A18 100%);
+        radial-gradient(ellipse 70% 52% at 8% -4%,  rgba(165, 180, 252, 0.17), transparent 62%),
+        radial-gradient(ellipse 55% 48% at 96% 6%,  rgba(96, 130, 220, 0.15), transparent 64%),
+        radial-gradient(ellipse 60% 48% at 14% 104%, rgba(52, 211, 153, 0.09), transparent 66%),
+        radial-gradient(ellipse 55% 45% at 92% 98%, rgba(59, 90, 170, 0.18), transparent 68%),
+        linear-gradient(160deg, #0A1326 0%, #080F1E 50%, #070D1A 100%);
     background-attachment: fixed;
-    color: #F8FAFC;
+    color: #E6EBF5;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
+/* Faint diagonal light sheen across the viewport, like light catching glass */
+.stApp::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+        linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.022) 44%, rgba(255, 255, 255, 0.008) 52%, transparent 62%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 14%);
+}
+[data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: transparent !important; }
 
 .block-container {
     padding-top: 2rem !important;
@@ -49,7 +74,7 @@ st.markdown("""
 
 #MainMenu, footer, header {visibility: hidden;}
 
-/* Consistent Transparent Glass Panels */
+/* Consistent glass panels: translucent navy (#142238) with a light-catching top edge */
 .hero-header,
 .kpi-card,
 .glass-surface,
@@ -58,16 +83,16 @@ st.markdown("""
 [data-testid="stPlotlyChart"] {
     background: linear-gradient(
         150deg,
-        rgba(18, 28, 56, 0.58) 0%,
-        rgba(10, 16, 34, 0.46) 100%
+        rgba(24, 40, 66, 0.62) 0%,
+        rgba(14, 24, 44, 0.48) 100%
     ) !important;
-    backdrop-filter: blur(24px) saturate(165%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
+    backdrop-filter: blur(24px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
     border: 1px solid rgba(148, 163, 184, 0.14) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
     box-shadow:
-        0 14px 34px rgba(2, 6, 23, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+        0 14px 34px rgba(2, 6, 23, 0.50),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
 }
 
 [data-testid="stPlotlyChart"] {
@@ -107,9 +132,9 @@ st.markdown("""
 .hero-badge {
     font-size: 0.72rem;
     font-weight: 600;
-    color: #A5F3FC;
-    background: rgba(59, 130, 246, 0.14);
-    border: 1px solid rgba(96, 165, 250, 0.28);
+    color: #A5B4FC;
+    background: rgba(165, 180, 252, 0.10);
+    border: 1px solid rgba(165, 180, 252, 0.26);
     padding: 5px 12px;
     border-radius: 99px;
 }
@@ -122,7 +147,7 @@ st.markdown("""
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .kpi-card:hover {
-    border-color: rgba(129, 140, 248, 0.36) !important;
+    border-color: rgba(165, 180, 252, 0.34) !important;
     transform: translateY(-2px);
 }
 .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -132,7 +157,7 @@ st.markdown("""
 
 /* Insight Strip */
 .insight-banner {
-    background: linear-gradient(90deg, rgba(30, 58, 138, 0.28) 0%, rgba(15, 23, 42, 0.55) 50%, rgba(16, 185, 129, 0.14) 100%);
+    background: linear-gradient(90deg, rgba(30, 58, 138, 0.22) 0%, rgba(15, 23, 42, 0.55) 50%, rgba(16, 185, 129, 0.10) 100%);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(148, 163, 184, 0.14);
@@ -175,7 +200,7 @@ st.markdown("""
     background: transparent !important;
     color: #FFFFFF !important;
     font-weight: 600 !important;
-    border-bottom: 2px solid #00D09C !important;
+    border-bottom: 2px solid #34D399 !important;
 }
 .stTabs [data-baseweb="tab-highlight"] { display: none !important; }
 
@@ -249,15 +274,15 @@ div[data-testid="stNumberInput"] input {
     margin-bottom: 10px;
     transition: border-color 0.18s ease;
 }
-.fb-row:hover { border-color: rgba(129, 140, 248, 0.34) !important; }
+.fb-row:hover { border-color: rgba(165, 180, 252, 0.34) !important; }
 .fb-user-block { display: flex; align-items: flex-start; gap: 12px; }
 .fb-avatar {
     width: 32px;
     height: 32px;
     min-width: 32px;
     border-radius: 8px;
-    background: rgba(59, 130, 246, 0.14);
-    border: 1px solid rgba(96, 165, 250, 0.24);
+    background: rgba(165, 180, 252, 0.12);
+    border: 1px solid rgba(165, 180, 252, 0.24);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -288,27 +313,396 @@ div[data-testid="stNumberInput"] input {
 .issue-label { display: flex; justify-content: space-between; font-size: 0.77rem; color: #CBD5E1; margin-bottom: 5px; }
 .issue-bar-bg { height: 5px; background: rgba(255, 255, 255, 0.07); border-radius: 99px; overflow: hidden; }
 .issue-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #00D09C, #6366F1); }
-
-/* Exit Load Simulator */
-.sim-hero-result { border-radius: 16px; padding: 22px 24px; margin-bottom: 18px; }
-.sim-primary-label { font-size: 0.70rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B; }
-.sim-primary-val { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 6px 0 16px 0; }
-.sim-sub-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 14px; border-top: 1px solid rgba(148, 163, 184, 0.12); }
-.sim-sub-label { font-size: 0.69rem; color: #64748B; text-transform: uppercase; letter-spacing: 0.04em; }
-.sim-sub-val { font-size: 1.02rem; font-weight: 600; color: #F8FAFC; margin-top: 3px; }
-.scenario-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
-.scenario-table th { text-align: left; font-size: 0.70rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B; padding: 8px 4px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); }
-.scenario-table td { padding: 10px 4px; font-size: 0.83rem; color: #CBD5E1; border-bottom: 1px solid rgba(148, 163, 184, 0.06); }
-.scenario-table tr.active-row td { color: #00D09C; font-weight: 600; }
-.sim-disclaimer { font-size: 0.72rem; color: #64748B; margin-top: 12px; line-height: 1.45; }
 </style>
 """, unsafe_allow_html=True)
 
 TOOLTIP_STYLE = dict(
-    bgcolor="rgba(8, 13, 28, 0.94)",
-    bordercolor="rgba(129, 140, 248, 0.28)",
+    bgcolor="rgba(8, 15, 30, 0.94)",
+    bordercolor="rgba(165, 180, 252, 0.28)",
     font=dict(family="Inter", size=12, color="#F8FAFC")
 )
+
+# ============================================================================
+# EXIT LOAD CALCULATOR (redesigned tab)
+# Tokens: bg #080F1E | glass #142238 | emerald #34D399 | lavender #A5B4FC | amber #FBBF75
+# ============================================================================
+XL_CSS = """
+<style>
+.xl-card, .st-key-xl_inputs {
+    background: rgba(20, 34, 56, 0.62) !important;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.14) !important;
+    border-radius: 16px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.xl-card { padding: 22px 24px; margin-bottom: 18px; }
+.st-key-xl_inputs { padding: 22px 24px 10px 24px !important; margin-bottom: 18px; }
+
+/* Header */
+.xl-head { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    padding: 20px 24px; margin-bottom: 20px; }
+.xl-title { font-size: 1.35rem; font-weight: 700; color: #E6EBF5; letter-spacing: -0.02em; }
+.xl-subtitle { font-size: 0.83rem; color: #94A3B8; margin-top: 3px; max-width: 620px; line-height: 1.5; }
+.xl-live { display:inline-flex; align-items:center; gap:8px; font-size:0.73rem; font-weight:500; color:#94A3B8;
+    background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.22);
+    padding: 6px 12px; border-radius: 99px; white-space: nowrap; }
+.xl-dot { width:7px; height:7px; border-radius:50%; background:#34D399; animation: xlpulse 2.4s ease-in-out infinite; }
+@keyframes xlpulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .xl-dot { animation: none; } }
+
+/* Text */
+.xl-card-title { font-size: 0.98rem; font-weight: 600; color: #E6EBF5; letter-spacing: -0.01em; }
+.xl-sub { font-size: 0.78rem; color: #94A3B8; margin: 2px 0 14px 0; line-height: 1.45; }
+.xl-label { font-size: 0.78rem; font-weight: 500; color: #94A3B8; }
+.xl-foot { font-size: 0.72rem; color: #7C8BA3; line-height: 1.5; margin-top: 4px; }
+
+/* Inputs: consistent 44px height and spacing */
+.st-key-xl_inputs label p { color: #94A3B8 !important; font-size: 0.8rem !important; font-weight: 500 !important; }
+.st-key-xl_inputs div[data-baseweb="select"] > div,
+.st-key-xl_inputs div[data-baseweb="input"],
+.st-key-xl_inputs div[data-baseweb="base-input"] {
+    background: rgba(8, 15, 30, 0.55) !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+    border-radius: 10px !important; min-height: 44px; color: #E6EBF5 !important;
+}
+.st-key-xl_inputs div[data-baseweb="input"]:focus-within,
+.st-key-xl_inputs div[data-baseweb="select"] > div:focus-within { border-color: rgba(52, 211, 153, 0.55) !important; }
+.st-key-xl_inputs input { color: #E6EBF5 !important; font-weight: 500 !important; }
+.st-key-xl_inputs input:disabled { -webkit-text-fill-color: #94A3B8 !important; opacity: .75; }
+.st-key-xl_inputs [data-testid="stNumberInput"] button { background: transparent !important; color: #94A3B8 !important; }
+.st-key-xl_inputs [data-testid="stSlider"] [role="slider"] {
+    background: #34D399 !important; border: 3px solid #0E1A2E !important; box-shadow: none !important; }
+.st-key-xl_inputs [data-testid="stSliderThumbValue"] { color: #6EE7B7 !important; font-weight: 600; }
+.st-key-xl_inputs [data-testid="stSliderTickBarMin"],
+.st-key-xl_inputs [data-testid="stSliderTickBarMax"] { color: #64748B !important; }
+
+/* Emerald slider track (hue-shifts Streamlit's default red fill) */
+.st-key-xl_inputs [data-baseweb="slider"] div[style*="linear-gradient"] { filter: hue-rotate(158deg) saturate(.62) brightness(.95); }
+
+/* Results */
+.xl-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.xl-eyebrow { font-size: 0.78rem; font-weight: 500; color: #94A3B8; }
+.xl-hero-val { font-size: 2.8rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; margin: 8px 0 6px 0; }
+.xl-hero-note { font-size: 0.82rem; color: #94A3B8; line-height: 1.5; }
+.xl-amber { color: #FBBF75; } .xl-emerald { color: #34D399; } .xl-lav { color: #A5B4FC; }
+.xl-badge { font-size: 0.7rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; border: 1px solid; white-space: nowrap; }
+.xl-badge.amber { color:#FBBF75; background: rgba(251,191,117,.10); border-color: rgba(251,191,117,.28); }
+.xl-badge.emerald { color:#34D399; background: rgba(52,211,153,.10); border-color: rgba(52,211,153,.28); }
+.xl-badge.lav { color:#A5B4FC; background: rgba(165,180,252,.10); border-color: rgba(165,180,252,.28); }
+.xl-metrics { display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; padding-top: 16px;
+    border-top: 1px solid rgba(148,163,184,.12); }
+.xl-m-label { font-size: 0.72rem; color: #94A3B8; }
+.xl-m-val { font-size: 1.08rem; font-weight: 600; color: #E6EBF5; margin-top: 3px; }
+
+/* Breakdown */
+.xl-step { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding: 11px 0;
+    border-bottom: 1px solid rgba(148,163,184,.09); }
+.xl-step:last-child { border-bottom: none; padding-bottom: 0; }
+.xl-step-l { font-size: 0.84rem; color: #E6EBF5; font-weight: 500; }
+.xl-step-d { font-size: 0.74rem; color: #7C8BA3; margin-top: 2px; }
+.xl-step-v { font-size: 0.88rem; font-weight: 600; color: #E6EBF5; text-align: right; white-space: nowrap; }
+
+/* Timeline */
+.xl-legend { display:flex; gap:18px; flex-wrap:wrap; font-size:0.74rem; color:#94A3B8; margin-bottom: 6px; }
+.xl-legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:7px; vertical-align:-1px; }
+.xl-tl { position: relative; height: 122px; margin: 6px 12px 0 12px; }
+.xl-tl-track { position:absolute; top:52px; left:0; right:0; height:10px; border-radius:99px; overflow:hidden; display:flex;
+    background: rgba(148,163,184,.12); }
+.xl-seg-apply { background: rgba(251,191,117,.55); }
+.xl-seg-free { background: rgba(52,211,153,.45); }
+.xl-pin { position:absolute; top:47px; width:20px; height:20px; margin-left:-10px; border-radius:50%; box-sizing:border-box; border:3px solid #0E1A2E; }
+.xl-pin.start { background:#94A3B8; } .xl-pin.thr { background:#34D399; } .xl-pin.cur { background:#A5B4FC; }
+.xl-stem { position:absolute; top:30px; height:18px; width:1px; background: rgba(165,180,252,.5); }
+.xl-flag { position:absolute; top:4px; transform:translateX(-50%); font-size:0.72rem; font-weight:600; color:#A5B4FC;
+    background: rgba(165,180,252,.10); border:1px solid rgba(165,180,252,.28); padding:3px 10px; border-radius:99px; white-space:nowrap; }
+.xl-tl-lab { position:absolute; top:76px; font-size:0.72rem; color:#94A3B8; line-height:1.4; white-space:nowrap; }
+.xl-tl-lab b { display:block; color:#E6EBF5; font-weight:600; font-size:0.76rem; }
+.xl-stats { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-top: 10px; }
+.xl-stat { background: rgba(8,15,30,.4); border:1px solid rgba(148,163,184,.10); border-radius:12px; padding: 12px 14px; }
+.xl-stat-l { font-size:0.72rem; color:#94A3B8; } .xl-stat-v { font-size:0.95rem; font-weight:600; color:#E6EBF5; margin-top:3px; }
+
+/* Comparison */
+.xl-cmp-h, .xl-cmp-r { display:grid; grid-template-columns: 1.5fr 1fr 1fr; gap:12px; align-items:center; }
+.xl-cmp-h { font-size:0.72rem; color:#7C8BA3; padding: 0 14px 8px 14px; }
+.xl-cmp-r { padding: 11px 14px; border-radius: 11px; border: 1px solid transparent; font-size:0.85rem; color:#E6EBF5; margin-bottom: 4px; }
+.xl-cmp-r.thr { background: rgba(52,211,153,.07); border-color: rgba(52,211,153,.28); }
+.xl-cmp-r.cur { border-color: rgba(165,180,252,.30); background: rgba(165,180,252,.06); }
+.xl-cmp-r.thr.cur { border-color: rgba(52,211,153,.28); }
+.xl-tag { display:inline-block; font-size:0.66rem; font-weight:600; padding:2px 8px; border-radius:6px; margin: 4px 6px 0 0; }
+.xl-tag.thr { color:#34D399; background: rgba(52,211,153,.12); }
+.xl-tag.cur { color:#A5B4FC; background: rgba(165,180,252,.12); }
+.xl-note { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 0.78rem; line-height: 1.55; color: #AEB9CC;
+    background: rgba(8,15,30,.4); border: 1px solid rgba(148,163,184,.10); border-left: 3px solid #A5B4FC; }
+
+/* Insight */
+.xl-ins { border-left: 3px solid #34D399 !important; }
+.xl-ins.warn { border-left-color: #FBBF75 !important; }
+.xl-ins-title { font-size: 1.02rem; font-weight: 600; color:#E6EBF5; margin: 6px 0 8px 0; letter-spacing:-0.01em; }
+.xl-ins-body { font-size: 0.84rem; color:#B6C0D2; line-height: 1.6; }
+.xl-ins-pills { display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px; }
+.xl-prov { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(148,163,184,.12); font-size: 0.74rem; color: #7C8BA3; line-height: 1.55; }
+</style>
+"""
+
+PRESETS = {
+    "Equity Mutual Fund (1% < 365d)": (1.0, 365),
+    "Debt / Liquid Fund (0.5% < 7d)": (0.5, 7),
+    "Custom Rule": None,
+}
+
+
+# ----------------------------- helpers --------------------------------------
+def _md(html: str) -> None:
+    """Render HTML without indentation/blank lines (avoids markdown code blocks)."""
+    st.markdown("\n".join(l.strip() for l in html.splitlines() if l.strip()), unsafe_allow_html=True)
+
+
+def inr(value: float, decimals: int = 0) -> str:
+    """Indian digit grouping, e.g. ₹1,25,000."""
+    s = f"{abs(value):.{decimals}f}"
+    whole, _, frac = s.partition(".")
+    if len(whole) > 3:
+        head, tail, groups = whole[:-3], whole[-3:], []
+        while len(head) > 2:
+            groups.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            groups.insert(0, head)
+        whole = ",".join(groups + [tail])
+    return "₹" + whole + (("." + frac) if frac else "")
+
+
+def exit_load_fee(amount: float, rate_pct: float, cutoff: int, holding_days: int) -> float:
+    """Single source of truth: charged in full if holding < cutoff, otherwise zero."""
+    return amount * (rate_pct / 100.0) if holding_days < cutoff else 0.0
+
+
+def _join(nums) -> str:
+    nums = [str(n) for n in nums]
+    return nums[0] if len(nums) == 1 else ", ".join(nums[:-1]) + " and " + nums[-1]
+
+
+# ----------------------------- main -----------------------------------------
+def render_exit_load_tab() -> None:
+    st.markdown(XL_CSS, unsafe_allow_html=True)
+
+    _md("""
+    <div class="xl-card xl-head">
+        <div>
+            <div class="xl-title">Exit Load Calculator</div>
+            <div class="xl-subtitle">See what a redemption would cost before you sell. Adjust the rule, amount and holding period to find when the exit load ends.</div>
+        </div>
+        <div class="xl-live"><span class="xl-dot"></span>Live calculation</div>
+    </div>
+    """)
+
+    left, right = st.columns([1, 1.3], gap="large")
+
+    # ------------------------- inputs (left) --------------------------------
+    with left:
+        with st.container(border=True, key="xl_inputs"):
+            _md('<div class="xl-card-title">Redemption details</div><div class="xl-sub">Choose a rule, then set what you plan to redeem.</div>')
+            fund_type = st.selectbox("Fund Category", list(PRESETS.keys()))
+            is_custom = PRESETS[fund_type] is None
+            preset_rate, preset_days = PRESETS[fund_type] or (1.0, 365)
+
+            c1, c2 = st.columns(2)
+            with c1:
+                exit_rate = st.number_input(
+                    "Exit Load Rate (%)", min_value=0.0, max_value=3.0,
+                    value=float(preset_rate), step=0.25, format="%.2f",
+                    disabled=not is_custom, key=f"xl_rate_{fund_type}",
+                )
+            with c2:
+                cutoff_days = st.number_input(
+                    "Exit Load Period (Days)", min_value=7, max_value=730,
+                    value=int(preset_days), step=1,
+                    disabled=not is_custom, key=f"xl_cut_{fund_type}",
+                )
+
+            inv = st.number_input("Redemption Amount (₹)", min_value=1000, max_value=10000000, value=50000, step=1000)
+            max_slider = max(365, cutoff_days + 30)
+            days = st.slider("Holding Period (Days)", 1, max_slider, min(90, max_slider))
+
+            _md(f"""<div class="xl-foot">{"Custom rule: edit the rate and period above." if is_custom else "Preset rule: switch to Custom Rule to edit the rate and period."}</div>""")
+
+    # ------------------------- shared calculation ---------------------------
+    cutoff = int(cutoff_days)
+    eff_cutoff = cutoff if exit_rate > 0 else 0           # 0% rate means no window matters
+    fee = exit_load_fee(inv, exit_rate, eff_cutoff, days)
+    net = inv - fee
+    applies = fee > 0
+    days_left = max(0, eff_cutoff - days)
+    flat_fee = inv * exit_rate / 100.0
+    rate_txt = f"{exit_rate:g}%"
+
+    purchase = date.today() - timedelta(days=days)         # assumes redemption today
+    free_date = purchase + timedelta(days=eff_cutoff)
+    fmt = lambda d: d.strftime("%d %b %Y")
+
+    # ------------------------- results (right) ------------------------------
+    with right:
+        if applies:
+            badge, badge_cls, val_cls = "Exit load applies", "amber", "xl-amber"
+            note = f"{rate_txt} of {inr(inv)}, charged because day {days} is before the day {cutoff} threshold."
+        elif exit_rate == 0:
+            badge, badge_cls, val_cls = "No exit load", "emerald", "xl-emerald"
+            note = "A 0% rate means no exit load at any holding period."
+        else:
+            badge, badge_cls, val_cls = "Fee-free", "emerald", "xl-emerald"
+            note = f"Day {days} has reached the day {cutoff} threshold, so no exit load is charged."
+
+        _md(f"""
+        <div class="xl-card">
+            <div class="xl-row"><span class="xl-eyebrow">Estimated exit load</span><span class="xl-badge {badge_cls}">{badge}</span></div>
+            <div class="xl-hero-val {val_cls}">{inr(fee, 2)}</div>
+            <div class="xl-hero-note">{note}</div>
+            <div class="xl-metrics">
+                <div><div class="xl-m-label">Net payout</div><div class="xl-m-val xl-emerald">{inr(net)}</div></div>
+                <div><div class="xl-m-label">Redemption amount</div><div class="xl-m-val">{inr(inv)}</div></div>
+                <div><div class="xl-m-label">Holding period</div><div class="xl-m-val">{days} days</div></div>
+            </div>
+        </div>
+        """)
+
+        cmp_sym = "&lt;" if days < eff_cutoff else "&ge;"
+        _md(f"""
+        <div class="xl-card">
+            <div class="xl-card-title">How it's calculated</div>
+            <div class="xl-sub">Every figure above follows these four steps.</div>
+            <div class="xl-step"><div><div class="xl-step-l">1. Check the window</div><div class="xl-step-d">{days} days {cmp_sym} {eff_cutoff}-day exit load period</div></div>
+                <div class="xl-step-v {'xl-amber' if applies else 'xl-emerald'}">{"Applies" if applies else "Does not apply"}</div></div>
+            <div class="xl-step"><div><div class="xl-step-l">2. Apply the rate</div><div class="xl-step-d">Rate is charged only when the window applies</div></div>
+                <div class="xl-step-v">{rate_txt if applies else "0%"}</div></div>
+            <div class="xl-step"><div><div class="xl-step-l">3. Exit load</div><div class="xl-step-d">{inr(inv)} &times; {rate_txt if applies else "0%"}</div></div>
+                <div class="xl-step-v {val_cls}">{inr(fee, 2)}</div></div>
+            <div class="xl-step"><div><div class="xl-step-l">4. Net payout</div><div class="xl-step-d">{inr(inv)} &minus; {inr(fee, 2)}</div></div>
+                <div class="xl-step-v xl-emerald">{inr(net, 2)}</div></div>
+        </div>
+        """)
+
+    # ------------------------- timeline -------------------------------------
+    if eff_cutoff > 0:
+        axis_max = max(eff_cutoff * 1.4, min(days * 1.1, eff_cutoff * 3))
+    else:
+        axis_max = max(days * 1.1, 30)
+    cut_pct = eff_cutoff / axis_max * 100
+    day_pct = min(days / axis_max * 100, 100)
+    flag_pct = min(max(day_pct, 9), 91)
+    thr_lab = max(cut_pct, 38)
+
+    thr_html = ""
+    if eff_cutoff > 0:
+        thr_html = f"""
+        <div class="xl-pin thr" style="left:{cut_pct:.1f}%"></div>
+        <div class="xl-tl-lab" style="left:{thr_lab:.1f}%; transform:translateX(-50%); text-align:center;"><b>Day {eff_cutoff} &middot; Fee-free from</b>{fmt(free_date)}</div>
+        """
+    remaining_txt = f"{days_left} days" if days_left > 0 else "None"
+    window_txt = f"Day 0 to day {eff_cutoff}" if eff_cutoff > 0 else "Not applicable"
+    free_txt = f"Day {eff_cutoff} ({fmt(free_date)})" if eff_cutoff > 0 else "From day 0"
+
+    _md(f"""
+    <div class="xl-card">
+        <div class="xl-card-title">Exit load timeline</div>
+        <div class="xl-sub">Where your holding period sits against the exit load window. Dates assume you redeem today.</div>
+        <div class="xl-legend"><span><i style="background:rgba(251,191,117,.7)"></i>Exit load applies</span><span><i style="background:rgba(52,211,153,.6)"></i>Fee-free</span><span><i style="background:#A5B4FC"></i>Your holding period</span></div>
+        <div class="xl-tl">
+            <div class="xl-flag" style="left:{flag_pct:.1f}%">Day {days} &middot; Today</div>
+            <div class="xl-stem" style="left:{day_pct:.1f}%"></div>
+            <div class="xl-tl-track"><div class="xl-seg-apply" style="width:{cut_pct:.1f}%"></div><div class="xl-seg-free" style="width:{100 - cut_pct:.1f}%"></div></div>
+            <div class="xl-pin start" style="left:0%"></div>
+            {thr_html}
+            <div class="xl-pin cur" style="left:{day_pct:.1f}%"></div>
+            <div class="xl-tl-lab" style="left:0;"><b>Day 0 &middot; Purchase</b>{fmt(purchase)}</div>
+        </div>
+        <div class="xl-stats">
+            <div class="xl-stat"><div class="xl-stat-l">Exit load window</div><div class="xl-stat-v xl-amber">{window_txt}</div></div>
+            <div class="xl-stat"><div class="xl-stat-l">Days remaining</div><div class="xl-stat-v {'xl-amber' if days_left else 'xl-emerald'}">{remaining_txt}</div></div>
+            <div class="xl-stat"><div class="xl-stat-l">Fee-free from</div><div class="xl-stat-v xl-emerald">{free_txt}</div></div>
+        </div>
+    </div>
+    """)
+
+    # ------------------------- comparison + insight -------------------------
+    cmp_col, ins_col = st.columns([1.5, 1], gap="large")
+
+    with cmp_col:
+        base = [30, 90, 180, 365] if cutoff >= 30 else [1, 3, 7, 30]
+        points = sorted({d for d in base + [days, eff_cutoff] if d >= 1})
+        rows = ""
+        for d in points:
+            f = exit_load_fee(inv, exit_rate, eff_cutoff, d)       # independent per row
+            tags = ""
+            cls = "xl-cmp-r"
+            if eff_cutoff > 0 and d == eff_cutoff:
+                cls += " thr"; tags += '<span class="xl-tag thr">Fee-free threshold</span>'
+            if d == days:
+                cls += " cur"; tags += '<span class="xl-tag cur">Your selection</span>'
+            rows += f"""
+            <div class="{cls}">
+                <div><b>{d} days</b><div>{tags}</div></div>
+                <div class="{'xl-amber' if f > 0 else 'xl-emerald'}">{inr(f)}</div>
+                <div>{inr(inv - f)}</div>
+            </div>
+            """
+
+        inside = [d for d in points if d < eff_cutoff]
+        if len(inside) >= 2:
+            why = (f"Days {_join(inside)} all cost {inr(flat_fee)}. Exit load is a flat {rate_txt} of the redemption, "
+                   f"charged in full for any exit before day {eff_cutoff}. It does not taper, and drops to {inr(0)} only at day {eff_cutoff}.")
+        elif eff_cutoff > 0:
+            why = (f"Exit load is a flat {rate_txt} of the redemption, charged in full for any exit before day {eff_cutoff}. "
+                   f"It does not taper over time, and drops to {inr(0)} only at day {eff_cutoff}.")
+        else:
+            why = "At a 0% rate, no exit load applies at any holding period."
+
+        _md(f"""
+        <div class="xl-card">
+            <div class="xl-card-title">Compare holding periods</div>
+            <div class="xl-sub">Each row is calculated on its own from the same amount and rule.</div>
+            <div class="xl-cmp-h"><div>Holding period</div><div>Exit load</div><div>Net payout</div></div>
+            {rows}
+            <div class="xl-note">{why}</div>
+        </div>
+        """)
+
+    with ins_col:
+        if applies:
+            warn, title = " warn", f"Waiting {days_left} more days avoids {inr(fee)}"
+            body = (f"Redeeming on day {eff_cutoff} ({fmt(free_date)}) instead of today lifts your payout from "
+                    f"<b>{inr(net)}</b> to <b>{inr(inv)}</b>. Weigh this against market movement and when you need the cash, "
+                    f"since the fund's NAV can change by more than the fee in that time.")
+            pills = (f'<span class="xl-badge emerald">Potential saving {inr(fee)}</span>'
+                     f'<span class="xl-badge amber">Wait {days_left} days</span>')
+        elif exit_rate == 0:
+            warn, title = "", "No exit load at this rate"
+            body = f"With a 0% rate, redeeming today pays out the full <b>{inr(inv)}</b>. Timing doesn't affect the fee."
+            pills = '<span class="xl-badge emerald">Nothing to save</span>'
+        else:
+            over = days - eff_cutoff
+            since = f"{over} days ago" if over > 0 else "today"
+            warn, title = "", "You're clear of the exit load"
+            body = (f"The {eff_cutoff}-day window ended {since}, so redeeming now costs {inr(0)} and pays out the full "
+                    f"<b>{inr(inv)}</b>. Waiting longer won't change the fee.")
+            pills = '<span class="xl-badge emerald">Fee-free</span>'
+
+        if is_custom:
+            prov = f"Based on your custom rule of {rate_txt} before {cutoff} days. This is an illustrative rule, not an official fund or Groww rule."
+        else:
+            prov = (f"Based on the preset rule selected ({rate_txt} before {cutoff} days). Actual exit loads vary by scheme, "
+                    f"so check the scheme information document before you redeem.")
+
+        _md(f"""
+        <div class="xl-card xl-ins{warn}">
+            <div class="xl-eyebrow">Smart redemption insight</div>
+            <div class="xl-ins-title">{title}</div>
+            <div class="xl-ins-body">{body}</div>
+            <div class="xl-ins-pills">{pills}</div>
+            <div class="xl-prov">{prov}<br>Illustrative calculation using a {rate_txt} exit load before {cutoff} days. Not an official Groww or mutual fund scheme rule.</div>
+        </div>
+        """)
+
 
 # --- DATA LOADING ---
 @st.cache_data
@@ -424,7 +818,7 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 # --- NAVIGATION TABS ---
-tab1, tab2, tab3 = st.tabs(["Analytics Overview", "User Feedback", "Exit Load Intelligence"])
+tab1, tab2, tab3 = st.tabs(["Analytics Overview", "User Feedback", "Exit Load Calculator"])
 
 # ==========================================
 # TAB 1: ANALYTICS OVERVIEW
@@ -496,7 +890,7 @@ with tab1:
                     <circle cx="105" cy="105" r="{r}" fill="none" stroke="#D97706" stroke-width="26"
                         stroke-dasharray="{neu_len:.1f} {circ:.1f}" stroke-dashoffset="{neu_off:.1f}"
                         transform="rotate(-90 105 105)"/>
-                    <circle cx="105" cy="105" r="55" fill="#080D1E" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>
+                    <circle cx="105" cy="105" r="55" fill="#0B1426" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>
                     <text x="105" y="102" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="700" font-family="Inter">{total_reviews:,}</text>
                     <text x="105" y="120" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="500" font-family="Inter">Total</text>
                 </svg>
@@ -649,7 +1043,7 @@ with tab2:
             labels=["Usability", "Exit Load", "Performance", "Support"],
             values=[t_usability, t_exit, t_perf, t_support],
             hole=0.72,
-            marker=dict(colors=["#10B981", "#818CF8", "#38BDF8", "#E11D48"], line=dict(color="#080D1E", width=2)),
+            marker=dict(colors=["#10B981", "#818CF8", "#38BDF8", "#E11D48"], line=dict(color="#0B1426", width=2)),
             textinfo="none",
             hovertemplate="<b>%{label}</b>: %{value} mentions (%{percent})<extra></extra>"
         )])
@@ -706,84 +1100,7 @@ with tab2:
         )
 
 # ==========================================
-# TAB 3: EXIT LOAD INTELLIGENCE SIMULATOR
+# TAB 3: EXIT LOAD CALCULATOR
 # ==========================================
 with tab3:
-    st.markdown('<div class="section-title">Exit Load Intelligence</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-sub">Estimate redemption costs before making investment decisions</div>', unsafe_allow_html=True)
-
-    sim_left, sim_mid, sim_right = st.columns([1.05, 1.55, 1.1], gap="large")
-
-    with sim_left:
-        fund_type = st.selectbox(
-            "Fund Category",
-            ["Equity Mutual Fund (1% < 365d)", "Debt / Liquid Fund (0.5% < 7d)", "Custom Rule"]
-        )
-        if fund_type == "Equity Mutual Fund (1% < 365d)":
-            exit_rate, cutoff_days = 1.0, 365
-        elif fund_type == "Debt / Liquid Fund (0.5% < 7d)":
-            exit_rate, cutoff_days = 0.5, 7
-        else:
-            exit_rate = st.slider("Exit Load Rate (%)", 0.0, 3.0, 1.0, 0.25)
-            cutoff_days = st.slider("Exit Load Window (Days)", 7, 730, 365, 1)
-
-        inv = st.number_input("Redemption Amount (₹)", min_value=1000, max_value=10000000, value=50000, step=1000)
-        max_slider = max(365, cutoff_days + 30)
-        days = st.slider("Holding Period (Days)", 1, max_slider, min(90, max_slider))
-
-    fee = (inv * (exit_rate / 100.0)) if days < cutoff_days else 0.0
-    net = inv - fee
-    days_left = max(0, cutoff_days - days)
-
-    with sim_mid:
-        fee_color = "#FB7185" if fee > 0 else "#00D09C"
-        st.markdown(
-            f'<div class="sim-hero-result"><div class="sim-primary-label">Estimated Exit Load</div><div class="sim-primary-val" style="color:{fee_color};">₹{fee:,.2f}</div><div class="sim-sub-row"><div><div class="sim-sub-label">Net Payout</div><div class="sim-sub-val" style="color:#00D09C;">₹{net:,.0f}</div></div><div><div class="sim-sub-label">Redemption</div><div class="sim-sub-val">₹{inv:,.0f}</div></div><div><div class="sim-sub-label">Holding Period</div><div class="sim-sub-val">{days} days</div></div></div></div>',
-            unsafe_allow_html=True
-        )
-
-        st.markdown('<div class="section-title">Exit Load Cliff Timeline</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Shows when your redemption becomes 100% fee-free</div>', unsafe_allow_html=True)
-
-        x_days = sorted(list(set([1, max(1, cutoff_days // 4), max(1, cutoff_days // 2), max(1, cutoff_days - 1), cutoff_days, max_slider])))
-        y_fees = [(inv * (exit_rate / 100.0)) if d < cutoff_days else 0.0 for d in x_days]
-
-        fig_cliff = go.Figure()
-        fig_cliff.add_trace(go.Scatter(
-            x=x_days, y=y_fees, mode="lines", name="Exit Load (₹)",
-            line=dict(color="#818CF8", width=2.4, shape="hv"),
-            fill="tozeroy", fillcolor="rgba(99, 102, 241, 0.12)",
-            hovertemplate="Day %{x}<br>Fee: ₹%{y:,.0f}<extra></extra>"
-        ))
-        fig_cliff.add_trace(go.Scatter(
-            x=[days], y=[fee], mode="markers+text", name="Your Selection",
-            marker=dict(size=9, color="#00D09C", line=dict(color="#FFFFFF", width=2)),
-            text=[f"Day {days}: ₹{fee:,.0f}"], textposition="top center",
-            textfont=dict(color="#F8FAFC", size=11),
-            hovertemplate="<b>Selected: Day %{x}</b><br>Fee: ₹%{y:,.0f}<extra></extra>"
-        ))
-        fig_cliff.update_layout(
-            paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#94A3B8", family="Inter", size=11),
-            hoverlabel=TOOLTIP_STYLE, height=235, margin=dict(l=14, r=14, t=26, b=14),
-            showlegend=False,
-            xaxis=dict(title="Holding Period (Days)", showgrid=False, zeroline=False, tickfont=dict(color="#64748B")),
-            yaxis=dict(title="Exit Load (₹)", showgrid=True, gridcolor="rgba(148, 163, 184, 0.08)", zeroline=False, tickfont=dict(color="#64748B"))
-        )
-        st.plotly_chart(fig_cliff, use_container_width=True, config=PLOTLY_CONFIG)
-
-    with sim_right:
-        scenarios = [30, 90, 180, 365] if cutoff_days >= 30 else [1, 3, 7, 30]
-        rows_html = "".join([
-            f'<tr class="{"active-row" if ((inv * (exit_rate / 100.0)) if sc_day < cutoff_days else 0.0) == 0 else ""}"><td>{sc_day} days</td><td style="text-align:right;">₹{((inv * (exit_rate / 100.0)) if sc_day < cutoff_days else 0.0):,.0f}</td></tr>'
-            for sc_day in scenarios
-        ])
-        status_msg = (
-            f"Wait <b>{days_left} more days</b> to save <b style='color:#00D09C;'>₹{fee:,.0f}</b> in exit load."
-            if days_left > 0
-            else "<b style='color:#00D09C;'>Fee-free redemption!</b> You have passed the exit load window."
-        )
-        st.markdown(
-            f'<div class="glass-surface"><div class="section-title" style="margin-bottom:8px;">Compare Scenarios</div><table class="scenario-table"><thead><tr><th>Holding Period</th><th style="text-align:right;">Assumed Fee</th></tr></thead><tbody>{rows_html}</tbody></table><div class="sim-disclaimer">Illustrative calculation using a {exit_rate:.2g}% exit load before {cutoff_days} days, not an official Groww or mutual fund scheme rule.</div></div><div class="glass-surface"><div class="section-title" style="margin-bottom:6px;">Smart Redemption Insight</div><div style="font-size:0.83rem;color:#CBD5E1;line-height:1.55;">{status_msg}</div></div>',
-            unsafe_allow_html=True
-        )
+    render_exit_load_tab()
