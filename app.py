@@ -11,7 +11,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# --- INLINE MINIMALIST SVG ICONS (NO EMOJIS) ---
+# --- MINIMALIST SVG ICONS ---
 ICON_PULSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D09C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>'
 ICON_MSG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>'
 ICON_STAR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>'
@@ -20,18 +20,20 @@ ICON_DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 
 PLOTLY_CONFIG = {"displayModeBar": False}
 
-# --- PREMIUM OBSIDIAN FINTECH GLOSS CSS ---
+# --- PREMIUM DUAL-TONE AMBIENT LIGHTING & FROSTED GLASS CSS ---
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* Deep Obsidian Canvas with Subtle Top Ambient Spotlight */
+/* Rich Obsidian Base + Smooth Dual-Tone Ambient Lighting (Emerald + Sapphire/Indigo) */
 .stApp {
-    background-color: #06080D;
+    background-color: #050812;
     background-image:
-        radial-gradient(ellipse 70% 40% at 50% -10%, rgba(0, 208, 156, 0.14), transparent 70%),
-        radial-gradient(ellipse 45% 35% at 85% 5%, rgba(99, 102, 241, 0.10), transparent 65%),
-        linear-gradient(180deg, #06080D 0%, #090C14 100%);
+        radial-gradient(ellipse 60% 50% at 15% 10%, rgba(0, 208, 156, 0.34), transparent 65%),
+        radial-gradient(ellipse 55% 50% at 85% 15%, rgba(59, 130, 246, 0.30), transparent 65%),
+        radial-gradient(ellipse 50% 45% at 75% 88%, rgba(99, 102, 241, 0.24), transparent 65%),
+        radial-gradient(ellipse 45% 40% at 18% 85%, rgba(16, 185, 129, 0.18), transparent 65%),
+        linear-gradient(160deg, #050812 0%, #091022 50%, #070B18 100%);
     background-attachment: fixed;
     color: #F8FAFC;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -46,136 +48,122 @@ st.markdown("""
 
 #MainMenu, footer, header {visibility: hidden;}
 
-/* Premium Satin-Gloss Surface (Linear / Apple Dark Mode Style) */
+/* Frosted Translucent Glass Cards */
 .hero-header,
 .kpi-card,
 .glass-surface,
 .fb-row,
 .sim-hero-result,
 [data-testid="stPlotlyChart"] {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%) !important;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.085) 0%,
+        rgba(255, 255, 255, 0.03) 45%,
+        rgba(15, 23, 42, 0.36) 100%
+    ) !important;
+    backdrop-filter: blur(28px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.24) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.16) !important;
     box-shadow:
-        0 12px 32px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+        0 16px 38px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
 }
 
 [data-testid="stPlotlyChart"] {
-    border-radius: 16px !important;
-    padding: 8px 10px !important;
+    border-radius: 18px !important;
+    padding: 10px 12px !important;
 }
 
 /* Header */
 .hero-header {
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 18px 24px;
     margin-bottom: 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
-.hero-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
+.hero-left { display: flex; align-items: center; gap: 14px; }
 .hero-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: rgba(0, 208, 156, 0.10);
-    border: 1px solid rgba(0, 208, 156, 0.25);
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(0, 208, 156, 0.14);
+    border: 1px solid rgba(0, 208, 156, 0.34);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 .hero-title {
-    font-size: 1.35rem;
+    font-size: 1.38rem;
     font-weight: 700;
     color: #FFFFFF;
     letter-spacing: -0.025em;
     margin: 0;
 }
-.hero-sub {
-    color: #94A3B8;
-    font-size: 0.82rem;
-    margin-top: 2px;
-}
+.hero-sub { color: #CBD5E1; font-size: 0.82rem; margin-top: 2px; }
 .hero-badge {
     font-size: 0.72rem;
     font-weight: 600;
-    color: #00D09C;
-    background: rgba(0, 208, 156, 0.08);
-    border: 1px solid rgba(0, 208, 156, 0.22);
-    padding: 5px 12px;
+    color: #6EE7B7;
+    background: rgba(0, 208, 156, 0.12);
+    border: 1px solid rgba(0, 208, 156, 0.30);
+    backdrop-filter: blur(12px);
+    padding: 5px 13px;
     border-radius: 99px;
     letter-spacing: 0.02em;
 }
 
 /* KPI Cards */
 .kpi-card {
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 18px 20px;
     margin-bottom: 16px;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 .kpi-card:hover {
-    border-color: rgba(255, 255, 255, 0.18) !important;
-    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.26) !important;
+    transform: translateY(-3px);
+    box-shadow:
+        0 22px 46px rgba(0, 0, 0, 0.52),
+        0 0 24px rgba(0, 208, 156, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
 }
-.kpi-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-}
-.kpi-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: #94A3B8;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-.kpi-value {
-    font-size: 1.85rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-}
-.kpi-delta {
-    font-size: 0.75rem;
-    color: #64748B;
-    margin-top: 6px;
-}
+.kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.kpi-label { font-size: 0.72rem; font-weight: 600; color: #CBD5E1; text-transform: uppercase; letter-spacing: 0.06em; }
+.kpi-value { font-size: 1.85rem; font-weight: 700; color: #FFFFFF; letter-spacing: -0.03em; line-height: 1.1; }
+.kpi-delta { font-size: 0.75rem; color: #94A3B8; margin-top: 6px; }
 
-/* Minimalist Insight Strip */
+/* Frosted Insight Strip */
 .insight-banner {
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-left: 2px solid #00D09C;
-    border-radius: 12px;
-    padding: 11px 18px;
+    background: linear-gradient(90deg, rgba(0, 208, 156, 0.14) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(59, 130, 246, 0.14) 100%);
+    backdrop-filter: blur(24px) saturate(175%);
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    border-left: 3px solid #00D09C;
+    border-radius: 14px;
+    padding: 12px 18px;
     margin-bottom: 24px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 16px;
-    font-size: 0.81rem;
-    color: #94A3B8;
+    font-size: 0.82rem;
+    color: #CBD5E1;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
-.insight-banner b { color: #F8FAFC; font-weight: 600; }
-.dot-green { display:inline-block; width:7px; height:7px; border-radius:50%; background:#00D09C; margin-right:8px; }
-.dot-amber { display:inline-block; width:7px; height:7px; border-radius:50%; background:#F59E0B; margin-right:8px; }
-.dot-rose  { display:inline-block; width:7px; height:7px; border-radius:50%; background:#F43F5E; margin-right:8px; }
+.insight-banner b { color: #FFFFFF; font-weight: 600; }
+.dot-green { display:inline-block; width:7px; height:7px; border-radius:50%; background:#00D09C; box-shadow:0 0 8px #00D09C; margin-right:8px; }
+.dot-amber { display:inline-block; width:7px; height:7px; border-radius:50%; background:#F59E0B; box-shadow:0 0 8px #F59E0B; margin-right:8px; }
+.dot-rose  { display:inline-block; width:7px; height:7px; border-radius:50%; background:#F43F5E; box-shadow:0 0 8px #F43F5E; margin-right:8px; }
 
 /* Clean Underline Tabs */
 .stTabs [data-baseweb="tab-list"] {
     background: transparent;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     gap: 28px;
     padding: 0;
     margin-bottom: 24px;
@@ -185,15 +173,13 @@ st.markdown("""
     border: none !important;
     border-bottom: 2px solid transparent !important;
     border-radius: 0 !important;
-    color: #64748B !important;
+    color: #94A3B8 !important;
     padding: 8px 2px 12px 2px !important;
     font-weight: 500;
     font-size: 0.9rem;
     transition: color 0.18s ease;
 }
-.stTabs [data-baseweb="tab"]:hover {
-    color: #E2E8F0 !important;
-}
+.stTabs [data-baseweb="tab"]:hover { color: #FFFFFF !important; }
 .stTabs [aria-selected="true"] {
     background: transparent !important;
     color: #FFFFFF !important;
@@ -202,11 +188,13 @@ st.markdown("""
 }
 .stTabs [data-baseweb="tab-highlight"] { display: none !important; }
 
-/* Native Inputs Styled to Match Obsidian Glass */
+/* Frosted Glass Native Inputs */
 div[data-baseweb="select"] > div,
 div[data-testid="stNumberInput"] > div > div {
-    background: rgba(255, 255, 255, 0.03) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.25) !important;
     border-radius: 10px !important;
     color: #FFFFFF !important;
 }
@@ -216,52 +204,32 @@ div[data-testid="stNumberInput"] input {
     font-weight: 500 !important;
 }
 .stSlider label, .stSelectbox label, .stNumberInput label {
-    color: #94A3B8 !important;
+    color: #CBD5E1 !important;
     font-weight: 500 !important;
     font-size: 0.82rem !important;
 }
 
 /* Panels & Section Titles */
-.glass-surface {
-    border-radius: 16px;
-    padding: 20px 22px;
-    margin-bottom: 16px;
-}
-.section-title {
-    font-size: 0.98rem;
-    font-weight: 600;
-    color: #F8FAFC;
-    letter-spacing: -0.01em;
-    margin: 0 0 2px 0;
-}
-.section-sub {
-    font-size: 0.78rem;
-    color: #64748B;
-    margin-bottom: 14px;
-}
+.glass-surface { border-radius: 18px; padding: 20px 22px; margin-bottom: 16px; }
+.section-title { font-size: 0.98rem; font-weight: 600; color: #FFFFFF; letter-spacing: -0.01em; margin: 0 0 2px 0; }
+.section-sub { font-size: 0.78rem; color: #94A3B8; margin-bottom: 14px; }
 
 /* Friction List */
-.friction-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 13px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
+.friction-item { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
 .friction-item:last-child { border-bottom: none; }
 .badge-critical {
-    background: rgba(244, 63, 94, 0.12);
-    color: #FB7185;
-    border: 1px solid rgba(244, 63, 94, 0.28);
+    background: rgba(244, 63, 94, 0.16);
+    color: #FDA4AF;
+    border: 1px solid rgba(244, 63, 94, 0.35);
     font-size: 0.70rem;
     font-weight: 600;
     padding: 3px 10px;
     border-radius: 6px;
 }
 .badge-warn {
-    background: rgba(245, 158, 11, 0.12);
-    color: #FBBF24;
-    border: 1px solid rgba(245, 158, 11, 0.28);
+    background: rgba(245, 158, 11, 0.16);
+    color: #FDE68A;
+    border: 1px solid rgba(245, 158, 11, 0.35);
     font-size: 0.70rem;
     font-weight: 600;
     padding: 3px 10px;
@@ -276,10 +244,10 @@ div[data-testid="stNumberInput"] input {
     padding: 8px 16px;
     font-size: 0.70rem;
     font-weight: 600;
-    color: #64748B;
+    color: #94A3B8;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     margin-bottom: 10px;
 }
 .fb-row {
@@ -287,69 +255,69 @@ div[data-testid="stNumberInput"] input {
     grid-template-columns: 1fr 90px 65px;
     gap: 12px;
     align-items: center;
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 14px 16px;
     margin-bottom: 10px;
-    transition: border-color 0.18s ease;
+    transition: border-color 0.18s ease, transform 0.18s ease;
 }
-.fb-row:hover { border-color: rgba(255, 255, 255, 0.18) !important; }
+.fb-row:hover { border-color: rgba(255, 255, 255, 0.25) !important; transform: translateY(-1px); }
 .fb-user-block { display: flex; align-items: flex-start; gap: 12px; }
 .fb-avatar {
     width: 32px;
     height: 32px;
     min-width: 32px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 600;
     font-size: 0.74rem;
-    color: #E2E8F0;
+    color: #FFFFFF;
 }
-.fb-name { font-size: 0.85rem; font-weight: 600; color: #F8FAFC; margin-bottom: 2px; }
-.fb-msg { font-size: 0.80rem; color: #94A3B8; line-height: 1.45; margin-bottom: 6px; }
+.fb-name { font-size: 0.85rem; font-weight: 600; color: #FFFFFF; margin-bottom: 2px; }
+.fb-msg { font-size: 0.80rem; color: #CBD5E1; line-height: 1.45; margin-bottom: 6px; }
 .fb-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .fb-tag {
     font-size: 0.67rem;
     font-weight: 500;
-    color: #94A3B8;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #CBD5E1;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     padding: 2px 7px;
     border-radius: 5px;
 }
 .sentiment-pill { height: 5px; width: 48px; border-radius: 99px; margin: 0 auto; }
-.pill-green  { background: #00D09C; }
-.pill-yellow { background: #F59E0B; }
-.pill-red    { background: #F43F5E; }
-.fb-score { text-align: right; font-size: 0.82rem; font-weight: 600; color: #E2E8F0; }
+.pill-green  { background: #00D09C; box-shadow: 0 0 10px rgba(0, 208, 156, 0.7); }
+.pill-yellow { background: #F59E0B; box-shadow: 0 0 10px rgba(245, 158, 11, 0.7); }
+.pill-red    { background: #F43F5E; box-shadow: 0 0 10px rgba(244, 63, 94, 0.7); }
+.fb-score { text-align: right; font-size: 0.82rem; font-weight: 600; color: #FFFFFF; }
 
 /* Progress Bars */
 .issue-row { margin-bottom: 12px; }
-.issue-label { display: flex; justify-content: space-between; font-size: 0.77rem; color: #CBD5E1; margin-bottom: 5px; }
-.issue-bar-bg { height: 5px; background: rgba(255, 255, 255, 0.07); border-radius: 99px; overflow: hidden; }
-.issue-bar-fill { height: 100%; border-radius: 99px; background: #00D09C; }
+.issue-label { display: flex; justify-content: space-between; font-size: 0.77rem; color: #E2E8F0; margin-bottom: 5px; }
+.issue-bar-bg { height: 5px; background: rgba(255, 255, 255, 0.10); border-radius: 99px; overflow: hidden; }
+.issue-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #00D09C, #38BDF8); }
 
 /* Exit Load Simulator */
-.sim-hero-result { border-radius: 16px; padding: 22px 24px; margin-bottom: 20px; }
-.sim-primary-label { font-size: 0.70rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B; }
+.sim-hero-result { border-radius: 18px; padding: 22px 24px; margin-bottom: 20px; }
+.sim-primary-label { font-size: 0.70rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #94A3B8; }
 .sim-primary-val { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 6px 0 16px 0; }
-.sim-sub-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-.sim-sub-label { font-size: 0.69rem; color: #64748B; text-transform: uppercase; letter-spacing: 0.04em; }
-.sim-sub-val { font-size: 1.02rem; font-weight: 600; color: #F8FAFC; margin-top: 3px; }
+.sim-sub-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.sim-sub-label { font-size: 0.69rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.04em; }
+.sim-sub-val { font-size: 1.02rem; font-weight: 600; color: #FFFFFF; margin-top: 3px; }
 .scenario-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
-.scenario-table th { text-align: left; font-size: 0.70rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B; padding: 8px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-.scenario-table td { padding: 10px 4px; font-size: 0.83rem; color: #CBD5E1; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.scenario-table th { text-align: left; font-size: 0.70rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94A3B8; padding: 8px 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.scenario-table td { padding: 10px 4px; font-size: 0.83rem; color: #E2E8F0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .scenario-table tr.active-row td { color: #00D09C; font-weight: 600; }
-.sim-disclaimer { font-size: 0.72rem; color: #64748B; margin-top: 12px; line-height: 1.45; }
+.sim-disclaimer { font-size: 0.72rem; color: #94A3B8; margin-top: 12px; line-height: 1.45; }
 </style>
 """, unsafe_allow_html=True)
 
 TOOLTIP_STYLE = dict(
-    bgcolor="#0D111A",
-    bordercolor="rgba(255, 255, 255, 0.14)",
+    bgcolor="#0B1120",
+    bordercolor="rgba(255, 255, 255, 0.16)",
     font=dict(family="Inter", size=12, color="#F8FAFC")
 )
 
@@ -488,13 +456,13 @@ with tab1:
         fig_wave.add_trace(go.Scatter(
             x=x_labels, y=y_vals, mode="lines+markers", name="Actual Volume",
             line=dict(color="#00D09C", width=2.5, shape="spline"),
-            marker=dict(size=7, color="#00D09C", line=dict(color="#06080D", width=2)),
-            fill="tozeroy", fillcolor="rgba(0, 208, 156, 0.12)",
+            marker=dict(size=7, color="#00D09C", line=dict(color="#050812", width=2)),
+            fill="tozeroy", fillcolor="rgba(0, 208, 156, 0.14)",
             hovertemplate="<b>%{x}</b><br>Reviews: %{y:,}<extra></extra>"
         ))
         fig_wave.add_trace(go.Scatter(
             x=x_labels, y=y_baseline, mode="lines", name="Engagement Index",
-            line=dict(color="#64748B", width=1.8, shape="spline", dash="dot"),
+            line=dict(color="#94A3B8", width=1.8, shape="spline", dash="dot"),
             hovertemplate="<b>%{x}</b><br>Index: %{y}<extra></extra>"
         ))
         fig_wave.update_layout(
@@ -502,9 +470,9 @@ with tab1:
             font=dict(color="#94A3B8", family="Inter", size=11),
             hoverlabel=TOOLTIP_STYLE,
             margin=dict(l=12, r=12, t=30, b=12), height=290,
-            legend=dict(orientation="h", yanchor="top", y=1.14, xanchor="right", x=1, font=dict(size=11, color="#94A3B8")),
-            xaxis=dict(showgrid=False, zeroline=False, tickfont=dict(color="#94A3B8")),
-            yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False, tickfont=dict(color="#64748B")),
+            legend=dict(orientation="h", yanchor="top", y=1.14, xanchor="right", x=1, font=dict(size=11, color="#CBD5E1")),
+            xaxis=dict(showgrid=False, zeroline=False, tickfont=dict(color="#CBD5E1")),
+            yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.06)", zeroline=False, tickfont=dict(color="#94A3B8")),
         )
         st.plotly_chart(fig_wave, use_container_width=True, config=PLOTLY_CONFIG)
 
@@ -516,7 +484,7 @@ with tab1:
             labels=["Positive (4–5)", "Negative (1–2)", "Neutral (3)"],
             values=[pos_count, neg_count, neu_count],
             hole=0.74, sort=False,
-            marker=dict(colors=["#00D09C", "#F43F5E", "#F59E0B"], line=dict(color="#06080D", width=2)),
+            marker=dict(colors=["#00D09C", "#F43F5E", "#F59E0B"], line=dict(color="#050812", width=2)),
             textinfo="none",
             hovertemplate="<b>%{label}</b><br>Count: %{value:,} (%{percent})<extra></extra>"
         )])
@@ -526,9 +494,9 @@ with tab1:
             hoverlabel=TOOLTIP_STYLE,
             margin=dict(l=10, r=10, t=20, b=16), height=290,
             showlegend=True,
-            legend=dict(orientation="h", yanchor="bottom", y=-0.12, xanchor="center", x=0.5, font=dict(size=11, color="#94A3B8")),
+            legend=dict(orientation="h", yanchor="bottom", y=-0.12, xanchor="center", x=0.5, font=dict(size=11, color="#CBD5E1")),
             annotations=[dict(
-                text=f"<b>{total_reviews:,}</b><br><span style='font-size:11px;color:#64748B'>Reviews</span>",
+                text=f"<b>{total_reviews:,}</b><br><span style='font-size:11px;color:#94A3B8'>Reviews</span>",
                 x=0.5, y=0.5, font_size=22, showarrow=False, font_color="#FFFFFF"
             )]
         )
@@ -549,7 +517,7 @@ with tab1:
             ("App Lag, Login & Glitches", app_bug_mentions, "Warning", "badge-warn"),
         ]
         items_html = "".join([
-            f'<div class="friction-item"><div><div style="font-size:0.88rem;font-weight:600;color:#F8FAFC;">{label}</div><div style="font-size:0.76rem;color:#64748B;">Mentioned in {count} low-rating reviews</div></div><span class="{badge_cls}">{severity}</span></div>'
+            f'<div class="friction-item"><div><div style="font-size:0.88rem;font-weight:600;color:#F8FAFC;">{label}</div><div style="font-size:0.76rem;color:#94A3B8;">Mentioned in {count} low-rating reviews</div></div><span class="{badge_cls}">{severity}</span></div>'
             for label, count, severity, badge_cls in friction_rows
         ])
         st.markdown(f'<div class="glass-surface">{items_html}</div>', unsafe_allow_html=True)
@@ -563,11 +531,11 @@ with tab1:
             value=round(pos_pct, 1),
             number={"suffix": "%", "font": {"size": 34, "color": "#FFFFFF", "family": "Inter"}},
             gauge={
-                "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#334155"},
+                "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#475569"},
                 "bar": {"color": "#00D09C", "thickness": 0.72},
                 "bgcolor": "rgba(0,0,0,0)",
                 "borderwidth": 0,
-                "steps": [{"range": [0, 100], "color": "rgba(255, 255, 255, 0.05)"}],
+                "steps": [{"range": [0, 100], "color": "rgba(255, 255, 255, 0.06)"}],
             }
         ))
         fig_gauge.update_layout(
@@ -639,14 +607,14 @@ with tab2:
             labels=["Usability", "Exit Load", "Performance", "Support"],
             values=[t_usability, t_exit, t_perf, t_support],
             hole=0.72,
-            marker=dict(colors=["#00D09C", "#6366F1", "#38BDF8", "#F43F5E"], line=dict(color="#06080D", width=2)),
+            marker=dict(colors=["#00D09C", "#6366F1", "#38BDF8", "#F43F5E"], line=dict(color="#050812", width=2)),
             textinfo="none",
             hovertemplate="<b>%{label}</b>: %{value} mentions (%{percent})<extra></extra>"
         )])
         fig_topic.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
             hoverlabel=TOOLTIP_STYLE, height=190, margin=dict(l=8, r=8, t=10, b=10),
-            showlegend=True, legend=dict(font=dict(size=10, color="#94A3B8"), orientation="v", y=0.5)
+            showlegend=True, legend=dict(font=dict(size=10, color="#CBD5E1"), orientation="v", y=0.5)
         )
         st.plotly_chart(fig_topic, use_container_width=True, config=PLOTLY_CONFIG)
 
@@ -678,8 +646,8 @@ with tab2:
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
             hoverlabel=TOOLTIP_STYLE, height=160, margin=dict(l=8, r=8, t=10, b=18),
             showlegend=False,
-            xaxis=dict(showgrid=False, tickfont=dict(size=10, color="#64748B")),
-            yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", showticklabels=False)
+            xaxis=dict(showgrid=False, tickfont=dict(size=10, color="#94A3B8")),
+            yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.06)", showticklabels=False)
         )
         st.plotly_chart(fig_trend, use_container_width=True, config=PLOTLY_CONFIG)
 
@@ -740,7 +708,7 @@ with tab3:
         fig_cliff.add_trace(go.Scatter(
             x=x_days, y=y_fees, mode="lines", name="Exit Load (₹)",
             line=dict(color="#6366F1", width=2.4, shape="hv"),
-            fill="tozeroy", fillcolor="rgba(99, 102, 241, 0.12)",
+            fill="tozeroy", fillcolor="rgba(99, 102, 241, 0.14)",
             hovertemplate="Day %{x}<br>Fee: ₹%{y:,.0f}<extra></extra>"
         ))
         fig_cliff.add_trace(go.Scatter(
@@ -755,8 +723,8 @@ with tab3:
             font=dict(color="#94A3B8", family="Inter", size=11),
             hoverlabel=TOOLTIP_STYLE, height=235, margin=dict(l=14, r=14, t=26, b=14),
             showlegend=False,
-            xaxis=dict(title="Holding Period (Days)", showgrid=False, zeroline=False, tickfont=dict(color="#64748B")),
-            yaxis=dict(title="Exit Load (₹)", showgrid=True, gridcolor="rgba(255,255,255,0.05)", zeroline=False, tickfont=dict(color="#64748B"))
+            xaxis=dict(title="Holding Period (Days)", showgrid=False, zeroline=False, tickfont=dict(color="#94A3B8")),
+            yaxis=dict(title="Exit Load (₹)", showgrid=True, gridcolor="rgba(255,255,255,0.06)", zeroline=False, tickfont=dict(color="#94A3B8"))
         )
         st.plotly_chart(fig_cliff, use_container_width=True, config=PLOTLY_CONFIG)
 
