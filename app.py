@@ -42,7 +42,6 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* Page: rich obsidian-midnight (#060D17) lit by emerald, teal and cyan ambient light */
 .stApp {
     background-color: #060D17;
     background-image:
@@ -56,7 +55,6 @@ st.markdown("""
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
-/* Subtle diagonal glass sheen across the viewport */
 .stApp::before {
     content: "";
     position: fixed; inset: 0; pointer-events: none; z-index: 0;
@@ -74,7 +72,6 @@ st.markdown("""
 
 #MainMenu, footer, header {visibility: hidden;}
 
-/* Consistent emerald-teal glass panels with top specular highlight */
 .hero-header,
 .kpi-card,
 .glass-surface,
@@ -326,8 +323,7 @@ TOOLTIP_STYLE = dict(
 )
 
 # ============================================================================
-# EXIT LOAD CALCULATOR (redesigned tab)
-# Tokens: bg #060D17 | glass #0F2230 | emerald #34D399 | cyan #67E8F9 | amber #FBBF75
+# FEE EXPLAINER + EXIT LOAD CALCULATOR (3rd tab)
 # ============================================================================
 XL_CSS = """
 <style>
@@ -344,9 +340,9 @@ XL_CSS = """
 
 /* Header */
 .xl-head { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
-    padding: 20px 24px; margin-bottom: 20px; }
+    padding: 20px 24px; margin-bottom: 18px; }
 .xl-title { font-size: 1.35rem; font-weight: 700; color: #E6F1F5; letter-spacing: -0.02em; }
-.xl-subtitle { font-size: 0.83rem; color: #94A3B8; margin-top: 3px; max-width: 620px; line-height: 1.5; }
+.xl-subtitle { font-size: 0.83rem; color: #94A3B8; margin-top: 3px; max-width: 680px; line-height: 1.5; }
 .xl-live { display:inline-flex; align-items:center; gap:8px; font-size:0.73rem; font-weight:500; color:#94A3B8;
     background: rgba(52, 211, 153, 0.09); border: 1px solid rgba(52, 211, 153, 0.25);
     padding: 6px 12px; border-radius: 99px; white-space: nowrap; }
@@ -354,13 +350,31 @@ XL_CSS = """
 @keyframes xlpulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .xl-dot { animation: none; } }
 
+/* Explainer cards */
+.fe-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+@media (max-width: 960px) { .fe-grid { grid-template-columns: 1fr; } }
+.fe-box {
+    background: linear-gradient(155deg, rgba(16, 36, 52, 0.62) 0%, rgba(8, 18, 30, 0.52) 100%);
+    border: 1px solid rgba(94, 234, 212, 0.13);
+    border-top: 1px solid rgba(110, 231, 183, 0.20);
+    border-radius: 14px;
+    padding: 16px 18px;
+}
+.fe-kicker { font-size: 0.69rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #34D399; margin-bottom: 6px; }
+.fe-kicker.amber { color: #FBBF75; }
+.fe-kicker.cyan { color: #67E8F9; }
+.fe-heading { font-size: 0.94rem; font-weight: 600; color: #F8FAFC; margin-bottom: 6px; }
+.fe-copy { font-size: 0.79rem; color: #94A3B8; line-height: 1.55; }
+.fe-list { margin: 8px 0 0 0; padding-left: 16px; font-size: 0.78rem; color: #CBD5E1; line-height: 1.55; }
+.fe-list li { margin-bottom: 4px; }
+
 /* Text */
 .xl-card-title { font-size: 0.98rem; font-weight: 600; color: #E6F1F5; letter-spacing: -0.01em; }
 .xl-sub { font-size: 0.78rem; color: #94A3B8; margin: 2px 0 14px 0; line-height: 1.45; }
 .xl-label { font-size: 0.78rem; font-weight: 500; color: #94A3B8; }
 .xl-foot { font-size: 0.72rem; color: #7C8BA3; line-height: 1.5; margin-top: 4px; }
 
-/* Inputs: consistent 44px height and spacing */
+/* Inputs */
 .st-key-xl_inputs label p { color: #94A3B8 !important; font-size: 0.8rem !important; font-weight: 500 !important; }
 .st-key-xl_inputs div[data-baseweb="select"] > div,
 .st-key-xl_inputs div[data-baseweb="input"],
@@ -379,8 +393,6 @@ XL_CSS = """
 .st-key-xl_inputs [data-testid="stSliderThumbValue"] { color: #6EE7B7 !important; font-weight: 600; }
 .st-key-xl_inputs [data-testid="stSliderTickBarMin"],
 .st-key-xl_inputs [data-testid="stSliderTickBarMax"] { color: #64748B !important; }
-
-/* Emerald slider track */
 .st-key-xl_inputs [data-baseweb="slider"] div[style*="linear-gradient"] { filter: hue-rotate(158deg) saturate(.62) brightness(.95); }
 
 /* Results */
@@ -487,16 +499,49 @@ def _join(nums) -> str:
 
 
 # ----------------------------- main -----------------------------------------
-def render_exit_load_tab() -> None:
+def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
     st.markdown(XL_CSS, unsafe_allow_html=True)
 
-    _md("""
+    _md(f"""
     <div class="xl-card xl-head">
         <div>
-            <div class="xl-title">Exit Load Calculator</div>
-            <div class="xl-subtitle">See what a redemption would cost before you sell. Adjust the rule, amount and holding period to find when the exit load ends.</div>
+            <div class="xl-title">Fee Explainer &amp; Exit Load Guide</div>
+            <div class="xl-subtitle">Understand why exit load and redemption charges surprise investors in Play Store reviews, how holding-period cutoffs work, and how to model a redemption before selling.</div>
         </div>
-        <div class="xl-live"><span class="xl-dot"></span>Live calculation</div>
+        <div class="xl-live"><span class="xl-dot"></span>{fee_mentions_count} fee/exit reviews flagged</div>
+    </div>
+    """)
+
+    _md("""
+    <div class="fe-grid">
+        <div class="fe-box">
+            <div class="fe-kicker amber">Why It Surprises Users</div>
+            <div class="fe-heading">Exit load is scheme-specific &amp; cliff-based</div>
+            <div class="fe-copy">Users often expect a platform fee or a gradual discount as holding days pass, whereas exit load is set by the <b>AMC / scheme</b> and typically applies in full until the cutoff day.</div>
+            <ul class="fe-list">
+                <li><b>Cliff vs. taper:</b> Redeeming 1 day before the window ends can still trigger the full rate.</li>
+                <li><b>SIP tranches:</b> Each monthly SIP installment has its own purchase date and holding clock.</li>
+            </ul>
+        </div>
+        <div class="fe-box">
+            <div class="fe-kicker">How Redemption Math Works</div>
+            <div class="fe-heading">Exit load reduces redemption value</div>
+            <div class="fe-copy">When redeeming within the exit load window, the load percentage is deducted from the redeemed amount—and market NAV shifts can also move your final payout.</div>
+            <ul class="fe-list">
+                <li><b>Gross vs. net:</b> <code>Exit Load = Redemption × Rate%</code> (when holding &lt; cutoff).</li>
+                <li><b>Taxes are separate:</b> Capital gains tax depends on holding tenure and asset type.</li>
+            </ul>
+        </div>
+        <div class="fe-box">
+            <div class="fe-kicker cyan">Before You Redeem</div>
+            <div class="fe-heading">3-step check to avoid surprises</div>
+            <div class="fe-copy">A quick pre-redemption check helps prevent unexpected deductions and support escalations.</div>
+            <ul class="fe-list">
+                <li><b>Verify scheme rules:</b> Check the fund's exit load days &amp; rate in the scheme details.</li>
+                <li><b>Check unit age:</b> Confirm whether older or newer SIP units are being redeemed (FIFO).</li>
+                <li><b>Simulate below:</b> Compare redeeming today vs. waiting until the fee-free date.</li>
+            </ul>
+        </div>
     </div>
     """)
 
@@ -505,7 +550,7 @@ def render_exit_load_tab() -> None:
     # ------------------------- inputs (left) --------------------------------
     with left:
         with st.container(border=True, key="xl_inputs"):
-            _md('<div class="xl-card-title">Redemption details</div><div class="xl-sub">Choose a rule, then set what you plan to redeem.</div>')
+            _md('<div class="xl-card-title">Interactive Exit Load Simulator</div><div class="xl-sub">Choose a rule, then set what you plan to redeem.</div>')
             fund_type = st.selectbox("Fund Category", list(PRESETS.keys()))
             is_custom = PRESETS[fund_type] is None
             preset_rate, preset_days = PRESETS[fund_type] or (1.0, 365)
@@ -821,7 +866,7 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 # --- NAVIGATION TABS ---
-tab1, tab2, tab3 = st.tabs(["Analytics Overview", "User Feedback", "Exit Load Calculator"])
+tab1, tab2, tab3 = st.tabs(["Analytics Overview", "User Feedback", "Fee Explainer"])
 
 # ==========================================
 # TAB 1: ANALYTICS OVERVIEW
@@ -1103,7 +1148,7 @@ with tab2:
         )
 
 # ==========================================
-# TAB 3: EXIT LOAD CALCULATOR
+# TAB 3: FEE EXPLAINER
 # ==========================================
 with tab3:
-    render_exit_load_tab()
+    render_fee_explainer_tab(exit_load_mentions)
