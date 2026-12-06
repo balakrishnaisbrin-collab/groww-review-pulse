@@ -21,47 +21,65 @@ try:
         os.makedirs(".streamlit", exist_ok=True)
         with open(_cfg_path, "w", encoding="utf-8") as _f:
             _f.write(
-                '[theme]\nbase = "dark"\nprimaryColor = "#34D399"\n'
-                'backgroundColor = "#04040C"\nsecondaryBackgroundColor = "#101C30"\n'
+                '[theme]\nbase = "dark"\nprimaryColor = "#10B981"\n'
+                'backgroundColor = "#060918"\nsecondaryBackgroundColor = "#0F162E"\n'
                 'textColor = "#F8FAFC"\n'
             )
 except OSError:
     pass
 
 # --- MINIMALIST SVG ICONS ---
-ICON_PULSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>'
+ICON_PULSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>'
 ICON_MSG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>'
 ICON_STAR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>'
-ICON_UP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>'
+ICON_UP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>'
 ICON_DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>'
 
 PLOTLY_CONFIG = {"displayModeBar": False}
 
-# --- GLOBAL CSS: HIGH-INTENSITY MULTI-COLOR RADIAL GLOW + GLASSY SURFACES ---
+# --- GLOBAL CSS: FLOWING AURORA WAVE RIBBONS + DEEP INDIGO FROSTED GLASS ---
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 .stApp {
-    background-color: #04040C;
+    background-color: #060918;
     background-image:
-        radial-gradient(circle at 14% 12%, rgba(16, 185, 129, 0.45) 0%, transparent 44%),
-        radial-gradient(circle at 86% 16%, rgba(99, 102, 241, 0.42) 0%, transparent 48%),
-        radial-gradient(circle at 52% 52%, rgba(56, 189, 248, 0.24) 0%, transparent 50%),
-        radial-gradient(circle at 82% 86%, rgba(6, 182, 212, 0.40) 0%, transparent 50%),
-        radial-gradient(circle at 16% 84%, rgba(236, 72, 153, 0.36) 0%, transparent 48%),
-        linear-gradient(135deg, rgba(6, 10, 24, 0.88) 0%, rgba(10, 16, 34, 0.84) 100%);
+        /* Flowing diagonal aurora light ribbons (cobalt, violet-magenta, cyan-emerald) */
+        radial-gradient(ellipse 95% 34% at 22% 28%, rgba(56, 189, 248, 0.24) 0%, rgba(99, 102, 241, 0.16) 42%, transparent 72%),
+        radial-gradient(ellipse 90% 30% at 72% 48%, rgba(168, 85, 247, 0.24) 0%, rgba(236, 72, 153, 0.14) 45%, transparent 74%),
+        radial-gradient(ellipse 85% 32% at 36% 74%, rgba(16, 185, 129, 0.20) 0%, rgba(37, 99, 235, 0.22) 48%, transparent 76%),
+        linear-gradient(125deg,
+            rgba(6, 9, 24, 0.96) 0%,
+            rgba(18, 36, 86, 0.55) 26%,
+            rgba(76, 29, 118, 0.42) 48%,
+            rgba(14, 78, 110, 0.48) 72%,
+            rgba(6, 9, 24, 0.96) 100%
+        );
     background-attachment: fixed;
     color: #F8FAFC;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
+
+/* Silk light-wave streaks passing behind the glass cards */
 .stApp::before {
     content: "";
     position: fixed; inset: 0; pointer-events: none; z-index: 0;
     background:
-        linear-gradient(120deg, transparent 24%, rgba(255, 255, 255, 0.04) 43%, rgba(255, 255, 255, 0.012) 52%, transparent 64%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 16%);
+        linear-gradient(112deg,
+            transparent 18%,
+            rgba(56, 189, 248, 0.08) 31%,
+            rgba(192, 132, 252, 0.10) 41%,
+            rgba(45, 212, 191, 0.07) 50%,
+            transparent 63%
+        ),
+        linear-gradient(158deg,
+            transparent 35%,
+            rgba(99, 102, 241, 0.09) 49%,
+            rgba(244, 114, 182, 0.06) 58%,
+            transparent 72%
+        );
 }
 [data-testid="stAppViewContainer"], [data-testid="stHeader"] { background: transparent !important; }
 
@@ -73,18 +91,21 @@ st.markdown("""
 
 #MainMenu, footer, header {visibility: hidden;}
 
+/* Ultra-clean dark glass cards letting aurora ribbons bleed subtly through */
 .hero-header,
 .kpi-card,
 .glass-surface,
 .fb-row,
 .sim-hero-result,
 [data-testid="stPlotlyChart"] {
-    background: linear-gradient(145deg, rgba(16, 28, 52, 0.44) 0%, rgba(8, 14, 28, 0.34) 100%) !important;
-    backdrop-filter: blur(28px) saturate(200%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    background: linear-gradient(145deg, rgba(13, 20, 42, 0.62) 0%, rgba(8, 12, 28, 0.52) 100%) !important;
+    backdrop-filter: blur(26px) saturate(185%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow:
+        0 18px 42px rgba(2, 4, 14, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
 [data-testid="stPlotlyChart"] {
@@ -107,8 +128,8 @@ st.markdown("""
     width: 40px;
     height: 40px;
     border-radius: 11px;
-    background: rgba(52, 211, 153, 0.16);
-    border: 1px solid rgba(52, 211, 153, 0.38);
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.36);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -126,7 +147,7 @@ st.markdown("""
     font-weight: 600;
     color: #6EE7B7;
     background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(52, 211, 153, 0.34);
+    border: 1px solid rgba(52, 211, 153, 0.32);
     padding: 5px 12px;
     border-radius: 99px;
 }
@@ -139,10 +160,10 @@ st.markdown("""
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 .kpi-card:hover {
-    border-color: rgba(103, 232, 249, 0.45) !important;
+    border-color: rgba(129, 140, 248, 0.48) !important;
     box-shadow:
-        0 20px 46px rgba(0, 0, 0, 0.72),
-        0 0 28px rgba(56, 189, 248, 0.18) !important;
+        0 20px 46px rgba(2, 4, 14, 0.80),
+        0 0 28px rgba(99, 102, 241, 0.20) !important;
     transform: translateY(-2px);
 }
 .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -152,11 +173,11 @@ st.markdown("""
 
 /* Insight Strip */
 .insight-banner {
-    background: linear-gradient(95deg, rgba(16, 185, 129, 0.20) 0%, rgba(16, 28, 52, 0.48) 50%, rgba(99, 102, 241, 0.20) 100%);
-    backdrop-filter: blur(26px) saturate(190%);
-    -webkit-backdrop-filter: blur(26px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-left: 3px solid #34D399;
+    background: linear-gradient(95deg, rgba(16, 185, 129, 0.16) 0%, rgba(13, 20, 42, 0.64) 50%, rgba(99, 102, 241, 0.18) 100%);
+    backdrop-filter: blur(24px) saturate(185%);
+    -webkit-backdrop-filter: blur(24px) saturate(185%);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-left: 3px solid #10B981;
     border-radius: 12px;
     padding: 11px 18px;
     margin-bottom: 22px;
@@ -168,9 +189,9 @@ st.markdown("""
     color: #CBD5E1;
 }
 .insight-banner b { color: #FFFFFF; font-weight: 600; }
-.dot-green { display:inline-block; width:7px; height:7px; border-radius:50%; background:#34D399; margin-right:8px; }
-.dot-amber { display:inline-block; width:7px; height:7px; border-radius:50%; background:#FBBF24; margin-right:8px; }
-.dot-rose  { display:inline-block; width:7px; height:7px; border-radius:50%; background:#FB7185; margin-right:8px; }
+.dot-green { display:inline-block; width:7px; height:7px; border-radius:50%; background:#10B981; margin-right:8px; }
+.dot-amber { display:inline-block; width:7px; height:7px; border-radius:50%; background:#F59E0B; margin-right:8px; }
+.dot-rose  { display:inline-block; width:7px; height:7px; border-radius:50%; background:#F43F5E; margin-right:8px; }
 
 /* Tabs */
 .stTabs [data-baseweb="tab-list"] {
@@ -195,15 +216,15 @@ st.markdown("""
     background: transparent !important;
     color: #FFFFFF !important;
     font-weight: 600 !important;
-    border-bottom: 2px solid #34D399 !important;
+    border-bottom: 2px solid #38BDF8 !important;
 }
 .stTabs [data-baseweb="tab-highlight"] { display: none !important; }
 
 /* Native Inputs */
 div[data-baseweb="select"] > div,
 div[data-testid="stNumberInput"] > div > div {
-    background: rgba(8, 14, 28, 0.58) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: rgba(8, 12, 28, 0.68) !important;
+    border: 1px solid rgba(148, 163, 184, 0.20) !important;
     border-radius: 10px !important;
     color: #FFFFFF !important;
 }
@@ -222,6 +243,32 @@ div[data-testid="stNumberInput"] input {
 .glass-surface { border-radius: 16px; padding: 20px 22px; margin-bottom: 16px; }
 .section-title { font-size: 0.98rem; font-weight: 600; color: #F8FAFC; letter-spacing: -0.01em; margin: 0 0 2px 0; }
 .section-sub { font-size: 0.78rem; color: #94A3B8; margin-bottom: 12px; }
+
+/* Premium Donut Legend Rows */
+.donut-leg-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.18s ease, background 0.18s ease;
+}
+.donut-leg-row:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+.donut-leg-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
 
 /* Friction List */
 .friction-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
@@ -269,21 +316,21 @@ div[data-testid="stNumberInput"] input {
     margin-bottom: 10px;
     transition: border-color 0.18s ease;
 }
-.fb-row:hover { border-color: rgba(103, 232, 249, 0.42) !important; }
+.fb-row:hover { border-color: rgba(129, 140, 248, 0.45) !important; }
 .fb-user-block { display: flex; align-items: flex-start; gap: 12px; }
 .fb-avatar {
     width: 32px;
     height: 32px;
     min-width: 32px;
     border-radius: 8px;
-    background: rgba(56, 189, 248, 0.16);
-    border: 1px solid rgba(103, 232, 249, 0.32);
+    background: rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(129, 140, 248, 0.34);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 600;
     font-size: 0.74rem;
-    color: #BAE6FD;
+    color: #C7D2FE;
 }
 .fb-name { font-size: 0.85rem; font-weight: 600; color: #F8FAFC; margin-bottom: 2px; }
 .fb-msg { font-size: 0.80rem; color: #CBD5E1; line-height: 1.45; margin-bottom: 6px; }
@@ -298,22 +345,22 @@ div[data-testid="stNumberInput"] input {
     border-radius: 5px;
 }
 .sentiment-pill { height: 5px; width: 48px; border-radius: 99px; margin: 0 auto; }
-.pill-green  { background: #34D399; }
-.pill-yellow { background: #FBBF24; }
-.pill-red    { background: #FB7185; }
+.pill-green  { background: #10B981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.55); }
+.pill-yellow { background: #F59E0B; box-shadow: 0 0 8px rgba(245, 158, 11, 0.55); }
+.pill-red    { background: #F43F5E; box-shadow: 0 0 8px rgba(244, 63, 94, 0.55); }
 .fb-score { text-align: right; font-size: 0.82rem; font-weight: 600; color: #F8FAFC; }
 
 /* Progress Bars */
 .issue-row { margin-bottom: 12px; }
 .issue-label { display: flex; justify-content: space-between; font-size: 0.77rem; color: #E2E8F0; margin-bottom: 5px; }
 .issue-bar-bg { height: 5px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
-.issue-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #34D399, #38BDF8, #818CF8); }
+.issue-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10B981, #38BDF8, #818CF8); }
 </style>
 """, unsafe_allow_html=True)
 
 TOOLTIP_STYLE = dict(
-    bgcolor="rgba(4, 4, 12, 0.95)",
-    bordercolor="rgba(103, 232, 249, 0.38)",
+    bgcolor="rgba(6, 9, 24, 0.96)",
+    bordercolor="rgba(129, 140, 248, 0.42)",
     font=dict(family="Inter", size=12, color="#F8FAFC")
 )
 
@@ -323,12 +370,12 @@ TOOLTIP_STYLE = dict(
 XL_CSS = """
 <style>
 .xl-card, .st-key-xl_inputs {
-    background: linear-gradient(145deg, rgba(16, 28, 52, 0.44) 0%, rgba(8, 14, 28, 0.34) 100%) !important;
-    backdrop-filter: blur(28px) saturate(200%); -webkit-backdrop-filter: blur(28px) saturate(200%);
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: linear-gradient(145deg, rgba(13, 20, 42, 0.62) 0%, rgba(8, 12, 28, 0.52) 100%) !important;
+    backdrop-filter: blur(26px) saturate(185%); -webkit-backdrop-filter: blur(26px) saturate(185%);
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
     border-radius: 16px !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow: 0 18px 42px rgba(2, 4, 14, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 .xl-card { padding: 22px 24px; margin-bottom: 18px; }
 .st-key-xl_inputs { padding: 22px 24px 10px 24px !important; margin-bottom: 18px; }
@@ -339,9 +386,9 @@ XL_CSS = """
 .xl-title { font-size: 1.35rem; font-weight: 700; color: #F8FAFC; letter-spacing: -0.02em; }
 .xl-subtitle { font-size: 0.83rem; color: #CBD5E1; margin-top: 3px; max-width: 680px; line-height: 1.5; }
 .xl-live { display:inline-flex; align-items:center; gap:8px; font-size:0.73rem; font-weight:500; color:#E2E8F0;
-    background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.30);
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.32);
     padding: 6px 12px; border-radius: 99px; white-space: nowrap; }
-.xl-dot { width:7px; height:7px; border-radius:50%; background:#34D399; animation: xlpulse 2.4s ease-in-out infinite; }
+.xl-dot { width:7px; height:7px; border-radius:50%; background:#10B981; animation: xlpulse 2.4s ease-in-out infinite; }
 @keyframes xlpulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .xl-dot { animation: none; } }
 
@@ -349,18 +396,18 @@ XL_CSS = """
 .fe-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
 @media (max-width: 960px) { .fe-grid { grid-template-columns: 1fr; } }
 .fe-box {
-    background: linear-gradient(145deg, rgba(16, 28, 52, 0.44) 0%, rgba(8, 14, 28, 0.34) 100%);
-    backdrop-filter: blur(28px) saturate(200%);
-    -webkit-backdrop-filter: blur(28px) saturate(200%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-top: 1px solid rgba(255, 255, 255, 0.26);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    background: linear-gradient(145deg, rgba(13, 20, 42, 0.62) 0%, rgba(8, 12, 28, 0.52) 100%);
+    backdrop-filter: blur(26px) saturate(185%);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 18px 42px rgba(2, 4, 14, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     border-radius: 14px;
     padding: 16px 18px;
 }
 .fe-kicker { font-size: 0.69rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #34D399; margin-bottom: 6px; }
 .fe-kicker.amber { color: #FBBF75; }
-.fe-kicker.cyan { color: #67E8F9; }
+.fe-kicker.cyan { color: #38BDF8; }
 .fe-heading { font-size: 0.94rem; font-weight: 600; color: #F8FAFC; margin-bottom: 6px; }
 .fe-copy { font-size: 0.79rem; color: #CBD5E1; line-height: 1.55; }
 .fe-list { margin: 8px 0 0 0; padding-left: 16px; font-size: 0.78rem; color: #E2E8F0; line-height: 1.55; }
@@ -377,17 +424,17 @@ XL_CSS = """
 .st-key-xl_inputs div[data-baseweb="select"] > div,
 .st-key-xl_inputs div[data-baseweb="input"],
 .st-key-xl_inputs div[data-baseweb="base-input"] {
-    background: rgba(4, 4, 12, 0.58) !important;
-    border-color: rgba(255, 255, 255, 0.16) !important;
+    background: rgba(6, 9, 24, 0.68) !important;
+    border-color: rgba(148, 163, 184, 0.20) !important;
     border-radius: 10px !important; min-height: 44px; color: #F8FAFC !important;
 }
 .st-key-xl_inputs div[data-baseweb="input"]:focus-within,
-.st-key-xl_inputs div[data-baseweb="select"] > div:focus-within { border-color: rgba(52, 211, 153, 0.55) !important; }
+.st-key-xl_inputs div[data-baseweb="select"] > div:focus-within { border-color: rgba(56, 189, 248, 0.55) !important; }
 .st-key-xl_inputs input { color: #F8FAFC !important; font-weight: 500 !important; }
 .st-key-xl_inputs input:disabled { -webkit-text-fill-color: #94A3B8 !important; opacity: .75; }
 .st-key-xl_inputs [data-testid="stNumberInput"] button { background: transparent !important; color: #94A3B8 !important; }
 .st-key-xl_inputs [data-testid="stSlider"] [role="slider"] {
-    background: #34D399 !important; border: 3px solid #091826 !important; box-shadow: none !important; }
+    background: #10B981 !important; border: 3px solid #091826 !important; box-shadow: none !important; }
 .st-key-xl_inputs [data-testid="stSliderThumbValue"] { color: #6EE7B7 !important; font-weight: 600; }
 .st-key-xl_inputs [data-testid="stSliderTickBarMin"],
 .st-key-xl_inputs [data-testid="stSliderTickBarMax"] { color: #94A3B8 !important; }
@@ -398,11 +445,11 @@ XL_CSS = """
 .xl-eyebrow { font-size: 0.78rem; font-weight: 500; color: #CBD5E1; }
 .xl-hero-val { font-size: 2.8rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; margin: 8px 0 6px 0; }
 .xl-hero-note { font-size: 0.82rem; color: #CBD5E1; line-height: 1.5; }
-.xl-amber { color: #FBBF75; } .xl-emerald { color: #34D399; } .xl-lav { color: #67E8F9; }
+.xl-amber { color: #FBBF75; } .xl-emerald { color: #34D399; } .xl-lav { color: #38BDF8; }
 .xl-badge { font-size: 0.7rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; border: 1px solid; white-space: nowrap; }
 .xl-badge.amber { color:#FBBF75; background: rgba(251,191,117,.12); border-color: rgba(251,191,117,.32); }
 .xl-badge.emerald { color:#34D399; background: rgba(52,211,153,.12); border-color: rgba(52,211,153,.32); }
-.xl-badge.lav { color:#67E8F9; background: rgba(103,232,249,.12); border-color: rgba(103,232,249,.32); }
+.xl-badge.lav { color:#38BDF8; background: rgba(56,189,248,.12); border-color: rgba(56,189,248,.32); }
 .xl-metrics { display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; padding-top: 16px;
     border-top: 1px solid rgba(255,255,255,.12); }
 .xl-m-label { font-size: 0.72rem; color: #94A3B8; }
@@ -425,14 +472,14 @@ XL_CSS = """
 .xl-seg-apply { background: rgba(251,191,117,.62); }
 .xl-seg-free { background: rgba(52,211,153,.52); }
 .xl-pin { position:absolute; top:47px; width:20px; height:20px; margin-left:-10px; border-radius:50%; box-sizing:border-box; border:3px solid #091826; }
-.xl-pin.start { background:#94A3B8; } .xl-pin.thr { background:#34D399; } .xl-pin.cur { background:#67E8F9; }
-.xl-stem { position:absolute; top:30px; height:18px; width:1px; background: rgba(103,232,249,.6); }
-.xl-flag { position:absolute; top:4px; transform:translateX(-50%); font-size:0.72rem; font-weight:600; color:#67E8F9;
-    background: rgba(103,232,249,.12); border:1px solid rgba(103,232,249,.32); padding:3px 10px; border-radius:99px; white-space:nowrap; }
+.xl-pin.start { background:#94A3B8; } .xl-pin.thr { background:#34D399; } .xl-pin.cur { background:#38BDF8; }
+.xl-stem { position:absolute; top:30px; height:18px; width:1px; background: rgba(56,189,248,.6); }
+.xl-flag { position:absolute; top:4px; transform:translateX(-50%); font-size:0.72rem; font-weight:600; color:#38BDF8;
+    background: rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.32); padding:3px 10px; border-radius:99px; white-space:nowrap; }
 .xl-tl-lab { position:absolute; top:76px; font-size:0.72rem; color:#CBD5E1; line-height:1.4; white-space:nowrap; }
 .xl-tl-lab b { display:block; color:#F8FAFC; font-weight:600; font-size:0.76rem; }
 .xl-stats { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-top: 10px; }
-.xl-stat { background: rgba(4,4,12,.45); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding: 12px 14px; }
+.xl-stat { background: rgba(6,9,24,.55); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding: 12px 14px; }
 .xl-stat-l { font-size:0.72rem; color:#94A3B8; } .xl-stat-v { font-size:0.95rem; font-weight:600; color:#F8FAFC; margin-top:3px; }
 
 /* Comparison */
@@ -440,13 +487,13 @@ XL_CSS = """
 .xl-cmp-h { font-size:0.72rem; color:#94A3B8; padding: 0 14px 8px 14px; }
 .xl-cmp-r { padding: 11px 14px; border-radius: 11px; border: 1px solid transparent; font-size:0.85rem; color:#F8FAFC; margin-bottom: 4px; }
 .xl-cmp-r.thr { background: rgba(52,211,153,.10); border-color: rgba(52,211,153,.32); }
-.xl-cmp-r.cur { border-color: rgba(103,232,249,.34); background: rgba(103,232,249,.08); }
+.xl-cmp-r.cur { border-color: rgba(56,189,248,.34); background: rgba(56,189,248,.08); }
 .xl-cmp-r.thr.cur { border-color: rgba(52,211,153,.32); }
 .xl-tag { display:inline-block; font-size:0.66rem; font-weight:600; padding:2px 8px; border-radius:6px; margin: 4px 6px 0 0; }
 .xl-tag.thr { color:#34D399; background: rgba(52,211,153,.16); }
-.xl-tag.cur { color:#67E8F9; background: rgba(103,232,249,.16); }
+.xl-tag.cur { color:#38BDF8; background: rgba(56,189,248,.16); }
 .xl-note { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 0.78rem; line-height: 1.55; color: #CBD5E1;
-    background: rgba(4,4,12,.45); border: 1px solid rgba(255,255,255,.12); border-left: 3px solid #67E8F9; }
+    background: rgba(6,9,24,.55); border: 1px solid rgba(255,255,255,.12); border-left: 3px solid #38BDF8; }
 
 /* Insight */
 .xl-ins { border-left: 3px solid #34D399 !important; }
@@ -652,7 +699,7 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
     <div class="xl-card">
         <div class="xl-card-title">Exit load timeline</div>
         <div class="xl-sub">Where your holding period sits against the exit load window. Dates assume you redeem today.</div>
-        <div class="xl-legend"><span><i style="background:rgba(251,191,117,.7)"></i>Exit load applies</span><span><i style="background:rgba(52,211,153,.6)"></i>Fee-free</span><span><i style="background:#67E8F9"></i>Your holding period</span></div>
+        <div class="xl-legend"><span><i style="background:rgba(251,191,117,.7)"></i>Exit load applies</span><span><i style="background:rgba(52,211,153,.6)"></i>Fee-free</span><span><i style="background:#38BDF8"></i>Your holding period</span></div>
         <div class="xl-tl">
             <div class="xl-flag" style="left:{flag_pct:.1f}%">Day {days} &middot; Today</div>
             <div class="xl-stem" style="left:{day_pct:.1f}%"></div>
@@ -841,7 +888,7 @@ with k3:
     st.markdown(f"""
     <div class="kpi-card">
         <div class="kpi-top"><span class="kpi-label">Positive Sentiment</span>{ICON_UP}</div>
-        <div class="kpi-value" style="color:#34D399;">{pos_pct:.1f}%</div>
+        <div class="kpi-value" style="color:#10B981;">{pos_pct:.1f}%</div>
         <div class="kpi-delta">{pos_count:,} reviews (4–5 stars)</div>
     </div>
     """, unsafe_allow_html=True)
@@ -884,86 +931,116 @@ with tab1:
         fig_wave = go.Figure()
         fig_wave.add_trace(go.Scatter(
             x=x_labels, y=y_vals, mode="lines+markers", name="Actual Volume",
-            line=dict(color="#34D399", width=2.8, shape="spline", smoothing=1.1),
-            marker=dict(size=7, color="#34D399", line=dict(color="#04040C", width=1.5)),
-            fill="tozeroy", fillcolor="rgba(52, 211, 153, 0.16)",
+            line=dict(color="#10B981", width=2.8, shape="spline", smoothing=1.1),
+            marker=dict(size=7, color="#10B981", line=dict(color="#060918", width=1.5)),
+            fill="tozeroy", fillcolor="rgba(16, 185, 129, 0.16)",
             hovertemplate="<b>%{x}</b><br>Reviews: %{y:,}<extra></extra>"
         ))
         fig_wave.add_trace(go.Scatter(
             x=x_labels, y=y_baseline, mode="lines+markers", name="Engagement Index",
-            line=dict(color="#818CF8", width=2.3, shape="spline", smoothing=1.1),
+            line=dict(color="#6366F1", width=2.3, shape="spline", smoothing=1.1),
             marker=dict(size=5, color="#818CF8"),
-            fill="tozeroy", fillcolor="rgba(129, 140, 248, 0.08)",
+            fill="tozeroy", fillcolor="rgba(99, 102, 241, 0.10)",
             hovertemplate="<b>%{x}</b><br>Index: %{y}<extra></extra>"
         ))
         fig_wave.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
             font=dict(color="#CBD5E1", family="Inter", size=11),
             hoverlabel=TOOLTIP_STYLE,
-            margin=dict(l=12, r=12, t=28, b=12), height=285,
+            margin=dict(l=12, r=12, t=28, b=12), height=295,
             legend=dict(orientation="h", yanchor="top", y=1.14, xanchor="right", x=1, font=dict(size=11, color="#CBD5E1")),
             xaxis=dict(showgrid=False, zeroline=False, tickfont=dict(color="#CBD5E1")),
-            yaxis=dict(showgrid=True, gridcolor="rgba(255, 255, 255, 0.09)", zeroline=False, tickfont=dict(color="#94A3B8")),
+            yaxis=dict(showgrid=True, gridcolor="rgba(255, 255, 255, 0.08)", zeroline=False, tickfont=dict(color="#94A3B8")),
         )
         st.plotly_chart(fig_wave, use_container_width=True, config=PLOTLY_CONFIG)
 
     with col_right:
         st.markdown('<div class="section-title">Sentiment Breakdown</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Multi-tone sentiment split across all reviews</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-sub">Distribution of sentiment by rating tier</div>', unsafe_allow_html=True)
 
         neu_pct = (neu_count / total_reviews) * 100 if total_reviews > 0 else 0
-        r = 72
+
+        # Thick glowing donut geometry (smaller hole = 44px, thick ring = 34px, radius = 64px)
+        r = 64
+        stroke_w = 34
         circ = 2 * math.pi * r
-        gap = 4
+        gap = 3.5
 
         pos_len = max(0, (pos_pct / 100) * circ - gap)
-        neg_len = max(0, (neg_pct / 100) * circ - gap)
         neu_len = max(0, (neu_pct / 100) * circ - gap)
+        neg_len = max(0, (neg_pct / 100) * circ - gap)
 
         pos_off = 0
-        neg_off = -(pos_len + gap)
-        neu_off = -(pos_len + neg_len + 2 * gap)
+        neu_off = -(pos_len + gap)
+        neg_off = -(pos_len + neu_len + 2 * gap)
+
+        def _arc_label(start_pct, span_pct, text_val):
+            if span_pct < 6:
+                return ""
+            mid_deg = -90 + (start_pct + span_pct / 2.0) * 3.6
+            rad = math.radians(mid_deg)
+            lx = 105 + r * math.cos(rad)
+            ly = 105 + r * math.sin(rad) + 4
+            return f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter">{text_val:.1f}%</text>'
+
+        lbl_pos = _arc_label(0, pos_pct, pos_pct)
+        lbl_neu = _arc_label(pos_pct, neu_pct, neu_pct)
+        lbl_neg = _arc_label(pos_pct + neu_pct, neg_pct, neg_pct)
 
         st.markdown(f"""
-        <div class="glass-surface" style="height:305px; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:18px 22px;">
-            <div style="flex:0 0 190px; display:flex; justify-content:center; align-items:center;">
-                <svg width="190" height="190" viewBox="0 0 210 210">
-                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="26"/>
-                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="#34D399" stroke-width="26"
-                        stroke-dasharray="{pos_len:.1f} {circ:.1f}" stroke-dashoffset="{pos_off:.1f}"
-                        transform="rotate(-90 105 105)"/>
-                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="#F43F5E" stroke-width="26"
-                        stroke-dasharray="{neg_len:.1f} {circ:.1f}" stroke-dashoffset="{neg_off:.1f}"
-                        transform="rotate(-90 105 105)"/>
-                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="#818CF8" stroke-width="26"
-                        stroke-dasharray="{neu_len:.1f} {circ:.1f}" stroke-dashoffset="{neu_off:.1f}"
-                        transform="rotate(-90 105 105)"/>
-                    <circle cx="105" cy="105" r="55" fill="rgba(6, 10, 24, 0.85)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
-                    <text x="105" y="102" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="700" font-family="Inter">{total_reviews:,}</text>
-                    <text x="105" y="120" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="500" font-family="Inter">Total</text>
+        <div class="glass-surface" style="height:315px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px;">
+            <div style="flex:0 0 198px; display:flex; justify-content:center; align-items:center;">
+                <svg width="198" height="198" viewBox="0 0 210 210">
+                    <defs>
+                        <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+                            <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <circle cx="105" cy="105" r="{r}" fill="none" stroke="rgba(255, 255, 255, 0.06)" stroke-width="{stroke_w}"/>
+                    <g filter="url(#neonGlow)">
+                        <circle cx="105" cy="105" r="{r}" fill="none" stroke="#10B981" stroke-width="{stroke_w}"
+                            stroke-dasharray="{pos_len:.1f} {circ:.1f}" stroke-dashoffset="{pos_off:.1f}"
+                            transform="rotate(-90 105 105)"/>
+                        <circle cx="105" cy="105" r="{r}" fill="none" stroke="#6366F1" stroke-width="{stroke_w}"
+                            stroke-dasharray="{neu_len:.1f} {circ:.1f}" stroke-dashoffset="{neu_off:.1f}"
+                            transform="rotate(-90 105 105)"/>
+                        <circle cx="105" cy="105" r="{r}" fill="none" stroke="#F59E0B" stroke-width="{stroke_w}"
+                            stroke-dasharray="{neg_len:.1f} {circ:.1f}" stroke-dashoffset="{neg_off:.1f}"
+                            transform="rotate(-90 105 105)"/>
+                    </g>
+                    {lbl_pos}
+                    {lbl_neu}
+                    {lbl_neg}
+                    <circle cx="105" cy="105" r="44" fill="#070B1E" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+                    <text x="105" y="102" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700" font-family="Inter">{total_reviews:,}</text>
+                    <text x="105" y="118" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="500" font-family="Inter">Total Reviews</text>
                 </svg>
             </div>
-            <div style="flex:1; display:flex; flex-direction:column; gap:12px;">
-                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(52,211,153,0.22);">
-                    <div style="display:flex; align-items:center; gap:9px;">
-                        <span style="width:9px; height:9px; border-radius:3px; background:#34D399;"></span>
-                        <span style="font-size:0.82rem; color:#F8FAFC; font-weight:500;">Positive (4–5★)</span>
+            <div style="flex:1; display:flex; flex-direction:column; gap:11px;">
+                <div class="donut-leg-row">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="donut-leg-icon" style="background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.38); color:#34D399;">★</div>
+                        <span style="font-size:0.81rem; color:#F8FAFC; font-weight:500;">Positive (4–5★)</span>
                     </div>
-                    <span style="font-size:0.82rem; font-weight:700; color:#34D399;">{pos_count:,} <span style="color:#94A3B8; font-weight:500;">({pos_pct:.1f}%)</span></span>
+                    <span style="font-size:0.80rem; font-weight:700; color:#34D399;">{pos_count:,} <span style="color:#94A3B8; font-weight:500;">({pos_pct:.1f}%)</span></span>
                 </div>
-                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(244,63,94,0.22);">
-                    <div style="display:flex; align-items:center; gap:9px;">
-                        <span style="width:9px; height:9px; border-radius:3px; background:#F43F5E;"></span>
-                        <span style="font-size:0.82rem; color:#F8FAFC; font-weight:500;">Negative (1–2★)</span>
+                <div class="donut-leg-row">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="donut-leg-icon" style="background:rgba(99,102,241,0.18); border:1px solid rgba(99,102,241,0.40); color:#A5B4FC;">~</div>
+                        <span style="font-size:0.81rem; color:#F8FAFC; font-weight:500;">Neutral (3★)</span>
                     </div>
-                    <span style="font-size:0.82rem; font-weight:700; color:#FDA4AF;">{neg_count:,} <span style="color:#94A3B8; font-weight:500;">({neg_pct:.1f}%)</span></span>
+                    <span style="font-size:0.80rem; font-weight:700; color:#A5B4FC;">{neu_count:,} <span style="color:#94A3B8; font-weight:500;">({neu_pct:.1f}%)</span></span>
                 </div>
-                <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(129,140,248,0.22);">
-                    <div style="display:flex; align-items:center; gap:9px;">
-                        <span style="width:9px; height:9px; border-radius:3px; background:#818CF8;"></span>
-                        <span style="font-size:0.82rem; color:#F8FAFC; font-weight:500;">Neutral (3★)</span>
+                <div class="donut-leg-row">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="donut-leg-icon" style="background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.38); color:#FBBF24;">!</div>
+                        <span style="font-size:0.81rem; color:#F8FAFC; font-weight:500;">Negative (1–2★)</span>
                     </div>
-                    <span style="font-size:0.82rem; font-weight:700; color:#A5B4FC;">{neu_count:,} <span style="color:#94A3B8; font-weight:500;">({neu_pct:.1f}%)</span></span>
+                    <span style="font-size:0.80rem; font-weight:700; color:#FBBF24;">{neg_count:,} <span style="color:#94A3B8; font-weight:500;">({neg_pct:.1f}%)</span></span>
                 </div>
             </div>
         </div>
@@ -1014,21 +1091,21 @@ with tab1:
         val_path = f"M {sx:.1f} {sy:.1f} A {gr} {gr} 0 {large_arc_val} 1 {ex:.1f} {ey:.1f}"
 
         health_text = "Very Healthy" if pos_pct >= 80 else ("Moderate" if pos_pct >= 60 else "Needs Attention")
-        arc_color = "#34D399" if pos_pct >= 80 else ("#FBBF24" if pos_pct >= 60 else "#FB7185")
+        arc_color = "#10B981" if pos_pct >= 80 else ("#F59E0B" if pos_pct >= 60 else "#F43F5E")
 
         st.markdown(f"""
         <div class="glass-surface" style="height:260px; display:flex; align-items:center; justify-content:center;">
             <svg width="280" height="205" viewBox="0 0 280 205">
                 <defs>
                     <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#34D399"/>
+                        <stop offset="0%" stop-color="#10B981"/>
                         <stop offset="50%" stop-color="#38BDF8"/>
-                        <stop offset="100%" stop-color="#818CF8"/>
+                        <stop offset="100%" stop-color="#6366F1"/>
                     </linearGradient>
                 </defs>
-                <path d="{bg_path}" fill="none" stroke="rgba(255, 255, 255, 0.12)" stroke-width="9" stroke-linecap="round"/>
-                <path d="{val_path}" fill="none" stroke="url(#pulseGrad)" stroke-width="9" stroke-linecap="round"/>
-                <circle cx="{ex:.1f}" cy="{ey:.1f}" r="6.5" fill="#818CF8" stroke="#FFFFFF" stroke-width="2"/>
+                <path d="{bg_path}" fill="none" stroke="rgba(255, 255, 255, 0.12)" stroke-width="10" stroke-linecap="round"/>
+                <path d="{val_path}" fill="none" stroke="url(#pulseGrad)" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="{ex:.1f}" cy="{ey:.1f}" r="6.5" fill="#6366F1" stroke="#FFFFFF" stroke-width="2"/>
                 <text x="{cx}" y="{cy - 4}" text-anchor="middle" fill="#FFFFFF" font-size="38" font-weight="700" font-family="Inter" letter-spacing="-1">{pos_pct:.1f}%</text>
                 <text x="{cx}" y="{cy + 24}" text-anchor="middle" fill="{arc_color}" font-size="13" font-weight="600" font-family="Inter">{health_text}</text>
             </svg>
@@ -1097,18 +1174,20 @@ with tab2:
         fig_topic = go.Figure(data=[go.Pie(
             labels=["Usability", "Exit Load", "Performance", "Support"],
             values=[t_usability, t_exit, t_perf, t_support],
-            hole=0.72,
+            hole=0.52,
             marker=dict(
-                colors=["#34D399", "#38BDF8", "#818CF8", "#F472B6"],
-                line=dict(color="rgba(6, 10, 24, 0.9)", width=2.5)
+                colors=["#10B981", "#6366F1", "#38BDF8", "#F59E0B"],
+                line=dict(color="#060918", width=3)
             ),
-            textinfo="none",
+            textinfo="percent",
+            textposition="inside",
+            textfont=dict(size=11, color="#FFFFFF", family="Inter"),
             hovertemplate="<b>%{label}</b>: %{value} mentions (%{percent})<extra></extra>"
         )])
         fig_topic.update_layout(
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            hoverlabel=TOOLTIP_STYLE, height=190, margin=dict(l=8, r=8, t=10, b=10),
-            showlegend=True, legend=dict(font=dict(size=10, color="#CBD5E1"), orientation="v", y=0.5)
+            hoverlabel=TOOLTIP_STYLE, height=215, margin=dict(l=8, r=8, t=10, b=10),
+            showlegend=True, legend=dict(font=dict(size=10.5, color="#E2E8F0"), orientation="v", y=0.5)
         )
         st.plotly_chart(fig_topic, use_container_width=True, config=PLOTLY_CONFIG)
 
@@ -1128,15 +1207,15 @@ with tab2:
         fig_trend = go.Figure()
         fig_trend.add_trace(go.Scatter(
             x=batch_labels, y=batch_pos, mode="lines+markers",
-            line=dict(color="#34D399", width=2.5, shape="spline", smoothing=1.1),
-            marker=dict(size=6, color="#34D399"),
-            fill="tozeroy", fillcolor="rgba(52, 211, 153, 0.12)",
+            line=dict(color="#10B981", width=2.5, shape="spline", smoothing=1.1),
+            marker=dict(size=6, color="#10B981"),
+            fill="tozeroy", fillcolor="rgba(16, 185, 129, 0.14)",
             name="Positive %",
             hovertemplate="<b>%{x}</b><br>Positive: %{y}%<extra></extra>"
         ))
         fig_trend.add_trace(go.Scatter(
             x=batch_labels, y=batch_neg, mode="lines+markers",
-            line=dict(color="#818CF8", width=2.2, shape="spline", smoothing=1.1),
+            line=dict(color="#6366F1", width=2.2, shape="spline", smoothing=1.1),
             marker=dict(size=6, color="#818CF8"),
             name="Negative %",
             hovertemplate="<b>%{x}</b><br>Negative: %{y}%<extra></extra>"
@@ -1146,7 +1225,7 @@ with tab2:
             hoverlabel=TOOLTIP_STYLE, height=160, margin=dict(l=8, r=8, t=10, b=18),
             showlegend=False,
             xaxis=dict(showgrid=False, tickfont=dict(size=10, color="#94A3B8")),
-            yaxis=dict(showgrid=True, gridcolor="rgba(255, 255, 255, 0.09)", showticklabels=False)
+            yaxis=dict(showgrid=True, gridcolor="rgba(255, 255, 255, 0.08)", showticklabels=False)
         )
         st.plotly_chart(fig_trend, use_container_width=True, config=PLOTLY_CONFIG)
 
