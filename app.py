@@ -1,5 +1,6 @@
 import os
 import math
+import textwrap
 from datetime import date, timedelta
 
 import streamlit as st
@@ -37,15 +38,21 @@ ICON_DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 
 PLOTLY_CONFIG = {"displayModeBar": False}
 
+
+def render_html(html: str) -> None:
+    """Render HTML cleanly without accidental Markdown code blocks."""
+    cleaned = "\n".join(line.lstrip() for line in textwrap.dedent(html).splitlines() if line.strip())
+    st.markdown(cleaned, unsafe_allow_html=True)
+
+
 # --- GLOBAL CSS: FLOWING AURORA WAVE RIBBONS + DEEP INDIGO FROSTED GLASS ---
-st.markdown("""
+render_html("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 .stApp {
     background-color: #060918;
     background-image:
-        /* Flowing diagonal aurora light ribbons (cobalt, violet-magenta, cyan-emerald) */
         radial-gradient(ellipse 95% 34% at 22% 28%, rgba(56, 189, 248, 0.24) 0%, rgba(99, 102, 241, 0.16) 42%, transparent 72%),
         radial-gradient(ellipse 90% 30% at 72% 48%, rgba(168, 85, 247, 0.24) 0%, rgba(236, 72, 153, 0.14) 45%, transparent 74%),
         radial-gradient(ellipse 85% 32% at 36% 74%, rgba(16, 185, 129, 0.20) 0%, rgba(37, 99, 235, 0.22) 48%, transparent 76%),
@@ -62,7 +69,6 @@ st.markdown("""
     -webkit-font-smoothing: antialiased;
 }
 
-/* Silk light-wave streaks passing behind the glass cards */
 .stApp::before {
     content: "";
     position: fixed; inset: 0; pointer-events: none; z-index: 0;
@@ -91,7 +97,6 @@ st.markdown("""
 
 #MainMenu, footer, header {visibility: hidden;}
 
-/* Ultra-clean dark glass cards letting aurora ribbons bleed subtly through */
 .hero-header,
 .kpi-card,
 .glass-surface,
@@ -356,7 +361,7 @@ div[data-testid="stNumberInput"] input {
 .issue-bar-bg { height: 5px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
 .issue-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10B981, #38BDF8, #818CF8); }
 </style>
-""", unsafe_allow_html=True)
+""")
 
 TOOLTIP_STYLE = dict(
     bgcolor="rgba(6, 9, 24, 0.96)",
@@ -503,19 +508,13 @@ XL_CSS = """
 .xl-ins-pills { display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px; }
 .xl-prov { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); font-size: 0.74rem; color: #94A3B8; line-height: 1.55; }
 </style>
-"""
+""")
 
 PRESETS = {
     "Equity Mutual Fund (1% < 365d)": (1.0, 365),
     "Debt / Liquid Fund (0.5% < 7d)": (0.5, 7),
     "Custom Rule": None,
 }
-
-
-# ----------------------------- helpers --------------------------------------
-def _md(html: str) -> None:
-    """Render HTML without indentation/blank lines (avoids markdown code blocks)."""
-    st.markdown("\n".join(l.strip() for l in html.splitlines() if l.strip()), unsafe_allow_html=True)
 
 
 def inr(value: float, decimals: int = 0) -> str:
@@ -543,11 +542,8 @@ def _join(nums) -> str:
     return nums[0] if len(nums) == 1 else ", ".join(nums[:-1]) + " and " + nums[-1]
 
 
-# ----------------------------- main -----------------------------------------
 def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
-    st.markdown(XL_CSS, unsafe_allow_html=True)
-
-    _md(f"""
+    render_html(f"""
     <div class="xl-card xl-head">
         <div>
             <div class="xl-title">Fee Explainer &amp; Exit Load Guide</div>
@@ -557,7 +553,7 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
     </div>
     """)
 
-    _md("""
+    render_html("""
     <div class="fe-grid">
         <div class="fe-box">
             <div class="fe-kicker amber">Why It Surprises Users</div>
@@ -592,10 +588,9 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
 
     left, right = st.columns([1, 1.3], gap="large")
 
-    # ------------------------- inputs (left) --------------------------------
     with left:
         with st.container(border=True, key="xl_inputs"):
-            _md('<div class="xl-card-title">Interactive Exit Load Simulator</div><div class="xl-sub">Choose a rule, then set what you plan to redeem.</div>')
+            render_html('<div class="xl-card-title">Interactive Exit Load Simulator</div><div class="xl-sub">Choose a rule, then set what you plan to redeem.</div>')
             fund_type = st.selectbox("Fund Category", list(PRESETS.keys()))
             is_custom = PRESETS[fund_type] is None
             preset_rate, preset_days = PRESETS[fund_type] or (1.0, 365)
@@ -618,9 +613,8 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
             max_slider = max(365, cutoff_days + 30)
             days = st.slider("Holding Period (Days)", 1, max_slider, min(90, max_slider))
 
-            _md(f"""<div class="xl-foot">{"Custom rule: edit the rate and period above." if is_custom else "Preset rule: switch to Custom Rule to edit the rate and period."}</div>""")
+            render_html(f'<div class="xl-foot">{"Custom rule: edit the rate and period above." if is_custom else "Preset rule: switch to Custom Rule to edit the rate and period."}</div>')
 
-    # ------------------------- shared calculation ---------------------------
     cutoff = int(cutoff_days)
     eff_cutoff = cutoff if exit_rate > 0 else 0
     fee = exit_load_fee(inv, exit_rate, eff_cutoff, days)
@@ -634,7 +628,6 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
     free_date = purchase + timedelta(days=eff_cutoff)
     fmt = lambda d: d.strftime("%d %b %Y")
 
-    # ------------------------- results (right) ------------------------------
     with right:
         if applies:
             badge, badge_cls, val_cls = "Exit load applies", "amber", "xl-amber"
@@ -646,7 +639,7 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
             badge, badge_cls, val_cls = "Fee-free", "emerald", "xl-emerald"
             note = f"Day {days} has reached the day {cutoff} threshold, so no exit load is charged."
 
-        _md(f"""
+        render_html(f"""
         <div class="xl-card">
             <div class="xl-row"><span class="xl-eyebrow">Estimated exit load</span><span class="xl-badge {badge_cls}">{badge}</span></div>
             <div class="xl-hero-val {val_cls}">{inr(fee, 2)}</div>
@@ -660,7 +653,7 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
         """)
 
         cmp_sym = "&lt;" if days < eff_cutoff else "&ge;"
-        _md(f"""
+        render_html(f"""
         <div class="xl-card">
             <div class="xl-card-title">How it's calculated</div>
             <div class="xl-sub">Every figure above follows these four steps.</div>
@@ -675,7 +668,6 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
         </div>
         """)
 
-    # ------------------------- timeline -------------------------------------
     if eff_cutoff > 0:
         axis_max = max(eff_cutoff * 1.4, min(days * 1.1, eff_cutoff * 3))
     else:
@@ -695,7 +687,7 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
     window_txt = f"Day 0 to day {eff_cutoff}" if eff_cutoff > 0 else "Not applicable"
     free_txt = f"Day {eff_cutoff} ({fmt(free_date)})" if eff_cutoff > 0 else "From day 0"
 
-    _md(f"""
+    render_html(f"""
     <div class="xl-card">
         <div class="xl-card-title">Exit load timeline</div>
         <div class="xl-sub">Where your holding period sits against the exit load window. Dates assume you redeem today.</div>
@@ -717,7 +709,6 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
     </div>
     """)
 
-    # ------------------------- comparison + insight -------------------------
     cmp_col, ins_col = st.columns([1.5, 1], gap="large")
 
     with cmp_col:
@@ -729,9 +720,11 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
             tags = ""
             cls = "xl-cmp-r"
             if eff_cutoff > 0 and d == eff_cutoff:
-                cls += " thr"; tags += '<span class="xl-tag thr">Fee-free threshold</span>'
+                cls += " thr"
+                tags += '<span class="xl-tag thr">Fee-free threshold</span>'
             if d == days:
-                cls += " cur"; tags += '<span class="xl-tag cur">Your selection</span>'
+                cls += " cur"
+                tags += '<span class="xl-tag cur">Your selection</span>'
             rows += f"""
             <div class="{cls}">
                 <div><b>{d} days</b><div>{tags}</div></div>
@@ -750,7 +743,7 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
         else:
             why = "At a 0% rate, no exit load applies at any holding period."
 
-        _md(f"""
+        render_html(f"""
         <div class="xl-card">
             <div class="xl-card-title">Compare holding periods</div>
             <div class="xl-sub">Each row is calculated on its own from the same amount and rule.</div>
@@ -786,7 +779,7 @@ def render_fee_explainer_tab(fee_mentions_count: int = 0) -> None:
             prov = (f"Based on the preset rule selected ({rate_txt} before {cutoff} days). Actual exit loads vary by scheme, "
                     f"so check the scheme information document before you redeem.")
 
-        _md(f"""
+        render_html(f"""
         <div class="xl-card xl-ins{warn}">
             <div class="xl-eyebrow">Smart redemption insight</div>
             <div class="xl-ins-title">{title}</div>
@@ -813,9 +806,12 @@ def load_reviews():
             elif low in ["username", "user", "author", "name"]:
                 col_map[col] = "user"
         df = df.rename(columns=col_map)
-        if "rating" not in df.columns: df["rating"] = 5
-        if "review_text" not in df.columns: df["review_text"] = "No review text available."
-        if "user" not in df.columns: df["user"] = "Play Store User"
+        if "rating" not in df.columns:
+            df["rating"] = 5
+        if "review_text" not in df.columns:
+            df["review_text"] = "No review text available."
+        if "user" not in df.columns:
+            df["user"] = "Play Store User"
         df["rating"] = pd.to_numeric(df["rating"], errors="coerce").fillna(5).astype(int)
         df["review_text"] = df["review_text"].fillna("").astype(str)
         return df, True
@@ -832,6 +828,7 @@ def load_reviews():
             ]
         })
         return sample_data, False
+
 
 df, file_found = load_reviews()
 
@@ -853,7 +850,7 @@ support_mentions = int(low_reviews.str.contains("support|customer|reply|help|cal
 app_bug_mentions = int(low_reviews.str.contains("bug|crash|slow|login|error|glitch", na=False).sum())
 
 # --- HEADER ---
-st.markdown(f"""
+render_html(f"""
 <div class="hero-header">
     <div class="hero-left">
         <div class="hero-icon">{ICON_PULSE}</div>
@@ -864,51 +861,51 @@ st.markdown(f"""
     </div>
     <div class="hero-badge">{total_reviews:,} Verified Reviews</div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 # --- 4 KPI CARDS ---
 k1, k2, k3, k4 = st.columns(4, gap="medium")
 with k1:
-    st.markdown(f"""
+    render_html(f"""
     <div class="kpi-card">
         <div class="kpi-top"><span class="kpi-label">Total Reviews</span>{ICON_MSG}</div>
         <div class="kpi-value">{total_reviews:,}</div>
         <div class="kpi-delta">Play Store dataset</div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 with k2:
-    st.markdown(f"""
+    render_html(f"""
     <div class="kpi-card">
         <div class="kpi-top"><span class="kpi-label">Average Rating</span>{ICON_STAR}</div>
         <div class="kpi-value">{avg_rating:.2f} <span style="font-size:1rem;color:#94A3B8;font-weight:500;">/ 5.0</span></div>
         <div class="kpi-delta">Weighted mean score</div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 with k3:
-    st.markdown(f"""
+    render_html(f"""
     <div class="kpi-card">
         <div class="kpi-top"><span class="kpi-label">Positive Sentiment</span>{ICON_UP}</div>
         <div class="kpi-value" style="color:#10B981;">{pos_pct:.1f}%</div>
         <div class="kpi-delta">{pos_count:,} reviews (4–5 stars)</div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 with k4:
-    st.markdown(f"""
+    render_html(f"""
     <div class="kpi-card">
         <div class="kpi-top"><span class="kpi-label">Negative Sentiment</span>{ICON_DOWN}</div>
         <div class="kpi-value" style="color:#FB7185;">{neg_pct:.1f}%</div>
         <div class="kpi-delta">{neg_count:,} reviews (1–2 stars)</div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 # --- INSIGHT STRIP ---
-st.markdown(f"""
+render_html(f"""
 <div class="insight-banner">
     <div><span class="dot-green"></span>User satisfaction stands at <b>{pos_pct:.1f}%</b> ({avg_rating:.2f} avg)</div>
     <div><span class="dot-amber"></span>Exit load &amp; fee transparency flagged in <b>{exit_load_mentions}</b> low-rated reviews</div>
     <div><span class="dot-rose"></span>Withdrawal &amp; redemption friction detected in <b>{withdrawal_mentions}</b> reviews</div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 # --- NAVIGATION TABS ---
 tab1, tab2, tab3 = st.tabs(["Analytics Overview", "User Feedback", "Fee Explainer"])
@@ -920,8 +917,8 @@ with tab1:
     col_left, col_right = st.columns([1.45, 1], gap="large")
 
     with col_left:
-        st.markdown('<div class="section-title">Rating Distribution Curve</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Smooth volume curve across 1-star to 5-star ratings</div>', unsafe_allow_html=True)
+        render_html('<div class="section-title">Rating Distribution Curve</div>')
+        render_html('<div class="section-sub">Smooth volume curve across 1-star to 5-star ratings</div>')
 
         rating_counts = df["rating"].value_counts().reindex([1, 2, 3, 4, 5], fill_value=0)
         x_labels = [f"{r} Star" for r in rating_counts.index]
@@ -955,12 +952,11 @@ with tab1:
         st.plotly_chart(fig_wave, use_container_width=True, config=PLOTLY_CONFIG)
 
     with col_right:
-        st.markdown('<div class="section-title">Sentiment Breakdown</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Distribution of sentiment by rating tier</div>', unsafe_allow_html=True)
+        render_html('<div class="section-title">Sentiment Breakdown</div>')
+        render_html('<div class="section-sub">Distribution of sentiment by rating tier</div>')
 
         neu_pct = (neu_count / total_reviews) * 100 if total_reviews > 0 else 0
 
-        # Thick glowing donut geometry (smaller hole = 44px, thick ring = 34px, radius = 64px)
         r = 64
         stroke_w = 34
         circ = 2 * math.pi * r
@@ -987,7 +983,7 @@ with tab1:
         lbl_neu = _arc_label(pos_pct, neu_pct, neu_pct)
         lbl_neg = _arc_label(pos_pct + neu_pct, neg_pct, neg_pct)
 
-        st.markdown(f"""
+        render_html(f"""
         <div class="glass-surface" style="height:315px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px;">
             <div style="flex:0 0 198px; display:flex; justify-content:center; align-items:center;">
                 <svg width="198" height="198" viewBox="0 0 210 210">
@@ -1044,15 +1040,15 @@ with tab1:
                 </div>
             </div>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
-    st.markdown("<div style='height:22px;'></div>", unsafe_allow_html=True)
+    render_html("<div style='height:22px;'></div>")
 
     col_fric, col_gauge = st.columns([1.45, 1], gap="large")
 
     with col_fric:
-        st.markdown('<div class="section-title">Top User Friction &amp; Critical Issues</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Pain points extracted from negative &amp; neutral reviews</div>', unsafe_allow_html=True)
+        render_html('<div class="section-title">Top User Friction &amp; Critical Issues</div>')
+        render_html('<div class="section-sub">Pain points extracted from negative &amp; neutral reviews</div>')
 
         friction_rows = [
             ("Exit Load & Hidden Charges", exit_load_mentions, "Critical", "badge-critical"),
@@ -1064,11 +1060,11 @@ with tab1:
             f'<div class="friction-item"><div><div style="font-size:0.88rem;font-weight:600;color:#F8FAFC;">{label}</div><div style="font-size:0.76rem;color:#94A3B8;">Mentioned in {count} low-rating reviews</div></div><span class="{badge_cls}">{severity}</span></div>'
             for label, count, severity, badge_cls in friction_rows
         ])
-        st.markdown(f'<div class="glass-surface">{items_html}</div>', unsafe_allow_html=True)
+        render_html(f'<div class="glass-surface">{items_html}</div>')
 
     with col_gauge:
-        st.markdown('<div class="section-title">Overall Pulse Health</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Customer satisfaction score (4–5 star rate)</div>', unsafe_allow_html=True)
+        render_html('<div class="section-title">Overall Pulse Health</div>')
+        render_html('<div class="section-sub">Customer satisfaction score (4–5 star rate)</div>')
 
         cx, cy, gr = 140, 124, 90
         start_deg = 160
@@ -1093,7 +1089,7 @@ with tab1:
         health_text = "Very Healthy" if pos_pct >= 80 else ("Moderate" if pos_pct >= 60 else "Needs Attention")
         arc_color = "#10B981" if pos_pct >= 80 else ("#F59E0B" if pos_pct >= 60 else "#F43F5E")
 
-        st.markdown(f"""
+        render_html(f"""
         <div class="glass-surface" style="height:260px; display:flex; align-items:center; justify-content:center;">
             <svg width="280" height="205" viewBox="0 0 280 205">
                 <defs>
@@ -1110,7 +1106,7 @@ with tab1:
                 <text x="{cx}" y="{cy + 24}" text-anchor="middle" fill="{arc_color}" font-size="13" font-weight="600" font-family="Inter">{health_text}</text>
             </svg>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 # ==========================================
 # TAB 2: USER FEEDBACK
@@ -1119,11 +1115,16 @@ with tab2:
     def get_tags(text):
         t = str(text).lower()
         tags = []
-        if any(k in t for k in ["fee", "charge", "exit", "brokerage", "deduct"]): tags.append("#exitload")
-        if any(k in t for k in ["ui", "app", "easy", "simple", "interface"]): tags.append("#usability")
-        if any(k in t for k in ["crash", "slow", "lag", "bug", "error"]): tags.append("#performance")
-        if any(k in t for k in ["support", "help", "service", "reply"]): tags.append("#support")
-        if not tags: tags = ["#experience"]
+        if any(k in t for k in ["fee", "charge", "exit", "brokerage", "deduct"]):
+            tags.append("#exitload")
+        if any(k in t for k in ["ui", "app", "easy", "simple", "interface"]):
+            tags.append("#usability")
+        if any(k in t for k in ["crash", "slow", "lag", "bug", "error"]):
+            tags.append("#performance")
+        if any(k in t for k in ["support", "help", "service", "reply"]):
+            tags.append("#support")
+        if not tags:
+            tags = ["#experience"]
         return tags[:2]
 
     fb_main, fb_side = st.columns([2.2, 1], gap="large")
@@ -1131,8 +1132,8 @@ with tab2:
     with fb_main:
         filter_col1, filter_col2 = st.columns([2, 1])
         with filter_col1:
-            st.markdown('<div class="section-title">Verified Play Store Feedback</div>', unsafe_allow_html=True)
-            st.markdown('<div class="section-sub">Filter reviews by star rating</div>', unsafe_allow_html=True)
+            render_html('<div class="section-title">Verified Play Store Feedback</div>')
+            render_html('<div class="section-sub">Filter reviews by star rating</div>')
         with filter_col2:
             selected_star = st.selectbox(
                 "Filter", ["All Ratings", "5 Stars", "4 Stars", "3 Stars", "2 Stars", "1 Star"],
@@ -1140,13 +1141,14 @@ with tab2:
             )
 
         filtered_df = df if selected_star == "All Ratings" else df[df["rating"] == int(selected_star[0])]
-        st.markdown('<div class="fb-col-headers"><div>Message</div><div style="text-align:center;">Sentiment</div><div style="text-align:right;">Score</div></div>', unsafe_allow_html=True)
+        render_html('<div class="fb-col-headers"><div>Message</div><div style="text-align:center;">Sentiment</div><div style="text-align:right;">Score</div></div>')
 
         for _, row in filtered_df.head(8).iterrows():
             user_name = str(row["user"])
             initials = "".join([w[0].upper() for w in user_name.split()[:2]]) or "U"
             msg = str(row["review_text"])
-            if len(msg) > 125: msg = msg[:122] + "..."
+            if len(msg) > 125:
+                msg = msg[:122] + "..."
             rating = int(row["rating"])
 
             if rating >= 4:
@@ -1157,14 +1159,13 @@ with tab2:
                 pill_cls, score_val = "pill-red", f"{max(1.8, rating * 1.9):.1f}/10"
 
             tags_html = "".join([f'<span class="fb-tag">{tg}</span>' for tg in get_tags(msg)])
-            st.markdown(
-                f'<div class="fb-row"><div class="fb-user-block"><div class="fb-avatar">{initials}</div><div><div class="fb-name">{user_name}</div><div class="fb-msg">{msg}</div><div class="fb-tags">{tags_html}</div></div></div><div><div class="sentiment-pill {pill_cls}"></div></div><div class="fb-score">{score_val}</div></div>',
-                unsafe_allow_html=True
+            render_html(
+                f'<div class="fb-row"><div class="fb-user-block"><div class="fb-avatar">{initials}</div><div><div class="fb-name">{user_name}</div><div class="fb-msg">{msg}</div><div class="fb-tags">{tags_html}</div></div></div><div><div class="sentiment-pill {pill_cls}"></div></div><div class="fb-score">{score_val}</div></div>'
             )
 
     with fb_side:
-        st.markdown('<div class="section-title">Topic Breakdown</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Detected across all reviews</div>', unsafe_allow_html=True)
+        render_html('<div class="section-title">Topic Breakdown</div>')
+        render_html('<div class="section-sub">Detected across all reviews</div>')
 
         t_usability = max(1, int(all_text.str.contains("ui|app|easy|simple|interface|good|best", na=False).sum()))
         t_exit = max(1, int(all_text.str.contains("fee|charge|exit|brokerage|deduct", na=False).sum()))
@@ -1191,8 +1192,8 @@ with tab2:
         )
         st.plotly_chart(fig_topic, use_container_width=True, config=PLOTLY_CONFIG)
 
-        st.markdown('<div class="section-title" style="margin-top:16px;">Sentiment Trend</div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-sub">Positive vs. negative % across review batches</div>', unsafe_allow_html=True)
+        render_html('<div class="section-title" style="margin-top:16px;">Sentiment Trend</div>')
+        render_html('<div class="section-sub">Positive vs. negative % across review batches</div>')
 
         chunks = 5
         chunk_size = max(1, len(df) // chunks)
@@ -1234,9 +1235,8 @@ with tab2:
         p_with = min(100, int(round((withdrawal_mentions / low_total) * 100)))
         p_bugs = min(100, int(round((app_bug_mentions / low_total) * 100)))
 
-        st.markdown(
-            f'<div class="glass-surface" style="margin-top:16px;"><div class="section-title" style="margin-bottom:12px;">Top Issues (% of low ratings)</div><div class="issue-row"><div class="issue-label"><span>Exit Load &amp; Fees</span><span>{p_exit}%</span></div><div class="issue-bar-bg"><div class="issue-bar-fill" style="width:{p_exit}%;"></div></div></div><div class="issue-row"><div class="issue-label"><span>Withdrawal Delays</span><span>{p_with}%</span></div><div class="issue-bar-bg"><div class="issue-bar-fill" style="width:{p_with}%;"></div></div></div><div class="issue-row" style="margin-bottom:0;"><div class="issue-label"><span>App Lag &amp; Glitches</span><span>{p_bugs}%</span></div><div class="issue-bar-bg"><div class="issue-bar-fill" style="width:{p_bugs}%;"></div></div></div></div>',
-            unsafe_allow_html=True
+        render_html(
+            f'<div class="glass-surface" style="margin-top:16px;"><div class="section-title" style="margin-bottom:12px;">Top Issues (% of low ratings)</div><div class="issue-row"><div class="issue-label"><span>Exit Load &amp; Fees</span><span>{p_exit}%</span></div><div class="issue-bar-bg"><div class="issue-bar-fill" style="width:{p_exit}%;"></div></div></div><div class="issue-row"><div class="issue-label"><span>Withdrawal Delays</span><span>{p_with}%</span></div><div class="issue-bar-bg"><div class="issue-bar-fill" style="width:{p_with}%;"></div></div></div><div class="issue-row" style="margin-bottom:0;"><div class="issue-label"><span>App Lag &amp; Glitches</span><span>{p_bugs}%</span></div><div class="issue-bar-bg"><div class="issue-bar-fill" style="width:{p_bugs}%;"></div></div></div></div>'
         )
 
 # ==========================================
